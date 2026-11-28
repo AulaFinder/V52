@@ -1,0 +1,61 @@
+/* AulaFinder V61 — interventi circoscritti: Finder, microfono e tutorial. */
+/* Finder si allinea alla colonna del pulsante Torna su senza sovrapporsi:
+   il suo centro è allo stesso asse e si trova più in alto anche a 320 px. */
+html:not(.af57-demo) #finderLaunch,html:not(.af57-demo).af52-orb-pinned #finderLaunch{
+ left:auto!important;right:max(15px,env(safe-area-inset-right))!important;
+ bottom:var(--af61-orb-bottom,calc(154px + env(safe-area-inset-bottom,0px)))!important;top:auto!important;
+ transform:none!important;z-index:23!important;
+}
+@media (max-width:680px){
+ html:not(.af57-demo) #finderLaunch,html:not(.af57-demo).af52-orb-pinned #finderLaunch{
+  left:auto!important;right:max(14px,env(safe-area-inset-right))!important;
+  bottom:var(--af61-orb-bottom,calc(141px + env(safe-area-inset-bottom,0px)))!important;
+ }
+}
+/* L'orb si alza ulteriormente quando c'è un comando sottostante nel viewport. */
+html:not(.af57-demo) #finderLaunch.af61-offset {bottom:calc(194px + env(safe-area-inset-bottom,0px))!important}
+/* Evidenziazione della dettatura senza attivare un secondo flusso microfono. */
+.af61-voice-status{font-size:12px;line-height:1.45;margin:4px 2px 0;color:var(--text-secondary,#98e9e1)}
+.af61-voice-status:empty{display:none!important}
+#searchVoiceButton.af61-listening,#finderMic.af61-listening{box-shadow:0 0 0 2px #57dfd6a5!important}
+/* Il tutorial rimane accessibile anche a touch; la freccia avanti di sottopassaggio
+   è azionabile dopo il passaggio finale e apre la tappa successiva. */
+#tutorialPage #af56PhaseNext.af61-to-next{background:#176d74!important;color:#fff!important;border-color:#76dcd4!important}
+#tutorialPage .af61-completed-note{font-size:12px;color:#22646a;font-weight:700}
+html[data-theme="dark"] #tutorialPage .af61-completed-note{color:#b6f5e8}
+@media (prefers-reduced-motion:reduce){#searchVoiceButton.af61-listening,#finderMic.af61-listening{animation:none!important}}
+
+/* Nella prima tappa si rende disponibile lo stesso controllo Home dell'intestazione
+ mobile anche nella demo desktop: un vero bottone del sito, non un mockup. */
+html.af57-demo[data-af52-demo-step="0"] #mobileHomeButton{
+ display:grid!important;place-items:center!important;visibility:visible!important;
+ flex:0 0 42px!important;opacity:1!important;pointer-events:auto!important;
+ position:relative!important;z-index:5!important;
+}
+html.af57-demo[data-af52-demo-step="0"] .site-header{gap:7px!important}
+
+/* Icona Admin uniforme alle icone outline degli altri pulsanti. */
+#siteFooter .footer-admin-button .af61-admin-icon{width:24px!important;height:24px!important;display:block!important;stroke:#c3f6ed!important;opacity:1!important;min-width:24px!important;min-height:24px!important}
+#siteFooter .footer-admin-button .af58-admin-button-icon{width:25px;height:25px;display:grid;place-items:center;}
+
+/* Nella tappa finale si rende accessibile il vero menu del sito,
+   mantenendo nascoste le altre funzioni non pertinenti. */
+html.af57-demo[data-af52-demo-step="7"] #menuButton{
+ display:grid!important;place-items:center!important;visibility:visible!important;
+ pointer-events:auto!important;position:relative!important;z-index:156!important;
+}
+html.af57-demo[data-af52-demo-step="7"] #sidebar.is-open{
+ display:flex!important;position:fixed!important;top:0!important;left:0!important;
+ bottom:0!important;width:min(310px,82vw)!important;max-width:82vw!important;
+ z-index:155!important;overflow-y:auto!important;visibility:visible!important;
+}
+html.af57-demo[data-af52-demo-step="7"] .favorites-block,
+html.af57-demo[data-af52-demo-step="7"] .history-block{
+ display:block!important;visibility:visible!important;
+}
+/* La tappa finale aveva il menu nell'albero della .workspace, nascosta dai CSS V58.
+   Manteniamo il contenitore, ma non le pagine del resto del sito. */
+html.af57-demo.af58-tour-slice[data-af52-demo-step="7"] .workspace{
+ display:block!important;min-height:0!important;height:0!important;overflow:visible!important;
+}
+html.af57-demo.af58-tour-slice[data-af52-demo-step="7"] .main-content{display:none!important}

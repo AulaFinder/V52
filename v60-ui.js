@@ -11,5 +11,5 @@
  }
  // Nasconde eventuali vecchie etichette della versione più recente rimaste da cache.
  const latest=$('af58LatestVersion');
- if(latest){latest.dataset.currentVersion='60';latest.setAttribute('aria-label','Apri la V60 e la sua anteprima');}
+ if(latest){latest.dataset.currentVersion='61';latest.setAttribute('aria-label','Apri la V61 e la sua anteprima');}
 })();

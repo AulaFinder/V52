@@ -323,15 +323,15 @@
     const prefix=soft?'Capisco, quando sei stanco anche preparare lo zaino sembra un’impresa. Ti semplifico tutto. 💚\n\n':'';
     const mentionedDay=schoolDay(q);
     const carry=/cartella|zaino|portare a scuola|cosa port|preparare le cose|materiale|libri da portare/.test(q);
-    const study=/materie|lezion|orari|orario|lezione|cosa ho|che ho|programma|prossim.*aula|che aula|dove.*prossima aula|ore ho/.test(q);
+    const study=/materie|lezion|orari|orario|lezione|cosa ho|che ho|cos'ho|che faccio|che faro|che faremo|cosa c[e']|che c[e']|che si fa|che abbiamo|cosa abbiamo|cosa facciamo|cosa mi aspetta|che mi aspetta|che mi tocca|programma|prossim.*aula|che aula|dove.*prossima aula|ore ho/.test(q) || (!!mentionedDay && /^(?:domani|dopodomani|oggi|lunedi|martedi|mercoledi|giovedi|venerdi)[? ]*$/.test(q));
     const follow=/^(e |invece |anche |per |martedi|mercoledi|giovedi|venerdi|lunedi|domani|dopodomani)/.test(q);
     // Le domande in linguaggio naturale spesso includono 'sono', 'adesso',
     // 'alla terza ora' tra l'entità e l'aggettivo: non pretendiamo parole adiacenti.
     const freeRoomQuery=/\b(?:aul[ae]|stanz[ae]|laboratori?)\b.{0,42}\b(?:liber[iae]?|disponibil[ie]?|vuot[ae])\b/.test(q);
     const freeTeacherQuery=/\b(?:professor[ie]|docent[ie]|insegnanti)\b.{0,42}\b(?:liber[iae]?|disponibil[ie]?|buc[ah]e?)\b|ore buche/.test(q);
     const intent=carry?'bag':freeRoomQuery?'freeRooms':freeTeacherQuery?'freeTeachers':study?'schedule':null;
-    const effective=intent||(follow&&mentionedDay?dialogue.lastIntent:null);
-    const day=mentionedDay ? mentionedDay.day : (dialogue.lastDay||$('daySelect').value);
+    const effective=intent||(follow&&mentionedDay&&dialogue.lastIntent?dialogue.lastIntent:null)||(mentionedDay?'schedule':null);
+    const day=mentionedDay ? mentionedDay.day : $('daySelect').value;
     const dayLabel=mentionedDay?.label||day;
     if(mentionedDay&&!mentionedDay.day)return mentionedDay.label==='domani'&&daySel.value==='Venerdì'?'Domani è sabato: non sono previste lezioni scolastiche.':`Per ${mentionedDay.label} non sono previste lezioni: gli orari caricati coprono solo lunedì-venerdì.`;
 
@@ -453,42 +453,95 @@
   form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);input.value='';});
   $('finderPrompts').addEventListener('click',e=>{const btn=e.target.closest('[data-finder-prompt]');if(btn)ask(btn.dataset.finderPrompt);});
 
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const micButtons=[voiceSearch,voiceFinder];
+  // V61: una sola istanza Web Speech alla volta. Nessun secondo getUserMedia
+  // per visualizzare le onde: in alcuni browser interferiva con la trascrizione.
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const micButtons=[voiceSearch,voiceFinder].filter(Boolean);
+  const searchSpeechStatus=document.getElementById('searchVoiceStatus');
+  const transcriptionStatus=(where,msg)=>{
+    const target=where==='search'?searchSpeechStatus:status;
+    if(target)target.textContent=msg;
+  };
+  let recognitionButton=null;
+  function releaseRecognition(rec){
+    if(activeRecognition!==rec)return;
+    recognitionButton?.setAttribute('aria-pressed','false');
+    recognitionButton?.classList.remove('af61-listening');
+    activeRecognition=null;recognitionButton=null;
+  }
   if(!SR){
-    micButtons.forEach(el=>{if(!el)return;el.disabled=true;el.title='Riconoscimento vocale non supportato: usa la tastiera';el.setAttribute('aria-label','Microfono non disponibile in questo browser');});
-    status.textContent='Finder funziona anche senza microfono. Il riconoscimento vocale non è disponibile in questo browser.';
+    micButtons.forEach(btn=>{btn.disabled=true;btn.removeAttribute('title');btn.setAttribute('aria-label','Dettatura non disponibile in questo browser');});
+    transcriptionStatus('finder','Questo browser non supporta la dettatura. Puoi usare la tastiera.');
   }else{
-    const listen=(target,button)=>{
-      if(activeRecognition){try{activeRecognition.stop();}catch(_){}return;}
-      const rec=new SR();activeRecognition=rec;
-      rec.lang='it-IT';rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=1;
-      button.setAttribute('aria-pressed','true');
-      if(target==='finder')status.textContent='Ascolto in corso… parla ora.';
+    const listen=(where,button)=>{
+      if(activeRecognition){
+        const previous=activeRecognition,same=button===recognitionButton;
+        try{previous.abort();}catch(_){}
+        releaseRecognition(previous);
+        if(same){transcriptionStatus(where,'Dettatura interrotta.');return;}
+      }
+      if(!window.isSecureContext && location.protocol!=='file:'){
+        transcriptionStatus(where,'Il microfono richiede una connessione HTTPS.');return;
+      }
+      const rec=new SR();activeRecognition=rec;recognitionButton=button;
+      let finalText='',latestText='',hadError=false;
+      rec.lang='it-IT';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+      button.setAttribute('aria-pressed','true');button.classList.add('af61-listening');
+      transcriptionStatus(where,'Ascolto in corso… parla dopo il permesso del browser.');
+      rec.onstart=()=>transcriptionStatus(where,'Ti ascolto… parla chiaramente.');
       rec.onresult=e=>{
-        const transcript=Array.from(e.results).map(r=>r[0]?.transcript||'').join(' ').trim();
-        if(!transcript)return;
-        if(target==='search'){
-          mainSearch.value=transcript;
-          mainSearch.dispatchEvent(new Event('input',{bubbles:true}));
-          mainSearch.focus();
-        }else{
-          input.value=transcript;
-          ask(transcript);input.value='';
+        if(activeRecognition!==rec)return;
+        let interim='',confirmed=[];
+        for(let i=0;i<e.results.length;i++){
+          const part=(e.results[i][0]?.transcript||'').trim();
+          if(e.results[i].isFinal)confirmed.push(part);
+          else interim+=(interim?' ':'')+part;
+        }
+        finalText=confirmed.filter(Boolean).join(' ');
+        latestText=[finalText,interim].filter(Boolean).join(' ').trim();
+        if(latestText){
+          const field=where==='search'?mainSearch:input;
+          if(field){field.value=latestText;field.dispatchEvent(new Event('input',{bubbles:true}));}
+          transcriptionStatus(where,interim?'Trascrizione in corso…':'Testo riconosciuto.');
         }
       };
       rec.onerror=e=>{
-        const err=e.error;
-        status.textContent=err==='not-allowed'?'Microfono bloccato: consenti l’accesso nelle impostazioni del browser.':err==='audio-capture'?'Il browser non riesce ad accedere al microfono. Controlla i permessi, chiudi altre app che lo usano e riprova. Puoi sempre scrivere.':err==='no-speech'?'Non ho sentito nulla. Riprova parlando vicino al microfono.':err==='network'?'Il riconoscimento vocale del browser richiede una connessione e ora non è disponibile. La chat scritta funziona offline.':`Microfono non disponibile (${err}). Puoi scrivere.`;
+        if(activeRecognition!==rec)return;
+        hadError=true;
+        const messages={
+          'not-allowed':'Microfono non autorizzato: abilitalo nelle impostazioni del browser.',
+          'service-not-allowed':'Servizio vocale non disponibile: verifica i permessi del browser.',
+          'audio-capture':'Non riesco ad accedere al microfono. Controlla che funzioni e riprova.',
+          'no-speech':'Non ho rilevato parole. Riprova parlando più vicino al microfono.',
+          'network':'Servizio di riconoscimento vocale non raggiungibile. Verifica la connessione.',
+          'language-not-supported':'Lingua italiana non disponibile nel riconoscimento di questo browser.',
+          'aborted':'Dettatura interrotta.'
+        };
+        transcriptionStatus(where,messages[e.error]||'Riconoscimento non riuscito: puoi scrivere la domanda.');
       };
       rec.onend=()=>{
-        button.setAttribute('aria-pressed','false');activeRecognition=null;
-        if(target==='finder'&&status.textContent.startsWith('Ascolto'))status.textContent='Premi il microfono per parlare o scrivi la tua domanda.';
+        if(activeRecognition!==rec)return;
+        const transcript=(finalText||latestText).trim();
+        releaseRecognition(rec);
+        if(transcript && !hadError){
+          if(where==='finder'){
+            input.value=transcript;
+            ask(transcript);
+            input.value='';
+            transcriptionStatus(where,'Domanda trascritta e inviata.');
+          }else{
+            mainSearch.value=transcript;mainSearch.dispatchEvent(new Event('input',{bubbles:true}));
+            transcriptionStatus(where,'Testo trascritto. Premi Cerca per visualizzare i risultati.');
+          }
+        }else if(!hadError){transcriptionStatus(where,'Nessuna parola riconosciuta. Riprova.');}
       };
-      try{rec.start();}catch(_){button.setAttribute('aria-pressed','false');activeRecognition=null;status.textContent='Impossibile avviare il microfono. Puoi sempre scrivere.';}
+      try{rec.start();}catch(_){releaseRecognition(rec);transcriptionStatus(where,'Il microfono non si è avviato. Riprova o usa la tastiera.');}
     };
-    voiceSearch.addEventListener('click',()=>listen('search',voiceSearch));
-    voiceFinder.addEventListener('click',()=>listen('finder',voiceFinder));
+    voiceSearch?.addEventListener('click',()=>listen('search',voiceSearch));
+    voiceFinder?.addEventListener('click',()=>listen('finder',voiceFinder));
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&activeRecognition){const rec=activeRecognition;try{rec.abort();}catch(_){}releaseRecognition(rec);}
+    });
   }
   window.AulaFinderVoice={ask,respond:(question,classOverride,options)=>answer(question,classOverride,options),open:()=>setOpen(true),getClass:()=>selectedClass};
 })();

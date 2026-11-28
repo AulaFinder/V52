@@ -1137,5 +1137,33 @@
       "Riorganizzazione visiva del tutorial e documentazione formale delle specifiche."
     ],
     "preview": "assets/versioni-home/V58.png"
+  },
+  {
+    "number": 59,
+    "version": "V59",
+    "title": "Stabilità dei percorsi e delle interazioni",
+    "details": [
+      "Finder e percorsi ortogonali della Palestra verificati; aggiornato il tutorial."
+    ],
+    "preview": "assets/versioni-home/V59.png"
+  },
+  {
+    "number": 60,
+    "version": "V60",
+    "title": "Stabilità di Finder, piantine e guida",
+    "details": [
+      "Finder con posizione fissa e chat cancellabile; piantine e versione a apertura esclusiva."
+    ],
+    "preview": "assets/versioni-home/V60.png"
+  },
+  {
+    "number": 61,
+    "version": "V61",
+    "title": "Guida controllata e dettatura affidabile",
+    "details": [
+      "Finder sulla destra e domande in linguaggio naturale; dettatura Home e Finder.",
+      "Tutorial con ritorno alla Home, orari completi, fullscreen/zoom delle piantine e passaggio controllato tra sezioni."
+    ],
+    "preview": "assets/versioni-home/V61.png"
   }
 ]

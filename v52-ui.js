@@ -18,7 +18,7 @@
    const allowedSchedule=el.matches('[data-schedule]')&&el.closest('#orariPage')&&
      ((activeStep===1&&['classes','rooms','teachers'].includes(el.dataset.schedule))||
       (activeStep===2&&['freeRooms','freeTeachers'].includes(el.dataset.schedule)));
-   if(allowedFinder||allowedSchedule||el.matches('#themeToggle,#logoButton,.brand-title') || activeStep===0&&el.matches('[data-page="home"]'))return;
+   if(allowedFinder||allowedSchedule||el.matches('#themeToggle,#logoButton,.brand-title') || activeStep===0&&el.matches('[data-page="home"],#mobileHomeButton') || activeStep===7&&el.matches('#menuButton'))return;
    event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
   },true);
   function selectStep(n){
@@ -33,6 +33,7 @@
     document.querySelector(`#orariPage [data-schedule="${category}"]`)?.click();
    }
    if(activeStep!==4 && $('finderPanel') && !$('finderPanel').hidden){$('finderClose')?.click();}
+   if(activeStep!==5&&!$('af49MapViewer')?.hidden)$('af49ViewerClose')?.click();
    // V55: Finder parte chiuso; l'orb viene evidenziato e aperto dall'utente.
    // In "Altre funzioni" la prima interazione riguarda il logo nell'HEADER.
    requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));

@@ -224,7 +224,21 @@ Richieste accorpate
 13. Nella tappa finale del Tutorial rendere utilizzabili il logo ingrandibile dell’header, Preferiti e Cronologia, spiegandone il funzionamento attraverso prove pratiche anziché con sole descrizioni.
 14. Adattare tutte le modifiche a dispositivi desktop e mobili preservando le altre caratteristiche del sito, i dati scolastici e le risorse originali. Effettuare verifiche funzionali e responsive, documentando con chiarezza eventuali limiti di collaudo.
 
-21. REQUISITI RICORRENTI TRASVERSALI
+21. PROMPT V61 — FINDER, RICERCA VOCALE E TUTORIAL GUIDATO
+28 novembre 2026
+
+01. Posizionare Finder sul lato destro, preferibilmente sopra il pulsante Torna su, senza coprire pulsanti, testi o altri elementi interattivi in modalità desktop o mobile.
+02. Ampliare la comprensione linguistica di Finder affinché interpreti anche domande formulate liberamente e non identiche ai suggerimenti predefiniti, ad esempio «Cosa c’è domani?», utilizzando gli orari caricati senza inventare informazioni.
+03. Sostituire il simbolo del pulsante Admin con un’icona semplice e coerente con lo stile grafico degli altri controlli.
+04. Correggere la ricerca vocale nella Home e in Finder: dopo l’attivazione del microfono, il sistema deve trascrivere le parole riconosciute e gestire chiaramente i casi di assenza di supporto, mancata autorizzazione o errore.
+05. Nella prima tappa del Tutorial aggiungere un quarto sottopassaggio dedicato al pulsante Home e al ritorno alla pagina iniziale dopo la consultazione dei risultati.
+06. Nella seconda tappa del Tutorial, per ciascuna delle tre categorie Classi, Aule e Professori, aggiungere una spiegazione pratica che mostri l’orario completo dell’elemento ricercato e selezionato.
+07. Modificare l’avanzamento del Tutorial: al raggiungimento dell’ultimo sottopassaggio non passare automaticamente alla sezione successiva; richiedere un’ulteriore pressione del pulsante avanti dei sottopassaggi.
+08. Nella tappa Piantine mostrare esplicitamente l’apertura della visualizzazione a schermo intero e l’utilizzo dei controlli di ingrandimento e riduzione.
+09. Nella sezione finale del Tutorial consentire l’ingrandimento del logo dell’intestazione, l’apertura del menu e la consultazione delle sezioni Preferiti e Cronologia con sottopassaggi dedicati, conservando la coerenza con le altre parti della guida.
+10. Eseguire il controllo generale del sito, comprese le prove su desktop e mobile, senza alterare dati scolastici, piantine, percorsi e componenti non interessati dagli interventi. Aggiornare la raccolta formale dei prompt per la documentazione scolastica.
+
+22. REQUISITI RICORRENTI TRASVERSALI
 Indicazioni valide per l’intero ciclo
 
 01. Ogni nuova versione deve partire dal rilascio precedente approvato e conservarne funzioni, dati e risorse, salvo modifiche espressamente richieste.

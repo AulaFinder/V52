@@ -4,32 +4,42 @@
  const nested=new URLSearchParams(location.search).has('af52guide')||window.frameElement?.id==='af51LiveFrame';
  const HINT='aulafinder-v57-guide-state';
  const STEPS=[
-  [{selector:'#searchInput',text:'Cerca una classe (es. 4AS), un’aula (es. T.08) o la sigla di un docente (es. RO MA per Mario Rossi).'},
-   {selector:'#searchForm .search-submit',text:'Premi Cerca: il tutorial ti mostrerà i risultati reali.'},
-   {selector:'#searchResults button, #resultsPage button, #searchSuggestions button',text:'Apri un risultato. Puoi poi tornare alla Home nella demo.'}],
-  [{selector:'#orariPage .orari-category-tabs [data-schedule="classes"]',text:'Seleziona Classi.'},
-   {selector:'#scheduleQuickSearch',text:'Cerca una classe, per esempio 4AS.'},
-   {selector:'#orariPage .orari-category-tabs [data-schedule="rooms"]',text:'Seleziona Aule.'},
-   {selector:'#scheduleQuickSearch',text:'Cerca un’aula, per esempio 1.07.'},
-   {selector:'#orariPage .orari-category-tabs [data-schedule="teachers"]',text:'Seleziona Professori. La sigla RO MA indica Rossi Mario: cognome, poi nome.'},
-   {selector:'#scheduleQuickSearch',text:'Prova la sigla del docente (esempio RO MA) e seleziona un suggerimento.'}],
+  [{selector:'#searchInput',text:'Scrivi il nome di una classe, di un’aula o la sigla di un docente.'},
+   {selector:'#searchForm .search-submit',text:'Premi Cerca per visualizzare i risultati.'},
+   {selector:'#searchResults button, #resultsPage button, #searchSuggestions button',text:'Apri un risultato e scopri la scheda con le informazioni.'},
+   {selector:'#sidebar .side-link[data-page="home"], #mobileHomeButton',text:'Adesso premi Home per tornare alla schermata iniziale.'}],
+  [{selector:'#orariPage .orari-category-tabs [data-schedule="classes"]',text:'Apri gli orari delle Classi.'},
+   {selector:'#scheduleQuickSearch',text:'Cerca una classe e selezionala nei suggerimenti.'},
+   {selector:'#scheduleContents',text:'Qui trovi l’orario completo della classe selezionata: materie, docenti e aule.'},
+   {selector:'#orariPage .orari-category-tabs [data-schedule="rooms"]',text:'Passa agli orari delle Aule.'},
+   {selector:'#scheduleQuickSearch',text:'Cerca un’aula e selezionala per consultarla.'},
+   {selector:'#scheduleContents',text:'Questo è l’orario completo dell’aula, con le lezioni previste nei diversi giorni.'},
+   {selector:'#orariPage .orari-category-tabs [data-schedule="teachers"]',text:'Passa agli orari dei Professori.'},
+   {selector:'#scheduleQuickSearch',text:'Cerca un docente tramite la sigla, per esempio RO MA.'},
+   {selector:'#scheduleContents',text:'Qui consulti l’orario settimanale del docente selezionato.'}],
   [{selector:'#orariPage .orari-category-tabs [data-schedule="freeRooms"]',text:'Apri Aule libere: visualizzi le aule senza lezioni previste.'},
-   {selector:'#orariPage .orari-category-tabs [data-schedule="freeTeachers"]',text:'Apri Professori liberi: non hanno lezioni previste nell’ora selezionata.'}],
+   {selector:'#orariPage .orari-category-tabs [data-schedule="freeTeachers"]',text:'Apri Professori liberi: i docenti senza lezioni previste nell’ora scelta.'}],
   [{selector:'#navFrom',text:'Scrivi o seleziona l’aula di partenza.'},
-   {selector:'#navTo',text:'Scrivi o seleziona l’aula di arrivo, anche Palestra.'},
-   {selector:'#navigatorForm .navigator-go',text:'Mostra il percorso tra le aule lungo i corridoi.'}],
-  [{selector:'#finderLaunch',text:'Tocca l’orb di Finder, sempre nella stessa posizione, per aprire l’assistente.'},
-   {selector:'#finderQuestion',text:'Seleziona la tua classe e scrivi una domanda; Finder rimane vicino all’orb.'},
-   {selector:'#finderForm .finder-send',text:'Premi Invio per ottenere una risposta. Puoi poi svuotare la conversazione.'},
-   {selector:'#finderClearChat',text:'Prova Svuota chat per eliminare i messaggi e ricominciare.'}],
-  [{selector:'#piantinaPage .floor-options input[value="terra"]',text:'Scegli un piano da esplorare.'},
-   {selector:'#piantinaPage .plan-card:not([hidden]) svg g.room',text:'Tocca un’aula: trovi orario, navigazione e ingrandimento anche nel fullscreen.'}],
-  [{selector:'#versioniSearch',text:'Cerca una versione (esempio V40) o una funzione come Finder.'},
-   {selector:'#versioniList summary',text:'Apri una versione per leggere novità e visualizzare la sua Home.'}],
-  [{selector:'.site-header #logoButton',text:'Il logo in alto nella testata si illumina al passaggio del mouse: cliccalo per ingrandirlo.'},
-   {selector:'.site-header .brand-title',text:'La scritta AulaFinder ha una piccola animazione orbitale; puoi osservarla nella testata e nel footer.'},
-   {selector:'#themeToggle',text:'Il pulsante sole/luna cambia tra tema chiaro e scuro. Il sito segue inizialmente la preferenza del dispositivo.'},
-   {selector:'#siteFooter .team-member',text:'Tocca un ritratto per conoscere i creatori. Nel menu laterale puoi usare Preferiti per salvare risultati e Cronologia per ritrovare le ricerche recenti.'}]
+   {selector:'#navTo',text:'Scrivi o seleziona l’aula di arrivo.'},
+   {selector:'#navigatorForm .navigator-go',text:'Premi Mostra percorso e segui la linea lungo i corridoi.'}],
+  [{selector:'#finderLaunch',text:'Premi l’orb di Finder, sulla destra, per aprire l’assistente.'},
+   {selector:'#finderQuestion',text:'Scrivi una domanda, anche con parole tue, oppure usa il microfono.'},
+   {selector:'#finderForm .finder-send',text:'Invia la domanda e consulta la risposta.'},
+   {selector:'#finderClearChat',text:'Prova Svuota chat per cancellare i messaggi.'}],
+  [{selector:'#piantinaPage .floor-options input[value="terra"]',text:'Seleziona un piano da esplorare.'},
+   {selector:'#piantinaPage .plan-card:not([hidden]) svg g.room',text:'Tocca un’aula per evidenziarla e vedere le informazioni.'},
+   {selector:'#piantinaPage .plan-card:not([hidden]) .af49-plan-expand',text:'Premi il pulsante Schermo intero della piantina.'},
+   {selector:'#af49ZoomIn',text:'In schermo intero premi + per ingrandire; puoi usare anche due dita.'},
+   {selector:'#af49ZoomOut',text:'Premi − per rimpicciolire. Poi puoi chiudere la vista ingrandita.'}],
+  [{selector:'#versioniSearch',text:'Cerca una versione, per esempio V40, o una funzione come Finder.'},
+   {selector:'#versioniList summary',text:'Apri una versione per leggere i cambiamenti e visualizzarne l’anteprima.'}],
+  [{selector:'.site-header #logoButton',text:'Clicca il logo nell’intestazione per ingrandirlo.'},
+   {selector:'.site-header .brand-title',text:'Osserva l’animazione della scritta AulaFinder.'},
+   {selector:'#themeToggle',text:'Premi sole/luna per cambiare tema. All’inizio viene seguita la preferenza del dispositivo.'},
+   {selector:'#menuButton',text:'Premi Menu per aprire il pannello laterale del sito.'},
+   {selector:'#favoritesHeading',text:'Questa sezione raccoglie i risultati che scegli di salvare nei Preferiti.'},
+   {selector:'#historyHeading',text:'Qui trovi la Cronologia delle ricerche effettuate sul dispositivo.'},
+   {selector:'#siteFooter .team-member',text:'Infine, seleziona un ritratto per conoscere i creatori di AulaFinder.'}]
  ];
  const max=STEPS.length;
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,22 +61,25 @@
   addEventListener('scroll',requestPaint,{passive:true});addEventListener('resize',requestPaint,{passive:true});
   document.addEventListener('transitionend',requestPaint,true);
   function clear(){if(active){active.classList.remove('af55-guide-target');active.removeAttribute('data-af55-hint');}active=null;requestPaint();}
-  function selectTarget(){const current=STEPS[step][phase];let el=document.querySelector(current.selector);
+  function selectTarget(){const current=STEPS[step][phase];let el=[...document.querySelectorAll(current.selector)].find(node=>{const r=node.getBoundingClientRect();return !node.closest('[hidden]')&&r.width>0&&r.height>0;})||null;
    if(el?.closest('[hidden]'))el=null;
    if(!el && step===0&&phase===2)el=document.querySelector('#searchResults,#resultsPage');
    return el;
   }
   function reveal(el){if(!el)return;
-   if(el.id==='finderLaunch'||el.closest('#finderPanel'))return;
+   if(el.closest('#sidebar')){el.scrollIntoView({block:'center',behavior:'instant'});return;}
+   if(el.id==='finderLaunch'||el.closest('#finderPanel')||el.closest('#af49MapViewer'))return;
    const r=el.getBoundingClientRect();const top=scrollY+r.top-Math.min(95,innerHeight*.19);
    window.scrollTo({top:Math.max(0,top),behavior:'instant'});
   }
   function activate(){clear();
    const current=STEPS[step][phase];
-   if(step===1){const category=['classes','classes','rooms','rooms','teachers','teachers'][phase];
-    const chosen=document.querySelector('#orariPage .orari-category-tabs [aria-selected="true"]');
+   if(step===1){const category=phase<3?'classes':phase<6?'rooms':'teachers';
+    const chosen=document.querySelector('#orariPage .orari-category-tabs [aria-pressed="true"]');
     if(chosen?.dataset.schedule!==category)document.querySelector(`#orariPage [data-schedule="${category}"]`)?.click();
    }
+   if(step===7&&phase>=4&&phase<=5&&!document.getElementById('sidebar')?.classList.contains('is-open'))document.getElementById('menuButton')?.click();
+   if(step===7&&phase===6&&document.getElementById('sidebar')?.classList.contains('is-open'))document.getElementById('menuButton')?.click();
    active=selectTarget();if(active){active.classList.add('af55-guide-target');active.dataset.af55Hint=current.text;if(step!==7)reveal(active);}
    if(step===7){reveal(active);}
    requestPaint();setTimeout(requestPaint,100);post(current.text);
@@ -98,13 +111,15 @@
    const clicked=e.target.closest('button,input,select,summary,svg g.room');
    if(!clicked||!active)return;
    // La ricerca nelle categorie degli Orari deve concludersi con la scelta di un risultato.
-   if(step===1&&[1,3,5].includes(phase)&&clicked.closest('[data-schedule-search-id]')){
+   if(step===1&&[1,4,7].includes(phase)&&clicked.closest('[data-schedule-search-id]')){
      setTimeout(advance,100);return;
    }
-   if(step===0&&phase===2&&clicked.closest('#searchResults [data-choice],#searchSuggestions button,#searchResults button')){
+   if(step===0&&phase===2&&clicked.closest('#searchResults [data-choice],#searchSuggestions button,#searchResults button,#resultsPage button')){
      setTimeout(advance,110);return;
    }
-   if(step===7)return;
+   if(step===7&&phase===0&&clicked.closest('#logoButton')){setTimeout(()=>{document.getElementById('logoDialog')?.close();advance();},850);return;}
+   if(step===7&&phase===3&&clicked.closest('#menuButton')){setTimeout(advance,120);return;}
+   if(step===7&&phase!==0)return;
    const match=clicked===active||active.contains(clicked)||clicked.contains(active);
    if(!match)return;
    if(['#searchInput','#scheduleQuickSearch','#navFrom','#navTo','#finderQuestion','#versioniSearch'].includes(STEPS[step][phase].selector))return;
@@ -136,13 +151,14 @@
   },true);
   document.addEventListener('change',e=>{
     if(!e.isTrusted)return;
-    if(step===1&&[1,3,5].includes(phase)&&e.target.id==='scheduleEntity')setTimeout(advance,110);
+    if(step===1&&[1,4,7].includes(phase)&&e.target.id==='scheduleEntity')setTimeout(advance,110);
     else if(e.target===active&&e.target.matches('select,input[type="checkbox"]'))setTimeout(advance,100);
   },true);
   addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;
    if(e.data?.type==='aulafinder-v57-guide-step'){
     step=Math.max(0,Math.min(max-1,Number(e.data.step)||0));phase=0;clearTimeout(footerTimer);cancelAnimationFrame(footerFrame);
-    if(step===4&&!document.getElementById('finderPanel')?.hidden)document.getElementById('finderClose')?.click();
+    if(step!==5&&!document.getElementById('af49MapViewer')?.hidden)document.getElementById('af49ViewerClose')?.click();
+    if(step!==4&&!document.getElementById('finderPanel')?.hidden)document.getElementById('finderClose')?.click();
     setTimeout(activate,145);
    }
    if(e.data?.type==='aulafinder-v57-set-phase')changePhase(e.data.phase);
@@ -164,7 +180,7 @@
   'Apri Finder dall’orb ancorato nella parte bassa dello schermo, fai una domanda e prova a cancellare la conversazione.',
   'Scegli il piano, seleziona un’aula e prova l’ingrandimento. Non puoi uscire dalla guida andando ad altre sezioni.',
   'Cerca una versione, aprila ed esplora la sua anteprima storica.',
-  'Prova il logo ingrandibile e il titolo animato nella testata, cambia tema e conosci i creatori nel footer. Preferiti e Cronologia sono disponibili nel menu del sito completo.'
+  'Prova il logo ingrandibile e il cambio tema, poi apri il menu reale per conoscere Preferiti e Cronologia e visita il footer.'
  ];
  const guide=document.getElementById('af52LiveGuide'),holder=frame.closest('.af51-live-frame');
  holder?.classList.add('af55-natural-crop');
@@ -177,7 +193,7 @@
   head.textContent=names[step];desc.textContent=descriptions[step];no.textContent=String(step+1).padStart(2,'0')+' / 08';counter.textContent=(step+1)+' / 8';
   progress?.setAttribute('aria-valuenow',String(step+1));if(fill)fill.style.width=((step+1)/max*100)+'%';
   prev.disabled=step===0;next.textContent=step===max-1?'Ricomincia ↻':'Avanti →';
-  pp.disabled=phase===0;pn.disabled=phase===STEPS[step].length-1;
+  pp.disabled=phase===0;pn.disabled=false;pn.classList.toggle('af61-to-next',phase===STEPS[step].length-1);pn.setAttribute('aria-label',phase===STEPS[step].length-1?'Continua alla funzione successiva':'Avanti di un sottopassaggio');
   pnCount.textContent=(phase+1)+' / '+STEPS[step].length;
  }
  const send=()=>frame.contentWindow?.postMessage({type:'aulafinder-v57-guide-step',step},location.origin==='null'?'*':location.origin);
@@ -188,14 +204,14 @@
   const y=Math.max(0,scrollY+rect.top-10);
   if(rect.top<0||rect.top>innerHeight*.55)window.scrollTo({top:y,behavior:reduced()?'instant':'smooth'});
  }
- function show(n){step=Math.max(0,Math.min(max-1,n));phase=0;paintParent();send();requestAnimationFrame(place);setTimeout(send,170);}
+ function show(n){step=Math.max(0,Math.min(max-1,n));phase=0;paintParent();send();requestAnimationFrame(place);}
  tabs.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.tutorialSelect))));
  prev.addEventListener('click',()=>show(step-1));next.addEventListener('click',()=>show(step===max-1?0:step+1));
  function setPhase(n){phase=Math.max(0,Math.min(STEPS[step].length-1,n));paintParent();frame.contentWindow?.postMessage({type:'aulafinder-v57-set-phase',phase},location.origin==='null'?'*':location.origin);place();}
- pp.addEventListener('click',()=>setPhase(phase-1));pn.addEventListener('click',()=>setPhase(phase+1));
+ pp.addEventListener('click',()=>setPhase(phase-1));pn.addEventListener('click',()=>{if(phase>=STEPS[step].length-1)show(step===max-1?0:step+1);else setPhase(phase+1);});
  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!==HINT||e.data.step!==step)return;
   phase=Math.max(0,Math.min(STEPS[step].length-1,Number(e.data.phase)||0));hint.textContent=e.data.message;paintParent();
-  if(e.data.completed && step<max-1){const finished=step;setTimeout(()=>{if(step===finished&&!page.hidden)show(step+1);},850);}
+  if(e.data.completed){hint.textContent='Passaggio concluso. Premi ancora la freccia dei sottopassaggi per continuare.';}
  });
  frame.addEventListener('load',send);
  new MutationObserver(()=>{if(!page.hidden){send();place();}}).observe(page,{attributes:true,attributeFilter:['hidden']});

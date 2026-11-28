@@ -41,6 +41,17 @@
   'Tutorial: stessi componenti del sito reale, niente puntina, passaggi corretti per digitazione e selezione; avanzamento automatico dopo completamento della tappa.',
   'Conservati orari, geometrie originali delle mappe, video, immagini e dati delle versioni storiche.'
  ],documented:true,source:'Richieste di aggiornamento V60, 28 novembre 2026',preview:'assets/versioni-home/V60.png',changedFiles:['index.html','v60.css','v60-ui.js','finder.js','piantina.js','v49-ui.js','v57-tutorial.js','v52-ui.js','versioni.js','sw.js']});
+ versions.push({number:61,version:'V61',title:'Guida controllata e dettatura affidabile',details:[
+  'Finder: orb spostato sul lato destro, sopra il comando Torna su, conservando apertura, chat e ridimensionamento.',
+  'Finder: ampliata la comprensione delle domande spontanee su lezioni e materiali del giorno successivo, ad esempio «Cosa c’è domani?», utilizzando il giorno e la classe selezionati.',
+  'Ricerca vocale: unica sessione di riconoscimento del browser per Home e Finder, trascrizione progressiva, indicazioni di errore e conferma del testo riconosciuto.',
+  'Admin: pittogramma del pulsante semplificato, in linea con le altre icone del sito.',
+  'Tutorial Ricerca: quarto sottopassaggio per tornare alla Home dal risultato.',
+  'Tutorial Orari: per Classi, Aule e Professori aggiunta la spiegazione della consultazione dell’orario completo dopo la selezione.',
+  'Tutorial Piantine: prova del fullscreen e dei pulsanti di ingrandimento e riduzione.',
+  'Tutorial: il raggiungimento dell’ultimo sottopassaggio non cambia più sezione automaticamente; per continuare è necessaria una nuova pressione della freccia avanti.',
+  'Tutorial finale: verificata la disponibilità del comando d’ingrandimento del logo nell’intestazione; impostazioni e funzioni non coinvolte conservate.'
+ ],documented:true,source:'Richieste di aggiornamento V61, 28 novembre 2026',preview:'assets/versioni-home/V61.png',changedFiles:['index.html','v61.css','v61-ui.js','finder.js','v51-ui.js','v57-tutorial.js','v52-ui.js','versioni.js','versioni-data.json','sw.js']});
  const CURRENT_VERSION=Math.max(...versions.map(v=>v.number));
  const list=document.getElementById('versioniList');
  const search=document.getElementById('versioniSearch');

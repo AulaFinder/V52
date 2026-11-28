@@ -68,44 +68,14 @@
  const main=$('mainContent');
  if(main)new MutationObserver(refreshPrompts).observe(main,{subtree:true,attributes:true,attributeFilter:['hidden']});
 
- // Visual voice level: use Web Audio analyser only for graphics, never output audio.
+ // V61: l'animazione delle onde è soltanto grafica e dipende dallo stato
+ // del riconoscimento vocale. Non apriamo un secondo microfono con getUserMedia:
+ // la doppia acquisizione poteva impedire il risultato della trascrizione.
  const mics=[$('searchVoiceButton'),$('finderMic')].filter(Boolean);
- const visual=new Map();
- function stopMic(btn){
-  const v=visual.get(btn);if(v){v.active=false;cancelAnimationFrame(v.frame);v.stream?.getTracks().forEach(t=>t.stop());v.ctx?.close?.().catch(()=>{});visual.delete(btn);}
-  btn.classList.remove('af51-listening');
-  btn.style.removeProperty('--af51-volume');
- }
- async function startMic(btn){
-  if(visual.has(btn))return;
-  btn.classList.add('af51-listening');
-  const obj={active:true,frame:0,ctx:null,stream:null};visual.set(btn,obj);
-  if(reduced())return;
-  try{
-   if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext&&!window.webkitAudioContext)return;
-   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
-   if(!obj.active){stream.getTracks().forEach(t=>t.stop());return;}obj.stream=stream;
-   const ctx=new (window.AudioContext||window.webkitAudioContext)();obj.ctx=ctx;
-   const analyser=ctx.createAnalyser();analyser.fftSize=256;
-   ctx.createMediaStreamSource(stream).connect(analyser); // intentionally NOT connected to speakers
-   const buffer=new Uint8Array(analyser.frequencyBinCount),bars=[...btn.querySelectorAll('.af51-wave i')];
-   function paint(){
-    if(!obj.active)return;
-    analyser.getByteFrequencyData(buffer);
-    bars.forEach((el,i)=>{
-     const from=2+i*10,to=Math.min(buffer.length,from+10);
-     let sum=0;for(let j=from;j<to;j++)sum+=buffer[j];
-     const level=Math.max(.2,Math.min(1.1,sum/Math.max(1,to-from)/85));
-     el.style.setProperty('--af51-bar',level.toFixed(2));
-    });obj.frame=requestAnimationFrame(paint);
-   }paint();
-  }catch(_){/* Recognizer may still work while WebAudio permission is unavailable. */}
- }
  mics.forEach(btn=>{
-  const monitor=new MutationObserver(()=>{if(btn.getAttribute('aria-pressed')==='true')startMic(btn);else stopMic(btn);});
-  monitor.observe(btn,{attributes:true,attributeFilter:['aria-pressed']});
+   const sync=()=>btn.classList.toggle('af51-listening',btn.getAttribute('aria-pressed')==='true');
+   new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['aria-pressed']});sync();
  });
- document.addEventListener('visibilitychange',()=>{if(document.hidden)mics.forEach(stopMic);});
 
  // V53: eliminati i listener di illuminazione al puntatore sulla sidebar,
  // nelle Versioni e sui pulsanti. La navigazione resta identica.
