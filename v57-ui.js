@@ -50,7 +50,7 @@
  // Demo: i preferiti e la cronologia non devono mai comparire né essere modificati.
  if(nested){
   document.documentElement.classList.add('af57-demo');
-  document.addEventListener('click',e=>{
+  if(!new URLSearchParams(location.search).has('af66guide'))document.addEventListener('click',e=>{
    if(!e.isTrusted)return;
    if(e.target.closest('[data-favorite-kind],[data-fav-open],[data-fav-remove],#clearHistoryButton,#clearFavoritesButton')){
     e.preventDefault();e.stopImmediatePropagation();

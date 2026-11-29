@@ -19,7 +19,7 @@
  const roomName=viewer.querySelector('#af54MapRoomName');
  const navigate=viewer.querySelector('#af54MapNavigate');
  const schedule=viewer.querySelector('#af54MapSchedule');
- function clearSelection(){selectedRoom='';selection.hidden=true;stage.querySelectorAll('.af49-room-highlight').forEach(el=>el.classList.remove('af49-room-highlight'));stage.querySelectorAll('.af58-viewer-selection').forEach(el=>el.remove());}
+ function clearSelection(){selectedRoom='';roomName.textContent='';selection.hidden=true;schedule.hidden=true;stage.querySelectorAll('.af49-room-highlight').forEach(el=>el.classList.remove('af49-room-highlight'));stage.querySelectorAll('.af58-viewer-selection').forEach(el=>el.remove());}
  function selectRoom(g){
   const name=(g.dataset.t||'').split('·')[0].trim();
   const actions=window.AFPiantina?.getRoomActions?.(name);
@@ -32,12 +32,11 @@
   // Stessa selezione SVG della mappa normale, comprese dimensioni e colorazione.
   const cx=Number(g.dataset.cx),cy=Number(g.dataset.cy),scale=Number(g.dataset.s)||1;
   if(Number.isFinite(cx)&&Number.isFinite(cy)){
-    const clone=g.cloneNode(true);clone.classList.remove('room','af49-room-highlight');clone.classList.add('sel-clone','af58-viewer-selection');
-    clone.removeAttribute('tabindex');clone.setAttribute('aria-hidden','true');
-    clone.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) rotate(180) translate(${-cx} ${-cy})`);
-    (stage.querySelector('svg.plan .top')||stage.querySelector('svg.plan')).append(clone);
+    // Evidenzia l'aula autentica senza creare un doppione sopra la mappa.
+    // La selezione resta cliccabile e mantiene dimensioni e posizione originali.
+    g.classList.add('af49-room-highlight');
   }
-  viewer.querySelector('#af49ViewerNote').textContent='';
+  viewer.querySelector('#af49ViewerNote').textContent='Aula '+selectedRoom+' selezionata: usa i pulsanti nella barra superiore.';
  }
  function executeSelection(kind){
   const room=selectedRoom;if(!room)return;
@@ -56,14 +55,12 @@
  function showFloor(card){
   const svg=card.querySelector('svg.plan');if(!svg)return;
   opener=document.activeElement;
-  const selectedOriginal=card.querySelector('.sel-clone,[data-af-map-selected]');
-  const selectedCode=selectedOriginal?.dataset?.t?.split('·')[0]?.trim()||'';
-  stage.replaceChildren();selection.hidden=true;selectedRoom='';
+  clearSelection();stage.replaceChildren();
   const copy=svg.cloneNode(true);copy.classList.add('af49-viewer-plan');copy.removeAttribute('id');
-  copy.querySelectorAll('.sel-clone').forEach(el=>el.remove());
-  copy.querySelectorAll('g.room').forEach(g=>{g.removeAttribute('tabindex');g.removeAttribute('role');g.setAttribute('aria-hidden','true');});
+  copy.querySelectorAll('.sel-clone,.af58-viewer-selection').forEach(el=>el.remove());
+  copy.querySelectorAll('.af49-room-highlight,[data-af-map-selected]').forEach(el=>{el.classList.remove('af49-room-highlight');el.removeAttribute('data-af-map-selected');});
+  copy.querySelectorAll('g.room').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.removeAttribute('aria-hidden');g.setAttribute('aria-label','Seleziona '+(g.dataset.t||'aula').split('·')[0].trim());});
   stage.append(copy);
-  if(selectedCode){const found=[...copy.querySelectorAll('g.room')].find(g=>(g.dataset.t||'').split('·')[0].trim()===selectedCode);if(found)selectRoom(found);}
   viewer.querySelector('#af49ViewerTitle').textContent=card.querySelector('.plan-banner h2')?.textContent||'Piantina';
   viewer.dataset.theme=document.documentElement.dataset.theme||'light';
   viewer.hidden=false;document.body.classList.add('af49-map-fullscreen-open');
@@ -78,7 +75,7 @@
   viewer.querySelector('#af49ViewerClose').focus({preventScroll:true});
   if(!selectedRoom)viewer.querySelector('#af49ViewerNote').textContent='Trascina per esplorare e usa due dita per ingrandire.';
   // Fullscreen API opzionale: l'overlay funziona anche su Safari senza supporto alla API.
-  if(viewer.requestFullscreen){
+  if(viewer.requestFullscreen&&!document.documentElement.classList.contains('af73-tour')&&!new URLSearchParams(location.search).has('af67guide')){
    try {
     const p=viewer.requestFullscreen();
     p?.then?.(()=>{
@@ -121,7 +118,7 @@
   if(e.pointerType==='mouse'&&e.button!==0)return;
   activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   try{scene.setPointerCapture(e.pointerId);}catch(_){}
-  if(activePointers.size===1){pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:scene.scrollLeft,top:scene.scrollTop,moved:false};pinch=null;}
+  if(activePointers.size===1){pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:scene.scrollLeft,top:scene.scrollTop,moved:false,room:e.target.closest?.('g.room')||null};pinch=null;}
   else if(activePointers.size===2){const info=pairInfo();pinch={...info,zoom};pan=null;lastGestureTime=performance.now();}
  });
  scene.addEventListener('pointermove',e=>{
@@ -142,8 +139,14 @@
    if(pan.moved){scene.scrollLeft=pan.left-dx;scene.scrollTop=pan.top-dy;lastGestureTime=performance.now();e.preventDefault();}
   }
  });
+ let lastRoomTap=-Infinity;
  function pointerFinish(e){
   const wasPinching=activePointers.size>=2;
+  // Il pointer capture serve allo scroll, ma sposta il click sulla scena.
+  // Se non c'e stato trascinamento, selezioniamo l'aula puntata in origine.
+  if(e.type==='pointerup'&&!wasPinching&&pan?.id===e.pointerId&&!pan.moved&&pan.room&&performance.now()-lastGestureTime>280){
+    selectRoom(pan.room);lastRoomTap=performance.now();
+  }
   activePointers.delete(e.pointerId);
   if(wasPinching||pan?.moved)lastGestureTime=performance.now();
   pinch=null;
@@ -167,14 +170,14 @@
   }
  });
  scene.addEventListener('click',e=>{
-  if(performance.now()-lastGestureTime<280){e.preventDefault();return;}
-  // V60: il fullscreen è una vista di sola consultazione; il click non cambia selezione.
-  e.preventDefault();
+  if(performance.now()-lastGestureTime<280 || (e.detail!==0&&performance.now()-lastRoomTap<350)){e.preventDefault();return;}
+  const g=e.target.closest?.('g.room');
+  if(g && stage.contains(g)){e.preventDefault();selectRoom(g);}
  });
  scene.addEventListener('keydown',e=>{
   if(!['Enter',' '].includes(e.key))return;
-  // Le stanze rimangono non selezionabili nel fullscreen.
-  e.preventDefault();
+  const g=e.target.closest?.('g.room');
+  if(g && stage.contains(g)){e.preventDefault();selectRoom(g);}
  });
  document.addEventListener('fullscreenchange',()=>{
   if(!document.fullscreenElement&&!viewer.hidden){

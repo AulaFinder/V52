@@ -10,7 +10,7 @@
      const scale=Math.min(1,Math.max(.2,w/1024));
      holder.style.setProperty('--v53-guide-scale',String(scale));
      holder.style.setProperty('--v53-guide-height',Math.round(960*scale)+'px');
-     frame.title='Demo AulaFinder originale in scala, interattiva solo nella funzione corrente';
+     frame.title='Ritaglio interattivo della funzione reale di AulaFinder';
    };
    if('ResizeObserver' in window)new ResizeObserver(fit).observe(holder);
    window.addEventListener('resize',fit,{passive:true});

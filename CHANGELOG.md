@@ -1,3 +1,71 @@
+## V75 · 29 novembre 2026
+
+- Rimossi contatori promozionali, conteggi nelle schede e messaggio conclusivo.
+- Logo originale nella testata; card e comandi di avvio conservati.
+- Guida interattiva invariata, contatore operativo durante la guida conservato.
+- Corretto il registro V74 e aggiunta V75.
+
+## V74 · 29 novembre 2026
+
+- Rifinitura grafica e delle istruzioni del tutorial.
+
+## V73 · 29 novembre 2026
+
+- Tutorial sulle schermate native, senza iframe.
+- Anteprime V68/V69 recuperate dagli ZIP originali.
+- Marchio V72 conservato.
+
+## V72 — 29 novembre 2026
+
+- Ripristinati i due tracciati SVG originali della V67, identici al disegno storico V50/V65, senza ellisse ridisegnata.
+- Ripristinati gradiente animato, proporzioni, luce e sfera del marchio storico. Un solo elettrone si muove sul tracciato originale, con pausa e ripresa.
+- Finder, piantine, orari e tutorial V71 conservati.
+
+## V71 — 29 novembre 2026
+
+- Geometria dell’ellisse ispirata al GIF e allo screenshot allegati dall’utente, non un'immagine del marchio.
+- Due livelli SVG: il tratto posteriore passa dietro Aula e quello anteriore davanti. Un solo elettrone percorre entrambe le metà, con avvio, arresto e ripresa.
+- Aureola neon multistrato, nucleo brillante, gradiente bianco/turchese animato e animazione di tocco conservata.
+- Dimensioni adattate a desktop e mobile, rimuovendo il limite di larghezza SVG ereditato.
+- Applicato a header, menu, footer e tutorial.
+- Archivio versioni, anteprima effettiva e cache PWA v71-1 aggiornati.
+
+La cartella del sito può essere pubblicata mantenendo i percorsi relativi. Per il tutorial usare HTTP(S).
+
+## V69 — 29 novembre 2026
+
+- Finder: animazione geometrica FLIP in entrambe le direzioni (270/235 ms); posizione dell’orb e chiusura originali conservate.
+- Marchio: un solo elettrone più piccolo su orbita SVG chiusa, con avvio/arresto continuo e tracciato più sottile attorno ad Aula.
+- Fullscreen: ripartenza senza selezione; corretta la precedenza CSS di `hidden` nel tema scuro. Nome e azioni solo dopo un click/tap su aula navigabile; palette approvata invariata.
+- Focus delle schermate ordinarie ciano; giallo ambra mantenuto nella guida.
+- Tutorial: 8 tappe, 44 sottopassaggi, controlli reali, ritaglio dinamico, avanzamento/ritorno/salto liberi, ricarica, preparazione dei prerequisiti quando si salta e handshake di caricamento.
+- Versioni: V69 attuale; cache PWA v69-1. Nessuna modifica ai dati scolastici o alla geometria dei percorsi.
+
+## V68 — 29 novembre 2026
+
+- Admin: animazione del lucchetto dopo password corretta e tipografia del pulsante rivista.
+- Piantine fullscreen: palette della tendina scura originale, nessun riquadro supplementare.
+- Marchio: un solo elettrone per istanza, avvio/arresto della medesima animazione.
+- Finder: cambio dimensioni rapido senza deformazione del testo; dock V67 conservato.
+- Tutorial: ritaglio del sito reale, evidenziazione ambra, avanzamento automatico e salto sempre disponibile; rimosso il controller legacy concorrente.
+- Versioni: V68 corrente, V67 precedente; corretta duplicazione V64. Verifiche statiche superate, browser bloccato; anteprima fotografica V68 non disponibile.
+
+## V65 — Marchio V50, Admin e tutorial
+
+- Ripristino del comportamento grafico V50 per la scritta AulaFinder.
+- Miglioramento del contrasto dei testi Admin.
+- Sincronizzazione delle schede dell’archivio Versioni fino alla V65.
+- Nuovo controller per le otto sezioni del tutorial, con le schermate originali e senza i vecchi handler concorrenti.
+- Orari, asset originali e algoritmo del navigatore invariati.
+
+## V64 — Piantine fullscreen, navigatore e menu (29 novembre 2026)
+
+- Selezione aule da fullscreen con gesture, click e tastiera.
+- Orbita AulaFinder riportata sul marchio.
+- Barra dei percorsi davanti a stanze e scale; maggiore centratura nelle corsie.
+- Stato di Orari corretto quando si cambia sezione.
+- Due edizioni mantenute, senza modifiche ai dati.
+
 ## V60 — 28 novembre 2026
 Stabilità di Finder, piantine, Versioni e tutorial; dettagli in README_V60.md.
 
@@ -419,3 +487,12 @@ Stabilità di Finder, piantine, Versioni e tutorial; dettagli in README_V60.md.
 ## V62 — 29 novembre 2026
 - Finder a destra senza sovrapposizioni nei viewport collaudati; nomi docente verificati nella ricerca scritta/vocale.
 - Tutorial Ricerca e tappa finale corretti; versione attuale V62 e anteprima sincronizzate; riparato tag CSS malformato.
+
+
+# AulaFinder V70 · revisione su V69
+
+- Orbita: curva storica V65/V50 ripristinata anche sui tratti visibili e sulla traiettoria dell’unico elettrone.
+- Focus Giorno/Ora: rimossi i colori ambra alla fonte e regole specifiche ciano; la guida rimane gialla.
+- Tutorial: nuovo controller e isolamento dei componenti reali nel flusso DOM; nessun ritaglio mediante spostamento verticale dell’iframe. I passaggi non dipendono dal completamento per avanzare.
+- Finder e piantine: comportamento normale conservato dalla V69.
+- Cache PWA v70-2. Per provare la guida in locale, usare un server HTTP.

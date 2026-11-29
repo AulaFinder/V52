@@ -53,7 +53,7 @@ html[data-theme="dark"] #tutorialPage .af54-guide-controls button{background:#23
 #af49MapViewer #af54MapRoomName{font-weight:800;color:#d1faf0;font-size:14px;max-width:100%;overflow-wrap:anywhere}
 #af49MapViewer .af54-map-selection button{border:1px solid #b1d6cd;border-radius:8px;padding:8px 10px;min-height:40px;background:#eef8f6;color:#143c48;font-size:12px;font-weight:800;cursor:pointer}
 #af49MapViewer .af54-map-selection button:hover{background:#d2ece6}
-#af49MapViewer .af54-map-selection button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+#af49MapViewer .af54-map-selection button:focus-visible{outline:3px solid #56d9df;outline-offset:2px}
 #af49MapViewer .af49-viewer-buttons{flex:0 0 auto;margin-left:auto}
 #af49MapViewer .af49-map-viewer-scene{
  position:relative!important;inset:auto!important;flex:1 1 auto!important;min-height:0!important;
@@ -63,7 +63,7 @@ html[data-theme="dark"] #tutorialPage .af54-guide-controls button{background:#23
 #af49MapViewer .af49-map-viewer-stage{flex-shrink:0!important;margin:auto!important}
 #af49MapViewer .af49-map-viewer-note{position:relative!important;inset:auto!important;flex:0 0 auto;min-height:32px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
 #af49MapViewer .af49-map-viewer-stage svg g.room{cursor:pointer;outline:none}
-#af49MapViewer .af49-map-viewer-stage svg g.room:focus-visible .box{stroke:#e0a100!important;stroke-width:2.6px!important}
+#af49MapViewer .af49-map-viewer-stage svg g.room:focus-visible .box{stroke:#56d9df!important;stroke-width:2.6px!important}
 @media(max-width:680px){
  #af49MapViewer .af49-map-viewer-bar{padding:7px 8px}
  #af49MapViewer .af54-map-header{flex:1 1 100%}

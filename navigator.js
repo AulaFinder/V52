@@ -381,11 +381,36 @@
     const {nx,valid,coord,clearance}=grid;
     const validCells=[];
     for(let i=0;i<valid.length;i++)if(valid[i])validCells.push(i);
-    function nearest(loc){let best=-1,dist=Infinity;
+    // Entry-point selection: a hallway cell must connect to its own room without
+    // cutting through another room. P.03 previously connected via P.05.
+    const roomEntries=actualHall._entries||(actualHall._entries=new Map());
+    function nearest(loc){
+      const cacheKey=floor+'|'+loc.id+'|'+loc.cx+'|'+loc.cy;
+      if(roomEntries.has(cacheKey))return roomEntries.get(cacheKey);
       const anchor=loc.id==='Palestra'?point(loc.cx,loc.cy):centerOf(loc);
-      for(const i of validCells){const p=coord(i),d=(p.x-anchor.x)**2+(p.y-anchor.y)**2;
-        if(d<dist){dist=d;best=i;}}
-      return best;
+      const otherRooms=loc.id==='Palestra'?[]:locations.filter(q=>q.floor===floor&&q!==loc&&canon(q.id)!==canon(loc.id)).map(q=>q.rect);
+      const intersects=(a,b,r)=>{
+        const x1=r.x+.48,x2=r.x+r.w-.48,y1=r.y+.48,y2=r.y+r.h-.48;
+        if(Math.abs(a.x-b.x)<.001)return a.x>x1&&a.x<x2&&Math.max(a.y,b.y)>y1&&Math.min(a.y,b.y)<y2;
+        if(Math.abs(a.y-b.y)<.001)return a.y>y1&&a.y<y2&&Math.max(a.x,b.x)>x1&&Math.min(a.x,b.x)<x2;
+        return false;
+      };
+      let best=-1,bestScore=Infinity;
+      for(const i of validCells){
+        const p=coord(i),dist=Math.abs(p.x-anchor.x)+Math.abs(p.y-anchor.y);
+        // Scegli un accesso sul corridoio, preferendo celle lontane dai muri.
+        // La penalita non puo spostare l'ingresso verso un'altra stanza.
+        const centeredDist=dist+Math.max(0,5-clearance[i])*5;
+        if(centeredDist>=bestScore)continue;
+        if(loc.id!=='Palestra'){
+          const a=[anchor,point(anchor.x,p.y),p],b=[anchor,point(p.x,anchor.y),p];
+          const safe=path=>path.slice(1).every((v,k)=>!otherRooms.some(r=>intersects(path[k],v,r)));
+          if(!safe(a)&&!safe(b))continue;
+        }
+        if(centeredDist<bestScore){bestScore=centeredDist;best=i;}
+      }
+      if(best<0){for(const i of validCells){const p=coord(i),d=distance(p,anchor);if(d<bestScore){bestScore=d;best=i;}}}
+      roomEntries.set(cacheKey,best);return best;
     }
     const source=nearest(start),target=nearest(end);
     if(source<0||target<0)return null;
@@ -427,7 +452,7 @@
         // A decisive penalty for bends avoids the staircase/zigzag effect.
         // Near doors, a short segment close to a wall is still allowed.
         const turn=oldDir===d?0:72;
-        const clearancePenalty=24.0/(clearance[next]+1.2);
+        const clearancePenalty=56.0/(clearance[next]+1.2);
         const v=(next<<2)|d;
         const candidate=g+1+turn+clearancePenalty;
         if(candidate+1e-8<costs[v]){costs[v]=candidate;prev[v]=u;push(v,candidate);}
@@ -566,28 +591,11 @@
         layer.append(svgNode('path',{d,class:'nav-route-polyline'}));
       }
       const a=hallway[0],b=hallway.at(-1);
-      // V58: i locali sono disegnati sopra il tracciato principale. Nei
-      // raccordi della palestra questo nascondeva l'ultimo tratto, lasciando
-      // la linea apparentemente ferma sulla parete. Ridisegniamo SOLO il
-      // raccordo dentro la stanza, sopra il suo riempimento e sotto i pin.
-      const gymOverlaySegments=[];
-      if(start?.id==='Palestra'&&beginning.length>1)gymOverlaySegments.push(beginning);
-      if(end?.id==='Palestra'&&ending.length>1)gymOverlaySegments.push(ending);
-      if(gymOverlaySegments.length){
-        const detail=svgNode('g',{class:'nav-route-gym-overlay','aria-hidden':'true'});
-        gymOverlaySegments.forEach(segment=>{
-          const detailPath='M '+segment.map((p,i)=>(i?'L ':'')+fmt(p.x)+' '+fmt(p.y)).join(' ');
-          detail.append(svgNode('path',{d:detailPath,class:'nav-route-shadow'}));
-          detail.append(svgNode('path',{d:detailPath,class:'nav-route-polyline'}));
-        });
-        // Inserimento successivo dopo le stanze, non prima: è la differenza
-        // tra una linea che ARRIVA al centro e una linea nascosta dall'aula.
-        // Set the detail immediately above rooms; marker overlay is inserted afterwards.
-        const target=map.querySelector('.plan-rotated')||map;
-        target.appendChild(detail);
-      }
-      const firstRoom=map.querySelector('g.room');
-      if(firstRoom)firstRoom.parentNode.insertBefore(layer,firstRoom);else (map.querySelector('.plan-rotated')||map).appendChild(layer);
+      // V64: un solo tratto continuo, sopra a muri, aule, bordi e scale.
+      // Non ridisegniamo il raccordo della palestra: il doppio stroke creava
+      // uno scalino visivo al confine tra stanza e corridoio.
+      // I marcatori vengono aggiunti dopo, in modo da restare leggibili.
+      (map.querySelector('.plan-rotated')||map).appendChild(layer);
 
       // V46: la legenda corrisponde esattamente ai simboli presenti sulla mappa.
       // Partenza: doppio cerchio; scale ENTRATA e USCITA: unico cerchio verde acqua;

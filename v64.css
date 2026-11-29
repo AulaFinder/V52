@@ -1,0 +1,49 @@
+/* AulaFinder V64 - interventi mirati: fullscreen, stato Orari, orbita e percorsi. */
+/* I gruppi SVG nel visualizzatore devono poter ricevere input mouse/touch. */
+#af49MapViewer .af49-map-viewer-stage svg.plan g.room{cursor:pointer!important;pointer-events:visiblePainted!important}
+#af49MapViewer .af49-map-viewer-stage svg.plan g.room .box,
+#af49MapViewer .af49-map-viewer-stage svg.plan g.room .entrance-box{pointer-events:visiblePainted!important}
+#af49MapViewer .af49-map-viewer-stage svg.plan g.room.af49-room-highlight .box,
+#af49MapViewer .af49-map-viewer-stage svg.plan g.room.af49-room-highlight .entrance-box{
+  fill:#26a7a9!important;stroke:#0e6f80!important;stroke-width:2!important;
+}
+html[data-theme="dark"] #af49MapViewer .af49-map-viewer-stage svg.plan g.room.af49-room-highlight .box,
+html[data-theme="dark"] #af49MapViewer .af49-map-viewer-stage svg.plan g.room.af49-room-highlight .entrance-box{
+  fill:#26a7a9!important;stroke:#c0fff3!important;
+}
+#af49MapViewer .af49-map-viewer-stage svg.plan g.room.af49-room-highlight .room-number,
+#af49MapViewer .af49-map-viewer-stage svg.plan g.room.af49-room-highlight .room-name-hidden{
+  fill:#092f38!important;
+}
+/* Orbita classica sopra le lettere 'Aula', senza spostamenti di layout su hover. */
+.site-header .brand-title .brand-aula-orbit,
+.site-footer .brand-title .brand-aula-orbit,
+.sidebar-brand .brand-title .brand-aula-orbit,
+.site-header .brand-title:hover .brand-aula-orbit,
+.site-footer .brand-title:hover .brand-aula-orbit,
+.sidebar-brand:hover .brand-aula-orbit{
+  top:50%!important;left:-31%!important;width:157%!important;height:240%!important;
+  transform:translateY(-50%)!important;translate:none!important;
+  z-index:5!important;overflow:visible!important;
+}
+.brand-title .brand-aula{isolation:isolate;overflow:visible!important}
+.brand-title .orbit-front{opacity:1!important;visibility:visible!important}
+.brand-title .orbit-electron-traveler,
+.brand-title:hover .orbit-electron-traveler,
+.brand-title:focus-visible .orbit-electron-traveler{
+  opacity:1!important;animation:aulaFinderOrbitLap 5.2s linear infinite!important;
+}
+@media (prefers-reduced-motion:reduce){
+ .brand-title .orbit-electron-traveler,
+ .brand-title:hover .orbit-electron-traveler{animation:none!important;opacity:0!important}
+}
+/* Linea del navigatore sempre davanti a stanze, contorni e scale;
+   il tratto e' unico e i pin sono sovrapposti successivamente. */
+#navigatorPage .navigator-map .nav-route-layer{pointer-events:none!important;isolation:isolate}
+#navigatorPage .navigator-map .nav-route-polyline{
+  display:block!important;fill:none!important;stroke:#ffd94f!important;stroke-width:3.7!important;
+  stroke-linejoin:round!important;stroke-linecap:round!important;
+  filter:drop-shadow(0 0 2px #91701380)!important;
+}
+#navigatorPage .navigator-map .nav-route-shadow{display:none!important}
+@media (prefers-reduced-motion:reduce){#navigatorPage .navigator-map .nav-route-polyline{filter:none!important}}

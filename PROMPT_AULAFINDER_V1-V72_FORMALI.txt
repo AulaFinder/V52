@@ -1,0 +1,612 @@
+AulaFinder
+
+RACCOLTA DEI PROMPT DI SVILUPPO
+
+Dalla definizione del progetto alla versione V67
+
+Documento di specifiche richieste
+
+Riformulazione delle indicazioni inviate durante lo sviluppo del sito, organizzate per fase e versione, con un linguaggio adatto alla presentazione scolastica.
+
+Oggetto del documento
+
+Questo elaborato riporta ciò che è stato richiesto al progetto. Non descrive l’esito di ciascuna modifica e non sostituisce il collaudo del sito.
+
+Indice dei prompt
+
+1. Scopo e criteri del documento
+
+2. Ideazione e prime fasi (V1–V11)
+
+3. Espansione delle funzioni (V12–V29)
+
+4. Consolidamento dell’interfaccia (V30–V44)
+
+5. Prompt V45 — Funzioni avanzate e identità del prodotto
+
+6. Prompt V46 — Animazioni di marchio e leggibilità del percorso
+
+7. Prompt V47 — Precisazione delle destinazioni e tutorial
+
+8. Prompt V48 — Tutorial reale, Finder e archivio Versioni
+
+9. Prompt V49 — Revisione generale dell’esperienza
+
+10. Prompt V50 — Affinamento progressivo
+
+11. Prompt V51 — Finder, Admin e tutorial integrato
+
+12. Prompt V52 — Rinnovamento visivo e interazioni
+
+13. Prompt V53 — Semplificazione e accessibilità
+
+14. Prompt V54 — Tutorial mirato e piantine fullscreen
+
+15. Prompt V55 — Guida per ritaglio e interazioni assistite
+
+16. Prompt V56 — Focus della guida e visibilità dei percorsi
+
+17. Prompt V57 — Guida, Finder, Versioni e accesso Admin
+
+18. Prompt V58 — Rifinitura conclusiva e documentazione
+
+19. Prompt V59 — Stabilizzazione finale e verifiche dei percorsi
+
+20. Prompt V60 — Stabilizzazione della guida, Finder e piantine
+
+21. Prompt V61 — Finder, ricerca vocale e tutorial guidato
+
+22. Prompt V62 — Docenti per nome e guida alla ricerca
+
+23. Prompt V63 — Verifica anagrafica docenti e revisione funzionale
+
+24. Prompt V64 — Piantine fullscreen, navigatore e coerenza dell’interfaccia
+
+25. Prompt V65 — Marchio originale e ricostruzione del tutorial
+
+26. Prompt V66 — Tutorial guidato e stabilizzazione di Finder
+
+27. Prompt V67 — Marchio interattivo, Finder e tutorial guidato
+
+28. V68 — Correzioni conclusive dell’interfaccia e del tutorial
+
+01  Animare l’apertura del lucchetto Admin soltanto dopo la convalida della password, curando anche la tipografia del pulsante Admin.
+02  Riutilizzare esattamente la palette azzurra della tendina delle aule nel tema scuro per i pulsanti del fullscreen, senza un riquadro attorno alla selezione.
+03  Utilizzare un solo elettrone per ciascun marchio AulaFinder: il clic deve avviare e interrompere l’orbita dello stesso elemento, evitando la presenza contemporanea di un elettrone immobile e uno animato.
+04  Accelerare la transizione tra Finder massimizzato e ridotto senza deformare il testo o rendere visibili ridimensionamenti intermedi; conservare la posizione approvata nella V67.
+05  Riparare il riconoscimento delle azioni del tutorial, consentire il salto di ogni passaggio e utilizzare un’evidenziazione evidente e non ciano. Mostrare soltanto il ritaglio della funzione reale del sito, senza consentire lo scorrimento manuale dell’intera pagina interna.
+06  Eseguire i controlli di integrità, sintassi e comportamento disponibili, conservando i dati reali, le funzioni non coinvolte e le risorse della V67. Dichiarare espressamente ogni limite di verifica.
+
+29. Requisiti ricorrenti trasversali
+
+1. Scopo e criteri del documento
+
+INTRODUZIONE
+
+01  Il presente elaborato raccoglie le richieste di sviluppo formulate progressivamente per AulaFinder. I messaggi originali sono rielaborati in forma scolastica e professionale, mantenendo gli obiettivi e le principali condizioni indicate dal committente.
+
+02  Il documento presenta richieste e indicazioni progettuali, non risultati già ottenuti, registri di modifiche o attestazioni di collaudo. Le microcorrezioni ripetute vengono accorpate in requisiti funzionali più chiari; quando una versione successiva modifica una richiesta precedente, prevale la prescrizione più recente.
+
+03  Le fasi iniziali V1–V44 sono riepilogate per temi sulla base delle specifiche iniziali conservate e delle informazioni disponibili sul percorso progettuale: non costituiscono trascrizioni letterali di tutti i prompt di quel periodo. I prompt dalla V45 alla V62 sono invece riportati con maggiore dettaglio, pur senza riprodurne ogni singola frase.
+
+2. Ideazione e prime fasi (V1–V11)
+
+RICHIESTE INIZIALI
+
+01  Realizzare un sito web dedicato all’orientamento scolastico e alla consultazione degli orari, utilizzando HTML, CSS e JavaScript, con layout responsive conforme ai wireframe forniti per computer e smartphone.
+
+02  Definire l’identità visiva AulaFinder mediante un logo originale con le lettere A e F e richiami alla lente di ricerca; adottare un linguaggio grafico riconoscibile, basato su tonalità ciano, azzurro e gradiente, evitando un aspetto generico.
+
+03  Impostare una Home che consenta di cercare aule, classi e docenti tramite nome, sigla o codice; il sistema deve utilizzare il giorno e l’ora selezionati per mostrare risultati pertinenti.
+
+04  Prevedere un calendario scolastico dal lunedì al venerdì, dalla prima alla sesta ora, con risultati consultabili e accesso alle informazioni dell’orario completo quando disponibili.
+
+05  Strutturare il menu con sezioni principali, area Orari e Cronologia; consentire il ritorno alla Home e l’ingrandimento del logo. In una prima fase Tutorial e Piantine possono essere predisposti come sezioni da sviluppare.
+
+06  Migliorare nel tempo presentazione dei risultati, leggibilità delle tabelle, ricerca dei docenti, gestione delle sigle, icone, cronologia e disposizione dei controlli, preservando la coerenza dei dati scolastici.
+
+3. Espansione delle funzioni (V12–V29)
+
+RICHIESTE ACCORPATE
+
+01  Introdurre piantine interattive dei diversi piani dell’edificio, con aule identificabili e collegamenti dalle ricerche; quando un ambiente viene selezionato, la mappa deve rendere immediatamente riconoscibile e raggiungibile la sua posizione.
+
+02  Permettere la consultazione delle piantine anche da smartphone tramite scorrimento, centratura e adattamento delle dimensioni, senza nascondere le aule o renderne difficoltosa la selezione.
+
+03  Realizzare un footer coerente con l’identità visiva del progetto, contenente le informazioni sul gruppo di lavoro e i ritratti dei creatori, mantenendo un comportamento responsive.
+
+04  Sviluppare il Navigatore per cercare un percorso tra ambienti scolastici, includendo scale, ascensori e passaggi fra piani; il tracciato deve essere comprensibile e seguire gli spazi realmente percorribili.
+
+05  Riorganizzare Orari in sezioni dedicate a classi, aule, docenti e disponibilità. Introdurre, ove richiesto, preferiti, cronologia consultabile ed eliminabile e suggerimenti di ricerca pertinenti.
+
+06  Curare l’accessibilità da tastiera, il contrasto, i metadati e l’adattabilità ai diversi schermi; prevedere l’uso tramite browser e, successivamente, l’installazione come applicazione web progressiva.
+
+4. Consolidamento dell’interfaccia (V30–V44)
+
+RICHIESTE ACCORPATE
+
+01  Rendere i percorsi interni sempre più fedeli alle piantine, evitando attraversamenti delle aule e deviazioni inutili; prestare particolare attenzione alla palestra, ai piani differenti e alle transizioni tramite scale.
+
+02  Conservare la geometria corretta delle mappe e i dati originari, correggendo soltanto le incongruenze segnalate senza alterare arbitrariamente la disposizione degli ambienti.
+
+03  Migliorare l’orientamento delle piantine, la centratura degli elementi e i comandi su dispositivi piccoli; mantenere uniformità di icone, stati di selezione e legenda.
+
+04  Integrare e rifinire animazioni e contenuti visivi, compresa l’introduzione del video iniziale, mantenendo un’interfaccia utilizzabile, prestazioni adeguate e proporzioni corrette su desktop e mobile.
+
+5. Prompt V45 — Funzioni avanzate e identità del prodotto
+
+16 NOVEMBRE 2026
+
+01  Correggere la coerenza grafica e funzionale di piantine, legende e Navigatore, senza modificare i dati e la geometria degli ambienti.
+
+02  Migliorare il posizionamento degli elementi mobili, la selezione delle aule particolari e la gestione dei preferiti; garantire una visualizzazione ordinata anche su schermi piccoli.
+
+03  Adottare il sottotitolo «Il tuo navigatore scolastico» e rendere più coerente l’identità del sito.
+
+04  Potenziare il pannello dei Professori liberi distinguendo le ore di disponibilità e le ore complessive, con un comando di selezione appropriato.
+
+05  Avviare una sezione Admin e sviluppare Finder come assistente per il sito, prevedendo ricerca, dettatura vocale e funzionalità evolutive basate sui dati; completare le informazioni utili all’indicizzazione.
+
+6. Prompt V46 — Animazioni di marchio e leggibilità del percorso
+
+16 NOVEMBRE 2026
+
+01  Rifinire le animazioni del titolo AulaFinder e del sottotitolo, prevedendo effetti al passaggio del puntatore coerenti con il gradiente caratteristico.
+
+02  Eliminare le spiegazioni superflue sulla pronuncia del nome Finder.
+
+03  Uniformare i simboli delle scale, della partenza e dell’arrivo fra legenda e piantine; mantenere ben distinguibile il percorso giallo.
+
+04  Semplificare l’icona di arrivo e applicare l’orientamento concordato, evitando elementi ridondanti.
+
+05  Dopo la selezione dei campi di partenza e arrivo del Navigatore, riportare l’utente in una posizione della pagina utile a visualizzare il tragitto.
+
+7. Prompt V47 — Precisazione delle destinazioni e tutorial
+
+16 NOVEMBRE 2026
+
+01  Far terminare il percorso del Navigatore esattamente al centro dell’aula di destinazione, senza modificare inutilmente la logica generale già presente.
+
+02  Raffinare le animazioni del marchio e del titolo, mantenendo l’orbita e migliorando la gerarchia visiva; ridurre la luminosità eccessiva della parola «Aula».
+
+03  Sviluppare un tutorial coerente con il sito, che accompagni l’utente nell’uso delle principali funzioni senza perdere l’identità grafica originale.
+
+8. Prompt V48 — Tutorial reale, Finder e archivio Versioni
+
+16–17 NOVEMBRE 2026
+
+01  Eliminare i contorni azzurri indesiderati nelle ricerche, correggere la legenda del Navigatore e ripristinare il funzionamento dei percorsi verso locali particolari, fra cui Archivio e Caldaie.
+
+02  Assicurare che le finestre contestuali delle mappe non coprano l’aula selezionata su mobile; centrare correttamente gli ambienti e aumentare il contrasto dei messaggi di Finder.
+
+03  Costruire il Tutorial usando le vere sezioni e funzioni del sito: intestazione semplice, icone coerenti, passaggi guidati, sezione Footer e ritorno al Tutorial dopo le prove.
+
+04  Inserire FAQ comprensibili, anche sul significato e sulla riservatezza delle sigle dei docenti.
+
+05  Rendere Finder spostabile, usare l’icona fornita e l’orb animato in ciclo continuo, al posto di simboli provvisori.
+
+06  Aggiungere una sezione Versioni consultabile, con elenco storico, icona dedicata, schede espandibili e informazioni sulle release; preservare la base del progetto, i dati e gli algoritmi esistenti.
+
+9. Prompt V49 — Revisione generale dell’esperienza
+
+17–18 NOVEMBRE 2026
+
+01  Rivedere la versione precedente in modo organico, migliorando Home, menu, Orari e componenti mobile senza sacrificare il contenuto o le funzioni già disponibili.
+
+02  Adattare piantine e percorsi al formato orizzontale quando necessario, migliorando centratura e consultazione degli ambienti.
+
+03  Rendere Finder più vicino a un assistente digitale: interfaccia amichevole, messaggi pertinenti, funzioni vocali, finestra trascinabile e animazioni del logo continue e fluide.
+
+04  Rendere il Tutorial completamente interno al sito, con sezioni vere e piantine fedeli; evitare demo separate scollegate dall’esperienza reale.
+
+05  Ampliare Versioni con ricerca intelligente, cronologia completa, anteprime delle Home e descrizioni appropriate; curare palette, animazioni, accessibilità e controlli PC/mobile.
+
+06  Conservare la base del progetto e accompagnare il rilascio con verifiche e resoconto; non introdurre contenuti non richiesti nei rilasci storici.
+
+10. Prompt V50 — Affinamento progressivo
+
+18 NOVEMBRE 2026
+
+01  Utilizzare la V49 come punto di partenza e applicare le ulteriori richieste grafiche e funzionali indicate nei materiali visivi condivisi, preservando l’impianto precedente.
+
+02  Per questa specifica iterazione, prevedere un suono di ingresso e un segnale sonoro collegato all’interazione con Finder; la richiesta verrà successivamente revocata nella V51.
+
+03  Conservare gli interventi di miglioramento dell’interfaccia, delle animazioni, dell’assistente e della navigazione previsti nel percorso evolutivo, senza attribuire a questa versione specifiche non ricostruibili dai materiali disponibili.
+
+11. Prompt V51 — Finder, Admin e tutorial integrato
+
+18 NOVEMBRE 2026
+
+01  Partire obbligatoriamente dalla V50, senza perdere le funzionalità già implementate e senza modificare elementi non richiesti.
+
+02  Rendere Finder ridimensionabile, trascinabile e utilizzabile su mobile senza apertura automatica della tastiera; rimuovere contorni superflui e suoni, usare l’orb originale con animazione continua e migliorare i suggerimenti contestuali e il feedback vocale.
+
+03  Integrare nel Tutorial il sito reale e non una simulazione separata; rendere la sezione Admin effettivamente utilizzabile con accesso riservato e strumenti per la gestione dei dati locali.
+
+04  Affinare il Navigatore affinché partenza e arrivo coincidano con il centro delle aule; migliorare legenda, disponibilità di aule e docenti, Orari, piantine e archivio Versioni.
+
+05  Correggere il dato della classe 4AS relativo a Informatica, quarta ora del mercoledì, attribuendo la lezione al laboratorio 1.07.
+
+06  Eliminare completamente l’effetto acqua precedentemente proposto e mantenere una grafica performante e accessibile, verificando il comportamento su computer e smartphone.
+
+12. Prompt V52 — Rinnovamento visivo e interazioni
+
+18–19 NOVEMBRE 2026
+
+01  Estendere con misura l’effetto di dissolvenza e il gradiente dell’aside a parti coerenti del sito; uniformare la schermata iniziale e ottimizzare la fluidità su desktop e mobile.
+
+02  Rifinire la Home: eliminare cornici indesiderate su logo, selettori e campi; rallentare l’ingrandimento del logo; uniformare grafica e animazioni di Aule libere e Professori liberi.
+
+03  Garantire la coerenza delle piantine tra vista ordinaria e fullscreen, compreso il colore di «Ingresso» e la centratura delle mappe.
+
+04  Trasformare il Tutorial in una sola dimostrazione reale con passaggi guidati, evitando la duplicazione delle interfacce e la libera esplorazione delle altre funzioni; correggere l’allineamento dei riquadri e delle FAQ.
+
+05  Migliorare il Navigatore eliminando cornici di selezione, rendendo il tracciato più centrato nei corridoi e allineando i simboli di partenza e arrivo alle aule.
+
+06  Rendere la ricerca nelle Versioni capace di evidenziare i termini anche all’interno delle descrizioni; ripristinare i loghi mancanti nelle anteprime, rimuovere note tecniche e aggiornare l’archivio a ogni versione.
+
+07  Correggere i contrasti dei menu Orari, la freccia di espansione dell’aside e i contorni ciano ricorrenti; applicare nel footer interazioni coerenti con la navigazione laterale.
+
+08  Rifinire le transizioni di Finder e permettere di fissarne la posizione scelta dall’utente; spostare Admin nella parte inferiore destra e svilupparne utilità e presentazione.
+
+09  Preparare i file per GitHub Pages; in seguito ai problemi emersi nel caricamento, privilegiare le risorse originali ed evitare sostituzioni o compressioni che ne compromettano la visualizzazione.
+
+13. Prompt V53 — Semplificazione e accessibilità
+
+22 NOVEMBRE 2026
+
+01  Rimuovere l’eccesso di gradienti, illuminazioni legate al puntatore e animazioni superflue, adottando un aspetto più essenziale, contrastato e meno affaticante.
+
+02  Eliminare i contorni gialli delle ricerche e allineare su mobile il cambio tema al comando Home.
+
+03  Correggere il Navigatore affinché i percorsi siano ortogonali, seguano i corridoi e utilizzino il minor numero ragionevole di svolte a 90°, fino al centro dell’aula e al puntatore rosso.
+
+04  Collocare nella testata dell’aula selezionata i comandi delle Piantine per raggiungerla o consultarne l’orario.
+
+05  Evidenziare nei menu Orari soltanto la sezione effettivamente attiva.
+
+06  Rendere il Tutorial fedele alla grafica reale di Aule libere e Professori liberi, mantenendo le proporzioni della demo e limitando la navigazione esterna al passaggio.
+
+07  Ridisegnare nella Home i pulsanti di disponibilità in modo più compatto, con conteggi e orari affiancati; eseguire verifiche responsive, accessibilità e prestazioni, senza modificare i contenuti scolastici.
+
+14. Prompt V54 — Tutorial mirato e piantine fullscreen
+
+23 NOVEMBRE 2026
+
+01  Adattare i riquadri del Tutorial alla lunghezza effettiva dei testi, evitando fuoriuscite e sovrapposizioni.
+
+02  Rendere più leggibile la dimostrazione attraverso un ingrandimento o inquadramento mirato alla funzione del singolo passaggio.
+
+03  Correggere gli indicatori dell’archivio Versioni in modo che la release effettivamente più recente sia l’unica segnata come attuale.
+
+04  Permettere nelle Piantine fullscreen lo zoom con due dita e conservare in alto, accanto al nome dell’aula selezionata, i comandi «Portami qui» e «Vedi orario».
+
+15. Prompt V55 — Guida per ritaglio e interazioni assistite
+
+24 NOVEMBRE 2026
+
+01  Sostituire lo zoom automatico confuso del Tutorial con un’inquadratura ritagliata della parte di sito utile al passaggio corrente, conservando dimensioni leggibili.
+
+02  Evidenziare i comandi da utilizzare finché l’utente non esegue l’azione richiesta, procedendo per piccoli passaggi all’interno della stessa tappa.
+
+03  Per la tappa Footer, permettere uno scorrimento temporaneo verso l’alto e riportare poi dolcemente la vista in basso, così da comunicare l’area di interesse.
+
+04  Limitare le modifiche al Tutorial, conservando il comportamento soddisfacente delle altre sezioni.
+
+16. Prompt V56 — Focus della guida e visibilità dei percorsi
+
+24–27 NOVEMBRE 2026
+
+01  Eliminare dal Tutorial degli Orari la necessità di scegliere manualmente giorno e ora prima di esplorare la disponibilità.
+
+02  Rendere le consegne del Tutorial più evidenti e sottolineare visivamente il comando da cliccare, oscurando solo leggermente il resto della schermata.
+
+03  Sostituire «Rimetti a fuoco» con frecce avanti/indietro per navigare nei sottopassaggi di ciascuna sezione.
+
+04  Rimuovere i contorni colorati, compresi quelli generati da regole CSS precedenti, nei campi di ricerca.
+
+05  Mantenere invariato il Navigatore tranne il colore del tracciato, che deve risultare nettamente distinguibile dai corridoi.
+
+06  Ripristinare il gradiente nell’header e svolgere una verifica completa su PC e mobile, correggendo eventuali conflitti di stile.
+
+17. Prompt V57 — Guida, Finder, Versioni e accesso Admin
+
+28 NOVEMBRE 2026
+
+01  Eliminare contorni arancioni e linee azzurre indesiderate negli elementi selezionati; uniformare lo switch dei temi, le animazioni della scritta AulaFinder e l’ingrandimento discreto del logo.
+
+02  Migliorare contrasto e leggibilità dei risultati di ricerca, dei profili docenti e delle stesse schermate all’interno del Tutorial, mantenendo le tonalità ciano e azzurro.
+
+03  Riorganizzare il Tutorial in sottopassaggi realmente guidati: posizionamento corretto a ogni avanzamento, blocco delle sezioni estranee, ricerca con ritorno alla Home e avanzamento dopo la selezione di un risultato.
+
+04  Non mostrare preferiti o cronologia nella demo e non inserire frasi tecniche relative al funzionamento interno o all’accesso Admin.
+
+05  Guidare separatamente la consultazione di Classi, Aule e Professori e la visualizzazione di Aule libere e Professori liberi; consentire soltanto le interazioni generali previste, come giorno, ora e tema.
+
+06  Prevedere una tappa sulle Versioni e illustrare nel passaggio finale anche preferiti, cronologia, interazione con il marchio, ingrandimento del logo e cambio tema.
+
+07  Spiegare il significato delle sigle dei docenti usando esempi comprensibili e formulare FAQ dirette e accessibili.
+
+08  Potenziare Finder con molte domande pertinenti, suggerimenti che appaiono ciclicamente, icone coerenti, finestra liberamente spostabile e fissabile e transizioni prive di chiusure impreviste.
+
+09  Garantire che le piantine fullscreen mantengano colori, selezione e azioni dell’aula; collocare i comandi contestuali in una posizione che non copra la mappa.
+
+10  Correggere i collegamenti del Navigatore, soprattutto per la palestra, mantenendo la linea al centro dei corridoi fino al centro dell’ambiente e rendendo il tracciato giallo più luminoso.
+
+11  Riorganizzare il menu, collocando Orari dopo Tutorial e Versioni come ultima voce; migliorare anteprime e comandi di zoom delle Versioni, eliminando note tecniche ed evidenziando la release attuale.
+
+12  Evitare nelle tabelle la ripetizione del nome della materia già presente nell’intestazione; migliorare le animazioni degli avatar senza sostituire i ritratti.
+
+13  Ridisegnare l’accesso Admin in modo più riservato, con simboli e animazioni originali, feedback di accesso chiaro e possibilità di gestione delle informazioni; valutare un’architettura sicura per modifiche condivise anziché affidarsi soltanto a un codice nel browser.
+
+14  Ottimizzare il sito senza compromettere immagini o video originali, ordinare il codice e verificare accessibilità, usabilità, prestazioni e regressioni su desktop e mobile.
+
+18. Prompt V58 — Rifinitura conclusiva e documentazione
+
+28 NOVEMBRE 2026
+
+01  Allineare il cambio tema ai controlli Giorno/Ora su desktop e Home su mobile; stabilizzare il titolo AulaFinder e rimuovere orbite spostate, bordi arancioni e tooltip che coprono il marchio.
+
+02  Realizzare un simbolo personalizzato per Admin e un’interazione luminosa progressiva attorno ai ritratti dei creatori, utilizzando come sfondo il gradiente identificativo.
+
+03  Aggiornare la nota sugli orari con una formulazione che escluda aggiornamenti dell’ultimo momento, per evitare informazioni ambigue.
+
+04  Ripensare il Tutorial affinché in ogni passaggio sia visibile soprattutto la porzione del sito necessaria, limitando la complessità della demo e mantenendo i comandi funzionali pertinenti.
+
+05  Correggere Finder durante il Tutorial e nel sito: icona di fissaggio visibile, posizione stabile al clic, adattamento ai cambi di sezione e massimizzazione/riduzione senza scomparire.
+
+06  Completare il Tutorial finale con le funzioni del cambio tema, dei preferiti, della cronologia, del titolo animato e del logo ingrandibile.
+
+07  Rendere più visibile e comprensibile il comando per mostrare la password Admin; semplificare le frasi tecniche presenti nella sezione e centrare il pulsante di accesso.
+
+08  Eliminare nelle schede Aule la ripetizione della materia già indicata nel titolo; mantenere selezionata la voce Orari anche quando si espande il menu secondario.
+
+09  Nelle Piantine normali, mostrare vicino all’aula selezionata i comandi per consultare l’orario e raggiungere l’ambiente; nel fullscreen conservare identica grafica, selezione, colore e funzioni.
+
+10  Mantenere i percorsi al centro dei corridoi e farli terminare esattamente nel centro degli ambienti, con particolare attenzione alla palestra.
+
+11  Nelle Versioni, eliminare la simulazione scura e il contatore ridondante, uniformare l’evidenziazione delle schede, rendere cliccabile il riquadro superiore della versione attuale e verificare la fedeltà delle anteprime e la qualità delle descrizioni.
+
+12  Verificare e correggere le risposte di Finder rispetto ai dati caricati; conservare come principale il suggerimento ciclico e offrire l’elenco delle domande come funzione opzionale.
+
+13  Conservare il funzionamento delle altre sezioni, verificare gli adattamenti su PC e mobile e predisporre un documento scolastico che raccolga in forma ordinata le richieste progettuali.
+
+19. Prompt V59 — Stabilizzazione finale e verifiche dei percorsi
+
+28 NOVEMBRE 2026
+
+01  Eliminare i contorni arancioni residui dopo la chiusura del logo ingrandito e il riquadro interno della ricerca vuota; sincronizzare sul logo un lieve ingrandimento con un’illuminazione perimetrale discreta, mantenendo i controlli accessibili.
+
+02  Riportare il riquadro dei creatori del sito alla veste grafica precedente, applicando il gradiente soltanto all’interno dei ritratti circolari originali; creare un’animazione del bordo che percorra la circonferenza correttamente, senza spostare i nomi associati.
+
+03  Correggere e verificare sistematicamente il Navigatore, in particolare gli itinerari P.03–Palestra e T.08–Palestra, affinché il percorso risulti continuo, ortogonale, centrato nei corridoi e collegato al centro dell’ambiente di destinazione.
+
+04  Rendere affidabile il fissaggio di Finder: la posizione scelta deve restare stabile a ogni clic e durante lo scorrimento, adattandosi in modo proporzionale al cambio di sezione; migliorare la fluidità delle animazioni di apertura, riduzione e massimizzazione.
+
+05  Rivedere i suggerimenti e le risposte di Finder utilizzando poche domande generali, utili e adattabili a classi, aule, docenti e disponibilità. Conservare sia le frasi cicliche sia l’elenco consultabile, verificando ogni risposta sui dati degli orari.
+
+06  Gestire correttamente le informazioni sulle materie e sui materiali scolastici: proporre la cartelletta di Disegno nei casi pertinenti alle classi dalla prima alla quarta, senza attribuirla automaticamente alle quinte che seguono soltanto Storia dell’arte.
+
+07  Riprogettare il Tutorial come una guida per funzioni del sito originale, mostrando in ciascuna tappa soltanto i componenti autentici pertinenti e senza introdurre una nuova interfaccia. Finder deve comparire esclusivamente nel suo passaggio, conservando la Home reale come contesto.
+
+08  Correggere la tappa finale del Tutorial affinché evidenzi il logo ingrandibile dell’header, non il logo del footer, e descriva cambio tema, Preferiti, Cronologia e animazioni del marchio. Evitare domande frequenti ridondanti rispetto alle informazioni di contatto già mostrate.
+
+09  Migliorare l’accesso Admin con un’icona leggibile e coerente su PC e mobile, conferma verde animata e blocco locale dopo cinque tentativi errati per cinque minuti, mostrando soltanto l’avviso di blocco senza indicarne la durata.
+
+10  Eliminare nell’Admin mobile i contenitori vuoti privi di funzione, mantenendo il contenuto chiaro e proporzionato; conservare i ritratti dei creatori completi e ben ritagliati su qualsiasi schermo.
+
+11  Applicare automaticamente il tema chiaro o scuro secondo le preferenze del dispositivo, lasciando possibile una scelta manuale; uniformare nel tema chiaro la grafica delle sezioni Preferiti e Cronologia.
+
+12  Mantenere selezionata la voce Orari quando viene aperto il relativo sottomenu e aumentare lo spazio fra le frecce dei campi a tendina e i rispettivi bordi.
+
+13  Curare la precisione delle descrizioni delle Versioni e verificare la fedeltà delle anteprime storiche, senza aggiungere arbitrariamente loghi o dettagli che non appartengono ai rilasci di origine.
+
+14  Salvaguardare tutte le altre funzionalità, i dati scolastici e i file multimediali originali, evitando conversioni o compressioni che ne compromettano la pubblicazione su GitHub Pages.
+
+15  Eseguire verifiche del sito su desktop e mobile, dei percorsi, dell’accessibilità, del comportamento dei temi, delle animazioni e delle regressioni; documentare con precisione risultati, limiti e prove che richiedono un ambiente online reale.
+
+20. Prompt V60 — Stabilizzazione della guida, Finder e piantine
+
+28 NOVEMBRE 2026
+
+01  Assegnare a Finder una posizione stabile e discreta, coerente fra le sezioni, eliminando il comando di fissaggio e le funzioni di trascinamento non più necessarie. Collocarlo senza coprire i controlli principali del sito.
+
+02  Consentire a Finder di svuotare la conversazione senza chiudere l’assistente. Correggere l’interpretazione di domande sui materiali del giorno successivo, utilizzando il giorno selezionato e distinguendo i giorni scolastici dal fine settimana.
+
+03  Ripristinare l’orbita grafica della scritta AulaFinder sopra il titolo, facendo riferimento al comportamento delle versioni precedenti senza introdurre effetti eccessivi.
+
+04  Ripristinare per gli avatar degli autori una presentazione sobria, con immagini e animazioni di una versione precedente ritenuta più leggibile, eliminando le recenti decorazioni superflue.
+
+05  Rendere i comandi contestuali delle Piantine utilizzabili anche vicino ai bordi dello schermo, prevenendo qualsiasi taglio delle relative finestre e mantenendo una corretta disposizione su desktop e mobile.
+
+06  Prevedere un unico comando per il fullscreen delle Piantine, fisso nella propria posizione e indipendente dall’aula selezionata. Nella vista ingrandita conservare l’evidenziazione azzurra della selezione precedente, senza consentire ulteriori selezioni di aula.
+
+07  Uniformare la nomenclatura della sezione in “Piantine” e rinominare i comandi del filtro dei piani in “Tutte” e “Nessuna”.
+
+08  Impostare l’archivio Versioni come elenco ad apertura esclusiva: l’espansione di una scheda deve richiudere automaticamente quella già aperta. Migliorare il contrasto dei badge «Versione attuale», «Rilascio precedente» e «Archivio storico».
+
+09  Rivedere il Tutorial per riprodurre le reali sezioni di AulaFinder mantenendo la grafica e le funzioni originali, senza creare schermate artificiali o cambiare l’interfaccia durante la guida.
+
+10  Far avanzare automaticamente il Tutorial soltanto dopo il completamento effettivo dell’azione proposta; evitare di proseguire mentre l’utente sta ancora digitando o selezionando un’aula, una classe o un docente.
+
+11  Nel Tutorial consentire la prova della ricerca vocale, senza dedicare un passaggio autonomo al semplice comando Cerca. Nella tappa del Navigatore mostrare anche la possibilità di selezionare le destinazioni dalle piantine.
+
+12  Eliminare dagli interventi del Tutorial l’indicazione ripetitiva «Inizia dalla ricerca», centrare le icone delle frecce di navigazione e consentire il corretto passaggio alla fase successiva dopo ogni interazione.
+
+13  Nella tappa finale del Tutorial rendere utilizzabili il logo ingrandibile dell’header, Preferiti e Cronologia, spiegandone il funzionamento attraverso prove pratiche anziché con sole descrizioni.
+
+14  Adattare tutte le modifiche a dispositivi desktop e mobili preservando le altre caratteristiche del sito, i dati scolastici e le risorse originali. Effettuare verifiche funzionali e responsive, documentando con chiarezza eventuali limiti di collaudo.
+
+21. Prompt V61 — Finder, ricerca vocale e tutorial guidato
+
+28 NOVEMBRE 2026
+
+01  Posizionare Finder sul lato destro, preferibilmente sopra il pulsante Torna su, senza coprire pulsanti, testi o altri elementi interattivi in modalità desktop o mobile.
+
+02  Ampliare la comprensione linguistica di Finder affinché interpreti anche domande formulate liberamente e non identiche ai suggerimenti predefiniti, ad esempio «Cosa c’è domani?», utilizzando gli orari caricati senza inventare informazioni.
+
+03  Sostituire il simbolo del pulsante Admin con un’icona semplice e coerente con lo stile grafico degli altri controlli.
+
+04  Correggere la ricerca vocale nella Home e in Finder: dopo l’attivazione del microfono, il sistema deve trascrivere le parole riconosciute e gestire chiaramente i casi di assenza di supporto, mancata autorizzazione o errore.
+
+05  Nella prima tappa del Tutorial aggiungere un quarto sottopassaggio dedicato al pulsante Home e al ritorno alla pagina iniziale dopo la consultazione dei risultati.
+
+06  Nella seconda tappa del Tutorial, per ciascuna delle tre categorie Classi, Aule e Professori, aggiungere una spiegazione pratica che mostri l’orario completo dell’elemento ricercato e selezionato.
+
+07  Modificare l’avanzamento del Tutorial: al raggiungimento dell’ultimo sottopassaggio non passare automaticamente alla sezione successiva; richiedere un’ulteriore pressione del pulsante avanti dei sottopassaggi.
+
+08  Nella tappa Piantine mostrare esplicitamente l’apertura della visualizzazione a schermo intero e l’utilizzo dei controlli di ingrandimento e riduzione.
+
+09  Nella sezione finale del Tutorial consentire l’ingrandimento del logo dell’intestazione, l’apertura del menu e la consultazione delle sezioni Preferiti e Cronologia con sottopassaggi dedicati, conservando la coerenza con le altre parti della guida.
+
+10  Eseguire il controllo generale del sito, comprese le prove su desktop e mobile, senza alterare dati scolastici, piantine, percorsi e componenti non interessati dagli interventi. Aggiornare la raccolta formale dei prompt per la documentazione scolastica.
+
+22. Prompt V62 — Docenti per nome e guida alla ricerca
+
+29 NOVEMBRE 2026
+
+01  Riposizionare in modo affidabile Finder sul margine destro del sito, preferibilmente sopra il comando Torna su, impedendone la sovrapposizione a testi, immagini e pulsanti nelle diverse risoluzioni.
+
+02  Estendere il riconoscimento delle richieste testuali e vocali di Finder ai nominativi completi dei docenti, utilizzando esclusivamente associazioni nome–sigla verificate.
+
+03  Riconoscere domande colloquiali come «E dimmi l’orario di Mauro Alessandro», associando il nominativo verificato alla sigla MA AL e consultando i dati reali dell’orario, senza introdurre informazioni inventate.
+
+04  Nel primo passo del Tutorial Ricerca evidenziare l’intero risultato durante il terzo sottopassaggio e dedicare il quarto sottopassaggio al pulsante Home e al ritorno alla schermata iniziale.
+
+05  Nella sezione finale del Tutorial rimuovere il sottopassaggio iniziale di ingrandimento del logo e mostrare subito il comando Menu, rendendo visibili i successivi passaggi dedicati a Preferiti e Cronologia.
+
+06  Mantenere sincronizzati nell’archivio Versioni il numero dell’ultimo rilascio, il riquadro superiore della versione attuale, la relativa scheda e l’anteprima; adattare le correzioni a desktop e mobile e verificare le funzioni non coinvolte.
+
+23. Prompt V63 — Verifica anagrafica docenti e revisione funzionale
+
+29 NOVEMBRE 2026
+
+01  Realizzare due edizioni sincronizzate della nuova versione: una standard, con le sigle dei docenti nelle schermate, e una seconda con i nominativi completi nelle sezioni pertinenti. Entrambe devono utilizzare gli stessi dati scolastici e le medesime funzioni.
+
+02  Acquisire e integrare l’elenco ufficiale dei 67 nominativi con sigle e materie. Abilitare in entrambe le edizioni la ricerca, la trascrizione vocale e Finder al riconoscimento del nome completo e della relativa sigla, senza inventare associazioni.
+
+03  Gestire in modo univoco l’ambiguità della sigla BA AN, corrispondente a Banfi Anna (Scienze) e Banfi Anna Maria (Inglese), distinguendo le due anagrafiche tramite materia e identificativi presenti negli orari.
+
+04  Nella prima tappa del Tutorial evidenziare contemporaneamente il pulsante Home della navigazione e il comando con freccia che consente di tornare alla schermata iniziale. Nell’ultima tappa rendere completamente opaco il menu che mostra Preferiti e Cronologia.
+
+05  Consentire di selezionare le aule anche nel visualizzatore fullscreen delle Piantine, conservando colori, evidenziazione della stanza e comandi di navigazione e consultazione degli orari. Garantire la fruibilità con mouse, touch e tastiera.
+
+06  Migliorare il contrasto tra testi e sfondi nelle schede delle classi e dei professori, compresi elementi selezionati, in entrambe le modalità di visualizzazione chiara e scura.
+
+07  Nelle Piantine rinominare i comandi collettivi dei piani in «Tutti» e «Nessuno»; riprogettare la tendina contestuale delle aule nel tema scuro affinché testi e pulsanti risultino leggibili.
+
+08  Correggere la leggibilità delle etichette di stato nell’archivio Versioni durante il passaggio del mouse in tema chiaro e mantenere il riquadro di versione attuale sincronizzato con l’ultima release.
+
+09  Ripristinare l’orbita della scritta AulaFinder secondo l’aspetto delle versioni storiche indicate nei riferimenti visivi, conservandone l’identità grafica originale.
+
+10  Correggere il percorso Navigatore da Palestra a P.03 affinché percorra esclusivamente il corridoio, senza attraversare P.05. Mantenere i percorsi centrati nei passaggi e eliminare eventuali sovrapposizioni grafiche fra segmenti consecutivi, anche in prossimità della palestra.
+
+11  Nel menu laterale, impedire che il pulsante Orari rimanga visivamente selezionato quando si visita un’altra sezione, pur potendo lasciare aperto il relativo sottomenu.
+
+12  Conservare tutte le altre funzionalità non interessate dalle richieste; effettuare controlli di sintassi, navigazione, leggibilità, comportamento su diverse larghezze e integrità del pacchetto, documentando i limiti delle verifiche.
+
+24. Prompt V64 — Piantine fullscreen, navigatore e coerenza dell’interfaccia
+
+29 NOVEMBRE 2026
+
+01  Rendere pienamente selezionabili le aule nella visualizzazione a schermo intero delle Piantine, anche con mouse, interazione tattile e tastiera, conservando l’evidenziazione della stanza e le azioni «Portami qui» e «Vedi orario».
+
+02  Ripristinare l’orbita luminosa del marchio AulaFinder come nella versione storica indicata dagli screenshot, applicandola coerentemente alle scritte nell’intestazione, nel menu e nel footer senza alterare la posizione delle lettere.
+
+03  Correggere il tracciamento del Navigatore affinché il percorso utilizzi l’asse centrale dei corridoi accessibili, con segmenti ortogonali e ingressi coerenti con la posizione delle aule; conservare l’arrivo al centro della destinazione e controllare i raccordi vicino alla Palestra.
+
+04  Disegnare la barra del percorso in primo piano rispetto a contorni, aule, muri e simboli delle scale, evitando segmenti duplicati o discontinuità visive; mantenere i marcatori di partenza e arrivo leggibili.
+
+05  Sincronizzare la selezione del menu laterale con la pagina effettivamente aperta: quando l’utente lascia Orari, il relativo pulsante deve perdere lo stato attivo e il sottomenu deve richiudersi senza cancellare la categoria di orario selezionata.
+
+06  Applicare le stesse correzioni alle edizioni standard e con nomi completi dei docenti, preservando orari, mappature, immagini e funzioni non interessate.
+
+07  Eseguire prove su schermi desktop e mobile, controllare la sintassi dei JavaScript, l’integrità degli archivi, la compatibilità delle risorse e i percorsi campione; documentare con precisione eventuali limiti dei test.
+
+25. Prompt V65 — Marchio originale e ricostruzione del tutorial
+
+29 NOVEMBRE 2026
+
+01  Ripristinare l’animazione e l’aspetto della scritta AulaFinder utilizzando come riferimento diretto il pacchetto della versione V50 fornito dal gruppo. Conservare il disegno SVG e la stratificazione originale dell’orbita nella testata, nel menu laterale e nel footer; evitare successive reinterpretazioni o trasformazioni che ne alterino il comportamento.
+
+02  Rivedere la tipografia e i contrasti dei testi dell’area Admin, armonizzandoli con l’identità grafica del sito e garantendo la leggibilità nei temi chiaro e scuro, senza modificare il sistema di accesso, i dati o le funzioni dell’editor.
+
+03  Correggere e sincronizzare l’archivio Versioni: il rilascio V65 deve apparire come versione attuale, la V64 come rilascio precedente e la V63 e le altre come archivio storico. Assicurare coerenza tra riepilogo superiore, stato delle schede, cronologia, collegamenti e anteprima.
+
+04  Ricostruire integralmente il tutorial rendendolo utilizzabile nelle otto sezioni previste, mediante i componenti originali e i dati effettivi di AulaFinder. Evidenziare le funzioni da azionare, mantenere la guida responsive e accessibile, evitare conflitti tra script storici, impedire cambi di sezione involontari e assicurare che i sottopassaggi non vengano saltati prematuramente.
+
+05  Preservare rigorosamente gli elementi non oggetto della richiesta, comprese entrambe le edizioni del sito, gli orari scolastici, i dati dei docenti, le piantine e il calcolo dei percorsi. Completare verifiche statiche, test funzionali su desktop e mobile e un resoconto dei limiti del collaudo.
+
+26. Prompt V66 — Tutorial guidato e stabilizzazione di Finder
+
+29 NOVEMBRE 2026
+
+01  Nella visualizzazione a schermo intero delle Piantine, uniformare la palette dei pulsanti «Portami qui» e «Vedi orario» a quella degli analoghi comandi nelle piantine normali. Conservare il tema chiaro e correggere esclusivamente il tema scuro, adottando tonalità azzurre e ciano ad alto contrasto.
+
+02  Riprogettare il Tutorial come procedura realmente guidata attraverso le otto sezioni originali del sito: ogni sottopassaggio deve indicare un elemento visibile e accompagnare l’utente al punto corretto della pagina, evitando inquadrature casuali e mantenendo fedeli le interfacce.
+
+03  Evidenziare il controllo da utilizzare con un contorno ben aderente e un oscuramento leggero del resto della demo. Impedire interazioni con funzioni esterne alla fase corrente, e consentire di procedere soltanto dopo aver completato l’azione richiesta; mantenere disponibile il ritorno alle fasi precedenti.
+
+04  Garantire la consultazione delle spiegazioni per le azioni soltanto informative, evitando che le tappe vengano saltate durante la digitazione o che più meccanismi di guida competano fra loro. Curare l’adattamento della guida a mouse, tastiera e schermi mobili.
+
+05  Stabilizzare definitivamente Finder: eliminare riposizionamenti continui durante lo scorrimento e qualsiasi movimento irregolare. Qualora un ancoraggio mobile affidabile non sia ottenibile, collocare l’assistente in una posizione fissa nel footer, come alternativa espressamente approvata, conservando chat, ricerca e funzioni originarie.
+
+06  Applicare tutte le correzioni sia all’edizione standard, con sigle dei docenti, sia all’edizione con nomi completi; conservare orari, piantine, algoritmo del Navigatore e media originali, salvo quanto specificamente richiesto. Verificare sintassi, file, interazioni guidate e resa su desktop e mobile, dichiarando i limiti dei collaudi.
+
+27. Prompt V67 — Marchio interattivo, Finder e tutorial guidato
+
+29 NOVEMBRE 2026
+
+01  Rendere l’animazione orbitale della scritta AulaFinder attivabile e disattivabile con un clic: dopo la prima attivazione, il movimento deve continuare anche senza passaggio del mouse, fino a una seconda selezione. Conservare il disegno originale nelle occorrenze del marchio.
+
+02  Uniformare nel tema scuro la presentazione dei pulsanti «Portami qui» e «Vedi orario» della piantina a schermo intero al layout già approvato nel tema chiaro. Eliminare contenitori e bordi superflui attorno alla selezione, mantenendo contrasto sufficiente e leggibilità.
+
+03  Disporre Finder stabilmente nell’angolo inferiore destro del footer, collocando il comando Admin immediatamente alla sua sinistra, con una composizione coerente su computer e dispositivi mobili. Conservare l’orb fermo quando l’assistente è chiuso.
+
+04  Permettere di trascinare soltanto la finestra aperta di Finder mediante la sua intestazione, senza trascinare o riposizionare permanentemente l’orb. Alla chiusura la finestra deve ritornare alla sua origine; a una nuova apertura deve essere collocata in prossimità del comando, con posizionamento entro i bordi dello schermo.
+
+05  Migliorare le transizioni di ingrandimento e riduzione della finestra di Finder: movimento regolare, nessuna scomparsa o uscita momentanea dallo schermo, mantenendo l’animazione di chiusura già apprezzata. Prevedere un comportamento corretto anche con la riduzione delle animazioni abilitata.
+
+06  Ricostruire il Tutorial come procedura progressiva per utenti inesperti: utilizzare le sezioni autentiche di AulaFinder ma mostrare soltanto la parte strettamente interessata al passaggio, mediante un’inquadratura ritagliata, centratura intelligente e scorrimento controllato verso il comando necessario.
+
+07  Per ogni sottopassaggio fornire una consegna esplicita, evidenziare in modo aderente il controllo da utilizzare e oscurare leggermente il contesto non pertinente. Bloccare le interazioni estranee alla tappa e sbloccare l’avanzamento soltanto dopo l’azione effettiva, evitando vincoli artificiali come una lunghezza minima del testo o transizioni automatiche indesiderate.
+
+08  Organizzare una guida completa di ricerca, risultati e ritorno alla Home; orari di classi, aule e docenti; disponibilità; Navigatore; Finder; Piantine, selezione, schermo intero e zoom; archivio Versioni; temi, animazione del marchio, ingrandimento del logo, Preferiti, Cronologia e informazioni sugli autori. L’area Admin deve restare disabilitata nella demo pubblica.
+
+09  Mantenere inalterate le funzioni non coinvolte, i dati scolastici, i percorsi, le risorse originali e la distinzione tra versione standard e versione con nomi completi dei docenti. Eseguire controlli di sintassi, funzionamento nei viewport desktop e mobile, integrità dello ZIP e comunicare eventuali limitazioni delle verifiche.
+
+28. Requisiti ricorrenti trasversali
+
+INDICAZIONI VALIDE PER L’INTERO CICLO
+
+01  Ogni nuova versione deve partire dal rilascio precedente approvato e conservarne funzioni, dati e risorse, salvo modifiche espressamente richieste.
+
+02  La grafica deve mantenere un’identità visiva unitaria, accessibile e responsive; gli effetti visivi vanno utilizzati solo quando migliorano la comprensione.
+
+03  Le informazioni scolastiche devono rimanere coerenti fra ricerca, tabelle, piantine, disponibilità e Navigatore.
+
+04  I controlli touch, mouse e tastiera devono rimanere utilizzabili; le funzioni essenziali non devono dipendere esclusivamente da hover o animazioni.
+
+05  Le prestazioni devono essere migliorate con interventi prudenti e reversibili, senza convertire indiscriminatamente immagini e video.
+
+06  Per ogni rilascio devono essere eseguiti verifiche statiche e controlli funzionali su più dimensioni di schermo; i limiti dei test devono essere dichiarati con precisione.
+
+07  La documentazione dei prompt deve essere aggiornata ai rilasci successivi, aggiungendo le nuove richieste e segnalando quando esse sostituiscono indicazioni precedenti.
+
+
+V69 — Richiesta del 29 novembre 2026
+• Ripristinare animazioni veloci e fluide di espansione e riduzione di Finder, coerenti con il ritorno all’icona.
+• Rifinire l’orbita della scritta AulaFinder intorno ad Aula senza coprire eccessivamente le lettere.
+• Conservare il colore approvato delle azioni delle piantine; all’apertura fullscreen non visualizzare nome o azioni se nessuna aula è selezionata.
+• Eliminare i contorni giallo-arancioni indesiderati o convertirli in ciano, senza cambiare l’evidenziazione gialla del tutorial.
+• Ricostruire il tutorial affinché mostri la porzione corretta della pagina, consenta azioni reali e permetta sempre di avanzare.
+
+
+V70: ripristinare geometria e spessore dell’orbita attorno ad Aula, preservare animazione e unico elettrone; eliminare contorni gialli di Giorno e Ora, mantenere ambra nella guida; ricostruire il tutorial con componenti reali isolati, navigazione affidabile e istruzioni essenziali. Conservare Finder e piantine approvati in V69.
+
+
+V71 — 29 novembre 2026
+Ridisegnare il marchio AulaFinder seguendo il GIF e lo screenshot forniti: orbita neon ben proporzionata attorno ad Aula, elettrone luminoso, testo in continuità con le versioni storiche e mantenimento delle animazioni. Applicare la modifica anche al tutorial, preservando il resto del sito.
+
+
+V72 — Ripristinare il marchio delle versioni storiche, senza reinterpretazioni, mantenendo le animazioni.

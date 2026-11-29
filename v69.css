@@ -1,0 +1,72 @@
+/* V69 — interventi circoscritti: stato mappa, focus, orbita, ritaglio guida. */
+/* hidden ha precedenza su display:flex!important del tema scuro V67. */
+html[data-theme="dark"] #af49MapViewer #af54MapSelection[hidden],
+#af49MapViewer #af54MapSelection[hidden],#af49MapViewer #af54MapSchedule[hidden]{display:none!important;}
+/* Un solo indicatore ciano, incluso il focus da tastiera; la guida conserva l'ambra. */
+html:not(.af67-demo) body :is(button,input,select,textarea,a,summary,[tabindex]):focus-visible{outline-color:#56d9df!important;}
+html:not(.af67-demo) body :is(#daySelect,#hourSelect,#navFrom,#navTo,#orariPage input,#orariPage select):focus{box-shadow:inset 0 -2px 0 #56d9df!important;}
+html:not(.af67-demo) body #versioniPage #versioniSearch:is(:focus,:focus-visible){box-shadow:inset 0 -3px 0 #56d9df!important;}
+html:not(.af67-demo) body #homePage .search-form:has(input:focus-visible){outline-color:#56d9df!important;}
+html:not(.af67-demo) body #logoButton:focus:not(:focus-visible){outline:none!important;}
+html:not(.af67-demo) body #logoButton:focus-visible{outline:2px solid #56d9df!important;outline-offset:3px!important;}
+html:not(.af67-demo) body #af49MapViewer .af54-map-selection button:focus-visible{outline-color:#56d9df!important;}
+/* L'orbita è una sola curva chiusa che sfiora la parola Aula senza invadere Finder. */
+html body .brand-title .brand-aula-orbit,
+html body .brand-title:is(:hover,:focus-visible) .brand-aula-orbit,
+html body .brand-title.af67-orbit-on .brand-aula-orbit{
+ left:-20%!important;width:140%!important;height:185%!important;top:50%!important;
+ filter:drop-shadow(0 0 1.2px #63fff399)!important;}
+html body .brand-title .brand-aula-orbit .orbit-rail{stroke-width:1.55!important;}
+html body .brand-title .brand-aula-orbit .orbit-back{opacity:.40!important;}
+html body .brand-title .brand-aula-orbit .orbit-front{opacity:.77!important;}
+html body .brand-title .brand-aula-orbit .orbit-glow{opacity:.18!important;stroke-width:3!important;filter:none!important;}
+html body .brand-title .brand-aula-orbit .orbit-electron-halo{filter:blur(1.7px)!important;}
+html body .brand-title .brand-aula-orbit .orbit-electron-traveler,
+html body .brand-title:is(:hover,:focus-visible) .brand-aula-orbit .orbit-electron-traveler,
+html body .brand-title.af67-orbit-on .brand-aula-orbit .orbit-electron-traveler,
+html body .brand-title.af67-orbit-paused .brand-aula-orbit .orbit-electron-traveler{
+ offset-path:path("M 13 41 C -2 18 52 9 103 27 C 146 41 157 55 138 61 C 103 74 53 47 13 41 Z")!important;offset-anchor:0 0!important;
+}
+html body .brand-title .brand-aula-orbit:has(#brandOrbitGradient1) .orbit-rail{stroke:url(#brandOrbitGradient1)!important;}
+html body .brand-title .brand-aula-orbit:has(#brandOrbitGradient2) .orbit-rail{stroke:url(#brandOrbitGradient2)!important;}
+html body .brand-title .brand-aula-orbit:has(#brandOrbitGradient3) .orbit-rail{stroke:url(#brandOrbitGradient3)!important;}
+/* The stage is a clipping window, never a scrollable iframe viewport. */
+#tutorialPage .af51-live-frame.af69-crop{position:relative!important;height:var(--af69-height,170px)!important;min-height:0!important;max-height:none!important;overflow:hidden!important;overflow:clip!important;border-color:#b98c30!important;}
+#tutorialPage .af51-live-frame.af69-crop #af51LiveFrame{position:absolute!important;inset:auto!important;left:0!important;top:calc(-1 * var(--af69-top,0px))!important;width:100%!important;min-width:0!important;max-width:100%!important;height:var(--af69-viewport,760px)!important;min-height:0!important;max-height:none!important;transform:none!important;display:block!important;}
+#tutorialPage .af69-crop[aria-busy="true"] #af51LiveFrame{visibility:hidden!important;}
+#tutorialPage .af69-crop[aria-busy="true"]::after{content:"Preparazione della funzione…";position:absolute;inset:0;display:grid;place-items:center;color:#e0fff8;font-weight:700;}
+#tutorialPage .af69-guide-toolbar .af69-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;}
+#tutorialPage .af69-guide-toolbar .af69-nav button{min-height:44px;padding:8px 12px;border-radius:9px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:#d9f9f1;color:#123e48;border:1px solid #83c9bf;}
+#tutorialPage .af69-guide-toolbar .af69-nav button:disabled{opacity:.45;cursor:default;}
+#tutorialPage .af69-guide-toolbar .af69-nav #af67Skip{background:#ffcf60!important;border-color:#ffcf60!important;color:#1b2630!important;}
+#tutorialPage .af69-guide-toolbar #af67Count{font-size:13px;color:#edfffc;}
+#tutorialPage .af69-guide-toolbar #af67Status{min-height:1.4em;}
+html.af69-guide,html.af69-guide body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important;}
+html.af69-guide .site-header{position:relative!important;top:auto!important;}
+html.af69-guide .workspace,html.af69-guide #mainContent{min-height:0!important;}
+html.af69-guide[data-af69-context="content"] .site-header,
+html.af69-guide[data-af69-context="finder"] .site-header,
+html.af69-guide[data-af69-context="finder"] .workspace,
+html.af69-guide[data-af69-context="footer"] .site-header,
+html.af69-guide[data-af69-context="footer"] .workspace,
+html.af69-guide[data-af69-context="header"] .workspace,
+html.af69-guide[data-af69-context="header"] #siteFooter{display:none!important;}
+html.af69-guide[data-af69-context="content"] #sidebar,
+html.af69-guide[data-af69-context="content"] #sidebarBackdrop{display:none!important;}
+html.af69-guide[data-af69-context="content"] #mainContent{padding:14px!important;width:100%!important;}
+html.af69-guide[data-af69-context="sidebar"] #sidebar:not([hidden]){display:flex!important;}
+html.af69-guide[data-af69-context="sidebar"] #sidebarBackdrop{display:none!important;}
+html.af69-guide[data-af69-context="finder"] #finderLaunch{right:15px!important;left:auto!important;bottom:15px!important;top:auto!important;position:fixed!important;}
+html.af69-guide #backToTop,html.af69-guide #tutorialReturn{display:none!important;}
+html.af69-guide #finderPanel[hidden],html.af69-guide #af49MapViewer[hidden]{display:none!important;}
+html.af69-guide .af69-ring{position:fixed;z-index:2147483500;pointer-events:none!important;border:4px solid #ffbd24!important;border-radius:10px;box-shadow:0 0 0 2px #382000,0 0 0 6px #ffcf5055!important;}
+html.af69-guide .af69-target{outline:3px solid #ffbd24!important;outline-offset:3px!important;}
+html.af69-guide .af69-ring[hidden]{display:none!important;}
+html.af69-guide #logoDialog .af69-target{outline:3px solid #ffbd24!important;}
+@media(max-width:680px){#tutorialPage .af69-guide-toolbar .af69-nav{justify-content:space-between;}#tutorialPage .af69-guide-toolbar .af69-nav button{flex:1 1 auto;}}
+
+/* Motion is driven directly along the SVG curve, not a second CSS electron. */
+html body .brand-title[data-af67-orbit-ready] .brand-aula-orbit .orbit-electron-traveler,
+html body .brand-title[data-af67-orbit-ready]:is(.af67-orbit-on,.af67-orbit-paused) .brand-aula-orbit .orbit-electron-traveler,
+html body .brand-title[data-af67-orbit-ready]:is(.af67-orbit-on,.af67-orbit-paused):is(:hover,:focus-visible) .brand-aula-orbit .orbit-electron-traveler{offset-path:none!important;animation:none!important;opacity:1!important;}
+html body .brand-title .af69-orbit-path{stroke:none!important;fill:none!important;pointer-events:none!important;}

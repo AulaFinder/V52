@@ -13,7 +13,7 @@
   const daySel = $('daySelect'), hourSel = $('hourSelect'), mainSearch = $('searchInput');
   const days = DATA.days;
   const lower = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  const teacherLabel = code => code || 'Docente non indicato';
+  const teacherLabel = code => code ? ((window.AULAFINDER_DOCENTI?.mode==='reali' && window.AULAFINDER_DOCENTI?.names?.[code]) || code) : 'Docente non indicato';
   const maxOutput = 2600;
   let selectedClass = '';
   let activeRecognition = null;
@@ -24,7 +24,7 @@
   select.value=selectedClass;
   select.addEventListener('change',()=>{
     selectedClass=select.value;
-    try {localStorage.setItem('aulafinder.finder.class',selectedClass);}catch(_){}
+    try {if(!new URLSearchParams(location.search).has('af69guide'))localStorage.setItem('aulafinder.finder.class',selectedClass);}catch(_){}
   });
 
   // Origin-aware opening and closing, independent of device width.
@@ -100,7 +100,7 @@
   }
   function savePanel(){
     const rect=panel.getBoundingClientRect();panelSaved=movePanel(rect.left,rect.top);panelCustom=true;
-    try{localStorage.setItem(panelKey,JSON.stringify(panelSaved));}catch(_){}
+    try{if(!new URLSearchParams(location.search).has('af70guide'))localStorage.setItem(panelKey,JSON.stringify(panelSaved));}catch(_){}
   }
   // L'utente puo' ridimensionare Finder; la finestra rimane ancorata all'orb.
   panelHead.removeAttribute('title');
@@ -119,7 +119,7 @@
       updatePanelPosition();
     }
   }
-  function saveSize(){try{localStorage.setItem(dimensionsKey,JSON.stringify(panelSize));}catch(_){}}
+  function saveSize(){try{if(!new URLSearchParams(location.search).has('af70guide'))localStorage.setItem(dimensionsKey,JSON.stringify(panelSize));}catch(_){}}
   try{
     const stored=JSON.parse(localStorage.getItem(dimensionsKey)||'null');
     if(stored && Number.isFinite(stored.width)&&Number.isFinite(stored.height))applySize(stored.width,stored.height);
@@ -339,11 +339,12 @@
     // La stessa trascrizione passa da qui sia quando arriva dal microfono,
     // sia quando è digitata. La corrispondenza è indipendente dalla punteggiatura.
     const teacherNames=window.AULAFINDER_DOCENTI?.names || {};
+    // Match longest full name first: «Banfi Anna Maria» must not resolve to «Banfi Anna».
     const nameTokens=Object.entries(teacherNames).flatMap(([code,name]) => {
       if(!DATA.teachers[code] || typeof name!=='string' || !name.trim())return [];
       const normalized=normalizedText(name).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
       return normalized.length>4?[{code,name,normalized}]:[];
-    });
+    }).sort((a,b)=>b.normalized.length-a.normalized.length);
     const queryWords=' '+q.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+' ';
     const namedTeacher=nameTokens.find(t=>queryWords.includes(' '+t.normalized+' '));
     // Le sigle docenti già presenti restano ricercabili anche senza elenco nominativi.
@@ -352,7 +353,7 @@
       return normCode.length>=4 && queryWords.includes(' '+normCode+' ');
     });
     const teacherKey=namedTeacher?.code||teacherCode;
-    const teacherIntent=/orari?|lezion|insegna|dove|trovo|cerc|mostra|dimmi|professor|docent|quante ore|quando/.test(q);
+    const teacherIntent=/orari?|lezion|insegna|dov[e']|trovo|cerc|mostra|dimmi|professor|docent|quante ore|quando|ore ha|cosa fa/.test(q) || !!namedTeacher;
     if(teacherKey && teacherIntent && !/aul[ae] liber|professor[ie] liber|docent[ie] liber/.test(q)){
       const teacher=DATA.teachers[teacherKey],displayName=teacherNames[teacherKey]||teacherKey;
       const showDay=mentionedDay?.day || days.find(d=>q.includes(normalizedText(d)));
@@ -364,7 +365,7 @@
         return `${d}: ${found.length?found.join('; '):'nessuna lezione prevista'}`;
       };
       const requested=showDay?[showDay]:days;
-      return `Orario di ${displayName} (${teacherKey}), secondo gli orari caricati:\n`+requested.map(describe).join('\n')+'\nLe variazioni dell’ultimo momento non sono indicate.';
+      return `Orario di ${window.AULAFINDER_DOCENTI?.mode==='reali' ? displayName : teacherKey}${window.AULAFINDER_DOCENTI?.mode==='reali' ? ' ('+teacherKey+')' : ''}, secondo gli orari caricati:\n`+requested.map(describe).join('\n')+'\nLe variazioni dell’ultimo momento non sono indicate.';
     }
 
     if(/come seleziono.*classe|selezionare.*classe.*finder/.test(q))return 'Apri Finder e scegli la tua classe nel menu «La tua classe». Le risposte su materie e orari useranno quella classe.';

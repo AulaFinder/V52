@@ -1,0 +1,49 @@
+/* AulaFinder V63 · Contrasto e navigabilità, senza cambiare colori originali della piantina. */
+/* Risultati: ogni testata e riga attiva ha colori leggibili in entrambi i temi. */
+#resultsPage .result-card.type-class .result-banner,
+#resultsPage .result-card.type-teacher .result-banner{background:#11646d!important;color:#fff!important}
+#resultsPage .result-card.type-class .result-banner :is(h2,.banner-icon),
+#resultsPage .result-card.type-teacher .result-banner :is(h2,.banner-icon){color:#fff!important}
+#resultsPage .result-card.type-class .hour-row.is-selected,
+#resultsPage .result-card.type-teacher .hour-row.is-selected{background:#136775!important;color:#fff!important;border-color:#1b8591!important}
+#resultsPage .result-card.type-class .hour-row.is-selected :is(strong,small,.hour-location),
+#resultsPage .result-card.type-teacher .hour-row.is-selected :is(strong,small,.hour-location){color:#fff!important}
+#resultsPage .result-card.type-class .hour-row.is-selected .hour-number,
+#resultsPage .result-card.type-teacher .hour-row.is-selected .hour-number{background:#e2f8f2!important;color:#143a46!important}
+#resultsPage .result-card .current-lesson{background:#e6f4f1!important}
+#resultsPage .result-card .current-lesson :is(h3,p,.eyebrow){color:#153b48!important}
+#resultsPage .result-card .daily-heading :is(h3,span){color:#244d58!important}
+#resultsPage .result-card .hour-row:not(.is-selected){background:#fff!important;color:#173c4b!important}
+#resultsPage .result-card .hour-row:not(.is-selected) :is(strong,small,.hour-location){color:#234d5a!important}
+html[data-theme="dark"] #resultsPage .result-card.type-class .result-banner,
+html[data-theme="dark"] #resultsPage .result-card.type-teacher .result-banner{background:#174e59!important;color:#f4fffe!important}
+html[data-theme="dark"] #resultsPage .result-card.type-class .hour-row.is-selected,
+html[data-theme="dark"] #resultsPage .result-card.type-teacher .hour-row.is-selected{background:#247e86!important;border-color:#aff4e7!important;color:#fff!important}
+html[data-theme="dark"] #resultsPage .result-card .current-lesson{background:#234e58!important}
+html[data-theme="dark"] #resultsPage .result-card .current-lesson :is(h3,p,.eyebrow),
+html[data-theme="dark"] #resultsPage .result-card .daily-heading :is(h3,span){color:#effffb!important}
+html[data-theme="dark"] #resultsPage .result-card .hour-row:not(.is-selected){background:#173942!important;color:#effffb!important}
+html[data-theme="dark"] #resultsPage .result-card .hour-row:not(.is-selected) :is(strong,small,.hour-location){color:#e2f5f4!important}
+/* Piantine: la versione fullscreen consente click/tocco/tastiera e mantiene la selezione azzurra. */
+#af49MapViewer .af49-map-viewer-stage svg g.room{cursor:pointer!important}
+#af49MapViewer .af58-viewer-selection{pointer-events:none!important}
+html[data-theme="dark"] body>.af60-room-actions{background:#163e49!important;color:#f1fffd!important;border:1px solid #6fc1bf!important}
+html[data-theme="dark"] body>.af60-room-actions .room-actions-title{color:#f1fffd!important}
+html[data-theme="dark"] body>.af60-room-actions button{background:#205967!important;color:#f4fffe!important;border-color:#7bc5c8!important}
+html[data-theme="dark"] body>.af60-room-actions button:hover{background:#2b7080!important}
+/* L'etichetta deve restare leggibile anche al passaggio del mouse. */
+html:not([data-theme="dark"]) #versioniList .versioni-entry>summary:hover .versioni-status,
+html:not([data-theme="dark"]) #versioniList .versioni-entry>summary:focus-visible .versioni-status{color:#123d4c!important;background:#d8fff1!important;border-color:#60b2ab!important}
+/* Demo tutorial: il menu in Preferiti/Cronologia è solido, mai semi-trasparente. */
+html.af57-demo[data-af52-demo-step="7"] #sidebar.is-open{background:#103748!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.af57-demo[data-af52-demo-step="7"] #sidebar.is-open :is(.favorites-block,.history-block){opacity:1!important;background:#163f4b!important;color:#eafffc!important}
+
+.site-header .brand-title .brand-aula-orbit,.site-footer .brand-title .brand-aula-orbit,
+.site-header .brand-title:hover .brand-aula-orbit,.site-footer .brand-title:hover .brand-aula-orbit{
+ top:50%!important;left:-31%!important;width:157%!important;height:240%!important;
+ transform:translateY(-50%)!important;translate:none!important;
+}
+
+/* In questa edizione le etichette dei docenti possono essere più lunghe. */
+#resultsPage .result-banner h2{overflow-wrap:anywhere;line-height:1.24}
+#orariPage .weekly-cell{overflow-wrap:anywhere}

@@ -1,0 +1,60 @@
+/* AulaFinder V66 — fullscreen dark, Finder stabile nel footer, guida ad azioni obbligatorie. */
+/* I pulsanti del fullscreen usano la stessa famiglia cromatica della selezione normale. */
+html[data-theme="dark"] #af49MapViewer .af54-map-selection{
+  color:#e4fffd; background:#174453; border:1px solid #65b5c5; border-radius:11px;
+  padding:6px 8px; box-shadow:0 3px 12px #00182152;
+}
+html[data-theme="dark"] #af49MapViewer #af54MapRoomName{color:#eaffff!important;}
+html[data-theme="dark"] #af49MapViewer .af54-map-selection button{
+  background:#28667a!important; color:#f5ffff!important; border:1px solid #80d5e0!important;
+  font-size:13px;font-weight:800;min-height:40px;
+}
+html[data-theme="dark"] #af49MapViewer .af54-map-selection button:hover{
+  background:#347e90!important;color:#fff!important;
+}
+html[data-theme="dark"] #af49MapViewer .af54-map-selection button:focus-visible{
+  outline:3px solid #56d9df!important;outline-offset:2px!important;
+}
+/* Finder non segue più lo scroll: orb nel footer, stessa posizione in ogni tema. */
+html:not(.af66-demo) body #siteFooter .af66-finder-dock{display:flex;align-items:center;justify-content:center;flex:0 0 74px;min-height:74px;position:relative;}
+html:not(.af66-demo) body #siteFooter #finderLaunch,
+html:not(.af66-demo).af52-orb-pinned body #siteFooter #finderLaunch{
+  position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+  inset:auto!important;transform:none!important;translate:none!important;margin:0!important;
+  width:64px!important;height:64px!important;flex:0 0 64px!important;
+}
+@media (max-width:680px){html:not(.af66-demo) body #siteFooter .af66-finder-dock{flex-basis:68px;min-height:68px;}}
+/* Guida: pannello comandi sempre leggibile e indicatori realmente legati all'azione. */
+#tutorialPage .af66-guide-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  padding:15px 16px;margin:12px 0 9px;border-radius:14px;border:1px solid #68c4bb;
+  background:#123d4c;color:#edfffc;}
+#tutorialPage .af66-instruction{flex:1 1 270px;line-height:1.55;font-size:clamp(15px,1.42vw,18px);font-weight:770;}
+#tutorialPage .af66-instruction small{display:block;color:#9beddf;font-weight:850;font-size:11px;letter-spacing:.11em;margin-bottom:3px;}
+#tutorialPage .af66-subcontrols{display:flex;align-items:center;justify-content:center;gap:8px;margin-left:auto;}
+#tutorialPage .af66-subcontrols button{min-width:44px;min-height:44px;display:grid;place-items:center;
+ border:1px solid #83c8c0;background:#dffbf4;color:#123c47;border-radius:11px;font-size:24px;font-weight:850;cursor:pointer;}
+#tutorialPage .af66-subcontrols button:disabled{opacity:.42;cursor:not-allowed;}
+#tutorialPage .af66-subcontrols output{min-width:58px;font-weight:800;text-align:center;}
+#tutorialPage .af66-ok{color:#b6ffca;font-weight:800;}
+#tutorialPage .af66-guide-toolbar .af66-subcontrols button:not(:disabled):hover{background:#b4f4e4;}
+#tutorialPage #tutorialNext:disabled{opacity:.48;cursor:not-allowed;}
+#tutorialPage .af51-live-frame.af65-native-frame{height:clamp(460px,71dvh,780px)!important;}
+@media(max-width:600px){#tutorialPage .af66-guide-toolbar{padding:10px 12px;gap:10px;}
+ #tutorialPage .af66-subcontrols{width:100%;margin-left:0;}
+ #tutorialPage .af51-live-frame.af65-native-frame{height:clamp(430px,68dvh,680px)!important;}}
+/* Spotlight a quattro veli: solo il controllo utile resta luminoso. */
+html.af66-demo .af66-veil{position:fixed;background:#02162078;z-index:2147482000;pointer-events:none;}
+html.af66-demo .af66-ring{position:fixed;z-index:2147482002;pointer-events:none;
+  border:3px solid #ffe067;border-radius:10px;box-shadow:0 0 0 1px #704e15,0 0 19px #ffe067ad;
+  transition:top .22s ease,left .22s ease,width .22s ease,height .22s ease;}
+html.af66-demo #tutorialPage{display:none!important;}
+html.af66-demo .site-footer{display:none!important;}
+html.af66-demo[data-af66-step="7"] .site-footer{display:block!important;}
+html.af66-demo:not([data-af66-step="4"]) #finderLaunch,
+html.af66-demo:not([data-af66-step="4"]) #finderPanel{display:none!important;}
+html.af66-demo[data-af66-step="4"] #finderLaunch{display:grid!important;position:fixed!important;
+ right:16px!important;left:auto!important;bottom:85px!important;top:auto!important;z-index:2147482003!important;}
+html.af66-demo[data-af66-step="7"] #menuButton{display:grid!important;visibility:visible!important;}
+html.af66-demo[data-af66-step="7"] #sidebar.is-open{background:#123947!important;opacity:1!important;backdrop-filter:none!important;}
+html.af66-demo .footer-admin-button,html.af66-demo [data-page="admin"]{display:none!important;}
+@media(prefers-reduced-motion:reduce){html.af66-demo .af66-ring{transition:none!important;}}

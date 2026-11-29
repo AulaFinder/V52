@@ -47,6 +47,7 @@
   let step=0,phase=0,active=null,paintPending=false,footerTimer,footerFrame,internalScroll=false;
   const veils=Array.from({length:4},()=>{const v=document.createElement('div');v.className='af56-tour-veil';v.setAttribute('aria-hidden','true');document.body.append(v);return v;});
   const ring=document.createElement('div');ring.className='af56-tour-ring';ring.setAttribute('aria-hidden','true');document.body.append(ring);
+  const secondRing=document.createElement('div');secondRing.className='af56-tour-ring af63-second-home-ring';secondRing.setAttribute('aria-hidden','true');secondRing.style.visibility='hidden';document.body.append(secondRing);
   function post(message,completed=false){try{parent.postMessage({type:HINT,step,phase,total:STEPS[step].length,message,completed},location.origin==='null'?'*':location.origin);}catch(_){}}
   function paint(){paintPending=false;
    if(!active?.isConnected||active?.closest('[hidden]')){veils.forEach(v=>v.style.visibility='hidden');ring.style.visibility='hidden';return;}
@@ -55,11 +56,20 @@
    const pad=4,l=Math.max(0,r.left-pad),t=Math.max(0,r.top-pad),right=Math.min(w,r.right+pad),bottom=Math.min(h,r.bottom+pad);
    [[0,0,w,t],[0,bottom,w,Math.max(0,h-bottom)],[0,t,l,Math.max(0,bottom-t)],[right,t,Math.max(0,w-right),Math.max(0,bottom-t)]].forEach((a,i)=>{const v=veils[i];v.style.cssText=`left:${a[0]}px;top:${a[1]}px;width:${a[2]}px;height:${a[3]}px;visibility:visible`});
    ring.style.cssText=`left:${l}px;top:${t}px;width:${Math.max(1,right-l)}px;height:${Math.max(1,bottom-t)}px;visibility:visible`;
+   // Ultimo sottopassaggio della Ricerca: evidenzia sia Home del menu sia la freccia Home nei risultati.
+   secondRing.style.visibility='hidden';
+   if(step===0&&phase===3){
+    const others=[...document.querySelectorAll('#resultsPage .back-link[data-page="home"],#mobileHomeButton,#sidebar .side-link[data-page="home"]')]
+      .filter(el=>el!==active&&!el.closest('[hidden]')&&el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0);
+    const other=others.find(el=>el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight);
+    if(other){const a=other.getBoundingClientRect();secondRing.style.cssText=`left:${Math.max(0,a.left-4)}px;top:${Math.max(0,a.top-4)}px;width:${a.width+8}px;height:${a.height+8}px;visibility:visible`;}
+   }
+
   }
   function requestPaint(){if(!paintPending){paintPending=true;requestAnimationFrame(paint);}}
   addEventListener('scroll',requestPaint,{passive:true});addEventListener('resize',requestPaint,{passive:true});
   document.addEventListener('transitionend',requestPaint,true);
-  function clear(){if(active){active.classList.remove('af55-guide-target');active.removeAttribute('data-af55-hint');}active=null;requestPaint();}
+  function clear(){if(active){active.classList.remove('af55-guide-target');active.removeAttribute('data-af55-hint');}secondRing.style.visibility='hidden';active=null;requestPaint();}
   function selectTarget(){const current=STEPS[step][phase];let el=[...document.querySelectorAll(current.selector)].find(node=>{const r=node.getBoundingClientRect();return !node.closest('[hidden]')&&r.width>0&&r.height>0;})||null;
    if(el?.closest('[hidden]'))el=null;
    if(!el && step===0&&phase===2)el=document.querySelector('#searchResults,#resultsPage');
@@ -116,6 +126,7 @@
    if(step===0&&phase===2&&clicked.closest('#searchResults [data-choice], #searchResults button')){
      setTimeout(advance,110);return;
    }
+   if(step===0&&phase===3&&clicked.closest('#resultsPage .back-link[data-page="home"],#mobileHomeButton,#sidebar .side-link[data-page="home"]')){setTimeout(advance,120);return;}
    if(step===7&&phase===0&&clicked.closest('#menuButton')){setTimeout(advance,120);return;}
    if(step===7&&phase>0&&phase<3)return; // preferiti/cronologia: guida visiva, non uscire dalla demo
    const match=clicked===active||active.contains(clicked)||clicked.contains(active);

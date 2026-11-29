@@ -1141,7 +1141,7 @@
   {
     "number": 59,
     "version": "V59",
-    "title": "Stabilità dei percorsi e delle interazioni",
+    "title": "Stabilità, percorsi e guida fedele",
     "details": [
       "Finder e percorsi ortogonali della Palestra verificati; aggiornato il tutorial."
     ],
@@ -1169,7 +1169,7 @@
   {
     "number": 62,
     "version": "V62",
-    "title": "Finder per nome e tutorial rifinito",
+    "title": "Docenti per nome, Finder e tutorial corretto",
     "details": [
       "Finder: posizionamento a destra con verifica delle sovrapposizioni sui controlli e contenuti visibili.",
       "Docenti: associazione nome completo e sigla verificata, con risposte a richieste vocali e testuali.",
@@ -1177,5 +1177,312 @@
       "Archivio Versioni: intestazione e anteprima aggiornate alla V62."
     ],
     "preview": "assets/versioni-home/V62.png"
+  },
+  {
+    "number": 63,
+    "version": "V63",
+    "title": "Docenti verificati e miglioramenti di accessibilità",
+    "details": [
+      "Due edizioni con identici orari: sigle standard e nominativi completi facoltativi.",
+      "Riconoscimento di tutti i nomi docenti nelle ricerche; casi omonimi BA AN distinti per materia.",
+      "Contrasto di profili, selezione nelle piantine fullscreen e guida Home migliorati.",
+      "Correzione tracciati in prossimità di P.03 e della Palestra."
+    ],
+    "documented": true,
+    "source": "Prompt V63 e PDF elenco professori",
+    "preview": "assets/versioni-home/V63.png",
+    "changedFiles": [
+      "script.js",
+      "finder.js",
+      "config-docenti.js",
+      "v63.css",
+      "v63-ui.js",
+      "navigator.js",
+      "v49-ui.js",
+      "v57-tutorial.js",
+      "versioni.js"
+    ]
+  },
+  {
+    "number": 64,
+    "version": "V64",
+    "title": "Piantine fullscreen, percorsi e navigazione",
+    "details": [
+      "Selezione aule da fullscreen con gesture e tastiera",
+      "Tracciato unificato sopra stanze e scale, favorendo il centro dei corridoi",
+      "Orbita classica AulaFinder ripristinata",
+      "Stato del menu Orari corretto al cambio pagina"
+    ],
+    "source": "Richieste V64 del 29 novembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V64.png",
+    "changedFiles": [
+      "v49-ui.js",
+      "navigator.js",
+      "script.js",
+      "v64.css",
+      "v64-ui.js"
+    ]
+  },
+  {
+    "number": 65,
+    "version": "V65",
+    "title": "Marchio originale e tutorial ricostruito",
+    "details": [
+      "Titolo e animazione ripristinati dalla V50",
+      "Tutorial in otto tappe riscritto sulle sezioni reali",
+      "Contrasto Admin ottimizzato",
+      "Cronologia versioni sincronizzata"
+    ],
+    "source": "Richieste V65 e pacchetto grafico V50",
+    "documented": true,
+    "preview": "assets/versioni-home/V65.png",
+    "changedFiles": [
+      "index.html",
+      "v65.css",
+      "v65-ui.js",
+      "v65-tutorial.js",
+      "versioni.js"
+    ]
+  },
+  {
+    "number": 66,
+    "version": "V66",
+    "title": "Tutorial vincolato e Finder stabile",
+    "details": [
+      "Piantine fullscreen: le azioni dell'aula selezionata adottano un azzurro leggibile anche nel tema scuro.",
+      "Tutorial sulle otto sezioni reali, con evidenziazione mirata e passaggi sbloccati solo dopo l'azione richiesta.",
+      "Impedita l'attivazione di funzioni estranee alla tappa corrente all'interno della demo.",
+      "Finder posizionato stabilmente nel footer, senza inseguire lo scorrimento e senza modificare la chat o i dati.",
+      "Controlli e risorse originali conservati nelle edizioni con sigle e con nomi completi."
+    ],
+    "source": "Prompt di correzione V66, 29 novembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V66.png",
+    "changedFiles": [
+      "index.html",
+      "v66.css",
+      "v66-ui.js",
+      "v66-tutorial.js",
+      "v52-ui.js",
+      "v57-ui.js",
+      "v61-ui.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js"
+    ]
+  },
+  {
+    "number": 67,
+    "version": "V67",
+    "title": "Tutorial focalizzato, Finder e marchio interattivo",
+    "details": [
+      "Animazione dell’orbita AulaFinder attivabile e disattivabile con un clic, indipendentemente dal passaggio del mouse.",
+      "Nel fullscreen delle piantine, pulsanti e testo della selezione usano il layout compatto già adottato nel tema chiaro, senza riquadri aggiuntivi.",
+      "Finder nel lato inferiore destro del footer, con Admin alla sua sinistra; trascinamento consentito esclusivamente sulla finestra aperta.",
+      "Ingrandimento e riduzione di Finder con transizione fluida, mantenendo l’animazione di chiusura verso il proprio orb.",
+      "Tutorial guidato in otto sezioni con inquadratura della funzione interessata, evidenziazione evidente e istruzioni operative.",
+      "Ogni sottopassaggio richiede l’azione indicata; il passaggio al successivo è esplicito, senza soglie arbitrarie sulla lunghezza della ricerca.",
+      "La sezione Admin resta esclusa dalla guida; tema, marchio, logo, Preferiti e Cronologia sono illustrati nell’ultima tappa.",
+      "Dati scolastici, piantine, percorsi e risorse originali conservati senza modifiche."
+    ],
+    "source": "Richieste di aggiornamento V67 e screenshot del 29 novembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V67.png",
+    "changedFiles": [
+      "index.html",
+      "v67.css",
+      "v67-ui.js",
+      "v67-tutorial.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js"
+    ]
+  },
+  {
+    "number": 68,
+    "version": "V68",
+    "title": "Tutorial a ritaglio e interazioni rifinite",
+    "details": [
+      "Tutorial sul sito reale: ritaglio della funzione, evidenziazione giallo ambra e avanzamento o salto dei passaggi.",
+      "Un solo elettrone animato per marchio; avvio e arresto con clic.",
+      "Finder mantiene la posizione V67, con cambio dimensione rapido senza deformazione del testo.",
+      "Piantine fullscreen: palette della tendina scura originale, senza contenitore aggiuntivo.",
+      "Admin: lucchetto animato dopo la verifica e pulsante coordinato al sito."
+    ],
+    "source": "Richieste V68",
+    "documented": true,
+    "preview": "assets/versioni-home/V68.png",
+    "changedFiles": [
+      "index.html",
+      "v68.css",
+      "v68-tutorial.js",
+      "v67-ui.js",
+      "admin-ui.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js"
+    ]
+  },
+  {
+    "number": 69,
+    "version": "V69",
+    "title": "Finder fluido e tutorial senza blocchi",
+    "details": [
+      "Finder: transizioni geometriche di 270/235 ms tra le due dimensioni, con ricomposizione del contenuto senza stiramento visibile del testo.",
+      "Marchio: una curva SVG chiusa attorno ad Aula, con un unico elettrone ridimensionato e posizione conservata quando si ferma.",
+      "Piantine fullscreen: nessuna selezione all’apertura; nome e azioni compaiono solo dopo una selezione effettiva. Palette V68 conservata.",
+      "Focus ciano nelle schermate ordinarie; evidenziazione giallo ambra del tutorial conservata.",
+      "Tutorial: controller unico con 8 tappe, 44 passaggi, ritagli delle funzioni reali, avanzamento automatico e manuale sempre disponibile, ritorno, salto e ricarica."
+    ],
+    "source": "Richieste di correzione V69, 29 novembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V69.png",
+    "changedFiles": [
+      "index.html",
+      "v69.css",
+      "v69-tutorial.js",
+      "v67-ui.js",
+      "v49-ui.js",
+      "v51-ui.js",
+      "finder.js",
+      "script.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js"
+    ]
+  },
+  {
+    "number": 70,
+    "version": "V70",
+    "title": "Orbita storica e tutorial a componenti",
+    "details": [
+      "Ripristinata la geometria storica dell’orbita, con un solo elettrone sincronizzato con il tracciato visibile.",
+      "Focus di Giorno e Ora ciano, senza bordi ambra; evidenziazione gialla riservata alla guida.",
+      "Tutorial ricostruito: componenti originali isolati nel flusso, comandi sempre disponibili, testi brevi.",
+      "Finder, piantine, percorsi e orari della V69 conservati."
+    ],
+    "source": "Revisione V70 su base V69",
+    "documented": true,
+    "changedFiles": [
+      "index.html",
+      "v70.css",
+      "v70-tutorial.js",
+      "v67-ui.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js"
+    ],
+    "preview": "assets/versioni-home/V70.png"
+  },
+  {
+    "number": 71,
+    "version": "V71",
+    "title": "Marchio neon orbitale",
+    "details": [
+      "Marchio AulaFinder ridisegnato sul riferimento grafico dell’utente: ellisse neon inclinata attorno ad Aula, con luminosità multilivello e vera sovrapposizione anteriore/posteriore.",
+      "Un solo elettrone percorre la stessa curva visibile, con avvio, pausa e ripresa; conservate le animazioni del marchio e la sfumatura del testo.",
+      "Stessa resa nell’header, menu, footer e tutorial; Finder, piantine, orari e logica della guida invariati rispetto alla V70 rifatta."
+    ],
+    "source": "Riferimento GIF e screenshot forniti il 29 novembre 2026; base V70 rifatta",
+    "documented": true,
+    "preview": "assets/versioni-home/V71.png",
+    "changedFiles": [
+      "index.html",
+      "v71.css",
+      "v67-ui.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js",
+      "pwa.js"
+    ]
+  },
+  {
+    "number": 72,
+    "version": "V72",
+    "title": "Ripristino marchio storico",
+    "details": [
+      "Ripristinati i due tracciati SVG originali della V67, identici al disegno storico V50/V65, senza ellisse ridisegnata.",
+      "Ripristinati gradiente animato, proporzioni, luce e sfera del marchio storico. Un solo elettrone si muove sul tracciato originale, con pausa e ripresa.",
+      "Finder, piantine, orari e tutorial V71 conservati."
+    ],
+    "source": "SVG originale V67 e anteprime storiche V63–V67; base V71",
+    "documented": true,
+    "preview": "assets/versioni-home/V72.png",
+    "changedFiles": [
+      "index.html",
+      "v72.css",
+      "v67-ui.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js",
+      "pwa.js"
+    ]
+  },
+  {
+    "number": 73,
+    "version": "V73",
+    "title": "Tutorial sulle schermate reali e archivio completo",
+    "details": [
+      "Nuova guida direttamente sulle schermate native, senza iframe, con evidenziazione gialla, avanzamento, salto e uscita sempre disponibili.",
+      "Recuperate le anteprime delle V68 e V69 dai pacchetti originali; verificati riferimenti e numerazione delle schede.",
+      "Marchio storico V72, animazioni, orari e navigatore conservati."
+    ],
+    "source": "Richiesta V73, 29 novembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V73.png",
+    "changedFiles": [
+      "index.html",
+      "v73-tutorial.js",
+      "v73.css",
+      "v49-ui.js",
+      "script.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js",
+      "pwa.js"
+    ]
+  },
+  {
+    "number": 74,
+    "version": "V74",
+    "title": "Tutorial rifinito e pagina guida in stile AulaFinder",
+    "details": [
+      "Tutorial V73 mantenuto nella logica, ma reso più preciso nei testi dei passaggi e nel contesto delle istruzioni.",
+      "Pagina Tutorial ridisegnata con hero, statistiche, schede delle tappe e barra flottante più elegante in stile AulaFinder.",
+      "Progressione del tutorial più leggibile con indicazione della tappa, del sottopasso e dell'avanzamento totale."
+    ],
+    "source": "Richiesta V74, 29 novembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V74.png",
+    "changedFiles": [
+      "v73-tutorial.js",
+      "v73.css",
+      "versioni.js",
+      "v67-ui.js"
+    ]
+  },
+  {
+    "number": 75,
+    "version": "V75",
+    "title": "Tutorial essenziale e identità AulaFinder",
+    "details": [
+      "Eliminate statistiche, conteggi delle schede e messaggi conclusivi ridondanti dalla pagina Tutorial.",
+      "Logo originale AulaFinder nella testata, con palette del sito e comandi di avvio invariati.",
+      "Guida interattiva V74 conservata; corretta la registrazione delle versioni V74 e V75."
+    ],
+    "source": "Richiesta V75, 29 novembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V75.png",
+    "changedFiles": [
+      "index.html",
+      "v73-tutorial.js",
+      "v73.css",
+      "v67-ui.js",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js",
+      "pwa.js"
+    ]
   }
 ]

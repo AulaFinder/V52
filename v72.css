@@ -1,0 +1,17 @@
+/* V72: restauro del vero marchio V67, con lo stesso disegno V50/V65. */
+html body .brand-title .brand-aula .brand-aula-orbit.af72-historical,
+html body .brand-title:is(:hover,:focus-visible,.af67-orbit-on,.af67-orbit-paused) .brand-aula .brand-aula-orbit.af72-historical{
+ position:absolute!important;left:-31%!important;top:50%!important;width:157%!important;height:240%!important;
+ transform:translateY(-50%)!important;translate:none!important;overflow:visible!important;
+ z-index:3!important;pointer-events:none!important;animation:none!important;
+ filter:drop-shadow(0 0 2px #63fff3b5)!important;
+}
+html body .brand-title .brand-aula .af72-historical .orbit-back{opacity:.58!important;visibility:visible!important;}
+html body .brand-title .brand-aula .af72-historical .orbit-front{opacity:.92!important;visibility:visible!important;filter:none!important;}
+html body .brand-title .brand-aula .af72-historical .orbit-rail{fill:none!important;stroke-width:2.75!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+html body .brand-title .brand-aula .af72-historical .orbit-glow{fill:none!important;stroke:#45fff0!important;stroke-width:7!important;opacity:.56!important;}
+html body .brand-title[data-af67-orbit-ready] .brand-aula .af72-historical .orbit-electron-traveler,
+html body .brand-title[data-af67-orbit-ready]:is(.af67-orbit-on,.af67-orbit-paused) .brand-aula .af72-historical .orbit-electron-traveler{opacity:1!important;visibility:visible!important;animation:none!important;offset-path:none!important;}
+html body .brand-title .brand-aula .af72-historical .orbit-electron-halo{filter:none!important;}
+html body .brand-title.af67-orbit-on .brand-aula .af72-historical{filter:drop-shadow(0 0 4px #75fff3) drop-shadow(0 0 7px #5effed)!important;}
+@media(max-width:680px){html body .brand-title .brand-aula .brand-aula-orbit.af72-historical,html body .brand-title:is(:hover,:focus-visible,.af67-orbit-on,.af67-orbit-paused) .brand-aula .brand-aula-orbit.af72-historical{left:-29%!important;height:220%!important;}}

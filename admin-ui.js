@@ -9,9 +9,9 @@
  const status=$('af51AdminStatus'),hint=$('af51AdminLoginStatus');
  const makeOption=(val,label)=>{const el=document.createElement('option');el.value=val;el.textContent=label;return el;};
  const setMessage=(message,problem=false)=>{status.textContent=message;status.dataset.error=String(problem);};
- let authenticated=false;
- function unlock(){authenticated=true;login.hidden=true;console.hidden=false;hint.textContent='';hint.classList.remove('af59-access-flash');loadLesson();}
- function lock(){authenticated=false;pass.value='';console.hidden=true;login.hidden=false;hint.textContent='';hint.classList.remove('af57-access-ok','af57-access-denied');}
+ let authenticated=false,verifying=false;
+ function unlock(){verifying=false;submitButton.disabled=false;login.classList.remove('af68-unlocking');authenticated=true;login.hidden=true;console.hidden=false;hint.textContent='';hint.classList.remove('af59-access-flash');loadLesson();}
+ function lock(){login.classList.remove('af68-unlocking');authenticated=false;pass.value='';console.hidden=true;login.hidden=false;hint.textContent='';hint.classList.remove('af57-access-ok','af57-access-denied');}
  // Il client pubblicato non può conservare un segreto: il digest evita solo la stringa in chiaro.
  const salt='b3dff8de3dea1821ea233bfa5a6c64d6',expected='46e4d2a84e048229e8a8262db53f68532078d677f9c8127f45cceb977d2df693';
  const feedback=(message,ok)=>{
@@ -40,13 +40,15 @@
  eye.addEventListener('click',()=>{const show=pass.type==='password';pass.type=show?'text':'password';eye.setAttribute('aria-pressed',String(show));eye.setAttribute('aria-label',show?'Nascondi password':'Mostra password');if(eyeIcon)eyeIcon.classList.toggle('is-open',show);pass.focus({preventScroll:true});});
  $('af51AdminAuth').addEventListener('submit',async e=>{
   e.preventDefault();
+  if(verifying||authenticated)return;
   if(isLocked()){refreshLock();return;}
+  verifying=true;
   const bytes=new TextEncoder().encode(salt+pass.value);
   let verified=false;
-  try{const result=await crypto.subtle.digest('SHA-256',bytes);const value=Array.from(new Uint8Array(result),v=>v.toString(16).padStart(2,'0')).join('');verified=value===expected;}catch(_ ){feedback('Impossibile verificare il codice su questo browser.',false);return;}
-  if(verified){attempts={fail:0,until:0};saveAttempts();feedback('Accesso consentito',true);setTimeout(unlock,980);}
+  try{const result=await crypto.subtle.digest('SHA-256',bytes);const value=Array.from(new Uint8Array(result),v=>v.toString(16).padStart(2,'0')).join('');verified=value===expected;}catch(_ ){verifying=false;feedback('Impossibile verificare il codice su questo browser.',false);return;}
+  if(verified){attempts={fail:0,until:0};saveAttempts();feedback('Accesso consentito',true);submitButton.disabled=true;login.classList.add('af68-unlocking');setTimeout(unlock,matchMedia('(prefers-reduced-motion: reduce)').matches?80:760);}
   else{
-    attempts.fail++;if(attempts.fail>=5){attempts.fail=5;attempts.until=Date.now()+LOCK_MS;}
+    verifying=false;attempts.fail++;if(attempts.fail>=5){attempts.fail=5;attempts.until=Date.now()+LOCK_MS;}
     saveAttempts();
     if(isLocked())refreshLock();else feedback('Accesso negato',false);
     if(!isLocked())pass.select();login.classList.remove('af51-admin-shake');void login.offsetWidth;login.classList.add('af51-admin-shake');

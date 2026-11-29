@@ -6,7 +6,7 @@
  const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
  // One live guided site: expose only the current tutorial function in the embedded UI.
- if(nested){
+ if(nested && !new URLSearchParams(location.search).has('af65guide') && !new URLSearchParams(location.search).has('af66guide') && !new URLSearchParams(location.search).has('af67guide')){
   document.documentElement.classList.add('af52-in-demo');
   const pages=['home','orari','orari','navigator','home','piantina','versioni','home'];
   let activeStep=0;

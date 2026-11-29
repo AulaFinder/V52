@@ -8,7 +8,7 @@
  #logoButton,#logoButton:hover,#logoButton:active{outline:none!important;box-shadow:none!important;border-color:transparent!important;background:transparent!important}
 }
 #logoButton:focus:not(:focus-visible),.brand-title:focus:not(:focus-visible),#sidebarClose:focus:not(:focus-visible),.footer-logo:focus:not(:focus-visible){outline:0!important;box-shadow:none!important}
-#logoButton:focus-visible,.brand-title:focus-visible,#sidebarClose:focus-visible,.footer-logo:focus-visible{outline:3px solid #f5df89!important;outline-offset:4px!important;border-radius:12px}
+#logoButton:focus-visible,.brand-title:focus-visible,#sidebarClose:focus-visible,.footer-logo:focus-visible{outline:3px solid #56d9df!important;outline-offset:4px!important;border-radius:12px}
 #sidebarClose .sidebar-brand-logo{filter:drop-shadow(0 0 9px #a5fff1) drop-shadow(0 0 16px #7ce8fc);transition:filter .3s ease,transform .3s ease}
 #sidebarClose:hover .sidebar-brand-logo{filter:drop-shadow(0 0 17px #a5fff1) drop-shadow(0 0 21px #79bcff);transform:scale(1.04)}
 /* Sidebar pointer-reactive gradient: background shifts to current cursor position. */
@@ -28,12 +28,12 @@ html[data-theme="dark"] #sidebar{background-image:radial-gradient(ellipse 160px 
 #finderPanel{min-width:min(295px,calc(100vw - 16px));min-height:min(300px,calc(100dvh - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);resize:none;overscroll-behavior:contain}
 #finderPanel.is-maximized{width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important}
 #finderPanel .finder-panel-head{flex:0 0 auto}
-#finderPanel .finder-panel-head:focus-visible{outline:3px solid #ffd76d;outline-offset:-3px}
+#finderPanel .finder-panel-head:focus-visible{outline:3px solid #56d9df;outline-offset:-3px}
 #finderPanel .finder-panel-content{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:29px}
 #finderPanel .finder-conversation{min-height:95px;flex:1 1 auto}
 #finderPanel .finder-resize{position:absolute;bottom:0;right:0;z-index:3;display:grid;place-items:center;width:35px;height:35px;border-radius:12px 0 18px 0;background:linear-gradient(135deg,#0d6473,#7567be);color:white;cursor:nwse-resize;touch-action:none;user-select:none;box-shadow:-3px -3px 12px #071f2938}
 #finderPanel .finder-resize svg{width:23px;height:23px}
-#finderPanel .finder-resize:focus-visible{outline:3px solid #ffdb72;outline-offset:-3px}
+#finderPanel .finder-resize:focus-visible{outline:3px solid #56d9df;outline-offset:-3px}
 #finderPanel.is-maximized .finder-resize{display:none}
 #finderPanel .finder-window-btn svg{display:block;margin:auto}
 #finderPanel .finder-head-orb video{object-fit:cover}
@@ -41,7 +41,7 @@ html[data-theme="dark"] #sidebar{background-image:radial-gradient(ellipse 160px 
 #finderPanel{border-color:#47877c!important;box-shadow:0 20px 55px #071f2960,0 0 9px #63e8ce18}
 #finderPanel:focus:not(:focus-visible){outline:none}
 #finderLaunch:focus:not(:focus-visible){outline:none}
-#finderLaunch:focus-visible{outline:3px solid #ffd764;outline-offset:6px}
+#finderLaunch:focus-visible{outline:3px solid #56d9df;outline-offset:6px}
 @media(max-width:680px){
  #finderLaunch .finder-launch-icon{width:51px!important;height:51px!important;flex-basis:51px!important}
  #finderPanel{min-width:min(290px,calc(100vw - 16px));min-height:min(280px,calc(100dvh - 16px));max-height:calc(100dvh - 16px)!important}
@@ -64,7 +64,7 @@ html[data-theme="dark"] #sidebar{background-image:radial-gradient(ellipse 160px 
 /* Home: no phantom aqua outline on pointer focus; a visible keyboard ring remains. */
 .search-form:focus-within{box-shadow:0 8px 25px #0e787b10!important;border-color:var(--teal)!important}
 .search-form input:focus{outline:none!important;box-shadow:none!important}
-.search-form:has(input:focus-visible){outline:3px solid #e9b95f;outline-offset:2px}
+.search-form:has(input:focus-visible){outline:3px solid #56d9df;outline-offset:2px}
 .search-form:has(input:focus:not(:focus-visible)){outline:none}
 .search-form .search-voice-button:focus:not(:focus-visible){outline:0;box-shadow:none}
 /* New tone for Professori liberi, separated from room quick shortcut. */
@@ -92,7 +92,7 @@ html[data-theme="dark"] #orariPage .free-teacher-slot.is-current{background:#286
 .versioni-entry:focus-within{border-color:#55beb0}
 .versioni-entry[open]{border-radius:17px!important}
 .af50-version-fullscreen::after{content:'⛶'!important;display:grid;place-items:center;width:28px;height:28px;padding:0;right:10px;bottom:10px;border-radius:9px;font-size:21px;line-height:1}
-.af50-version-fullscreen:focus-visible{outline:3px solid #f1ce6c;outline-offset:3px}
+.af50-version-fullscreen:focus-visible{outline:3px solid #56d9df;outline-offset:3px}
 mark.af51-match{background:#ffec93;color:#342c36;border-radius:4px;padding:0 2px;font-weight:900;box-shadow:0 0 0 1px #af8a32a1}
 html[data-theme="dark"] mark.af51-match{background:#ffdc7d;color:#1d2543}
 /* Navigator loop markers and legend coherent. */
@@ -154,7 +154,7 @@ html[data-theme="dark"] .af51-live-tip{background:#16404a;color:#d3f8f3}
 #af51AdminStatus[data-error="true"]{background:#8b2737;color:#fff8f6;font-weight:800}
 .af51-admin-tools{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
 .af51-admin-warning{padding:13px 16px;border-left:4px solid #f7d88a;background:#0b273b;color:#f0fff5;font-size:12px;margin-top:20px;border-radius:5px;line-height:1.65!important}
-.af51-admin button:focus-visible,.af51-admin input:focus-visible,.af51-admin select:focus-visible,.af51-admin-import:focus-visible{outline:3px solid #ffdf83;outline-offset:3px}
+.af51-admin button:focus-visible,.af51-admin input:focus-visible,.af51-admin select:focus-visible,.af51-admin-import:focus-visible{outline:3px solid #56d9df;outline-offset:3px}
 @media(max-width:690px){.af51-admin-editor{grid-template-columns:repeat(2,minmax(0,1fr))}.af51-admin-editor>div:nth-child(n+4):not(.af51-admin-editor-actions){grid-column:1/-1}}
 @media(max-width:390px){.af51-admin-key-row{gap:3px}.af51-admin-key-row button{border-radius:6px;min-height:38px}.af51-admin-login{padding:15px 9px}.af51-admin-editor{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){

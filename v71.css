@@ -1,0 +1,41 @@
+/* V71 — marchio neon vettoriale, con profondità reale e un unico elettrone. */
+html body .brand-title .brand-aula .brand-aula-orbit.af71-orbit {
+ position:absolute!important;left:-24%!important;top:50%!important;width:148%!important;height:154%!important;
+ max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;
+ transform:translateY(-50%)!important;translate:none!important;overflow:visible!important;
+ pointer-events:none!important;animation:none!important;filter:none!important;
+}
+html body .brand-title .brand-aula .af71-rear{z-index:1!important;}
+html body .brand-title .brand-aula .brand-aula-letters{z-index:2!important;}
+html body .brand-title .brand-aula .af71-front{z-index:3!important;}
+html body .brand-title .brand-aula .af71-orbit :is(.orbit-back,.orbit-front){opacity:1!important;visibility:visible!important;filter:none!important;}
+html body .brand-title .brand-aula .af71-orbit .orbit-rail{fill:none!important;stroke-width:3.25!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+html body .brand-title .brand-aula .af71-rear .orbit-rail{stroke-width:2.8!important;opacity:.94!important;}
+html body .brand-title .brand-aula .af71-front .orbit-rail{stroke-width:3.3!important;}
+html body .brand-title .brand-aula .af71-orbit .af71-bloom{fill:none;stroke:#27e9e9;stroke-width:13;opacity:.43;stroke-linecap:round;}
+html body .brand-title .brand-aula .af71-orbit .af71-aura{fill:none;stroke:#5bfff2;stroke-width:6.5;opacity:.68;stroke-linecap:round;}
+html body .brand-title .brand-aula .af71-orbit .af71-core{fill:none;stroke:#d9fffa;stroke-width:1.05;opacity:.77;stroke-linecap:round;}
+html body .brand-title .brand-aula .af71-orbit .orbit-electron-halo{filter:none!important;}
+html body .brand-title .brand-aula .af71-orbit .orbit-electron-traveler{opacity:1!important;visibility:visible!important;offset-path:none!important;animation:none!important;pointer-events:none!important;}
+/* Manteniamo il gradiente animato storico, ma separiamo il bianco di Aula dal turchese di Finder. */
+html body .brand-title .brand-aula .brand-aula-letters{
+ background:linear-gradient(105deg,#fff 0%,#f0ffff 29%,#c2fff6 49%,#fff 70%,#fff 100%)!important;
+ background-size:290% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:0 0 3px #d8fff34a,0 0 9px #67f4dc28!important;filter:none!important;
+}
+html body .brand-title .brand-finder{
+ background:linear-gradient(105deg,#36a6ae 0%,#56bec5 19%,#c4f6f7 42%,#51b7c1 65%,#36a6ae 100%)!important;
+ background-size:290% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-shadow:none!important;filter:none!important;
+}
+/* Il neon segue il marchio anche durante l'animazione di tocco e nel tutorial. */
+html body .brand-title.af67-orbit-on .brand-aula .af71-orbit .af71-bloom{opacity:.57;}
+html body .brand-title.af67-orbit-on .brand-aula .af71-orbit .af71-aura{opacity:.79;}
+@media (max-width:680px){
+ html body .brand-title .brand-aula .brand-aula-orbit.af71-orbit{left:-17%!important;width:139%!important;height:150%!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .brand-title .brand-aula .brand-aula-letters,html body .brand-title .brand-finder{animation:none!important;}
+}

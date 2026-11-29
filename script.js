@@ -28,7 +28,12 @@
   document.querySelectorAll('[data-icon]').forEach(el=>{
     el.innerHTML=scheduleIcons[el.dataset.icon]||clockIcon;
   });
-  const TEACHER_NAMES = window.AULAFINDER_DOCENTI?.names || {};
+  const TEACHER_CONFIG=window.AULAFINDER_DOCENTI||{};
+  const TEACHER_NAMES=TEACHER_CONFIG.names||{};
+  const TEACHER_ENTRIES=TEACHER_CONFIG.entries||[];
+  const REAL_TEACHER_NAMES=TEACHER_CONFIG.mode==='reali';
+  const teacherAliases=code=>TEACHER_NAMES[code]?[TEACHER_NAMES[code]]:[];
+
   // Formato aule: sempre con il punto e lo zero davanti (T.02, P.04, S.01...).
   const renRoom = (r) => { const m=String(r).match(/^(Informatica\s+)?([PST])\.?(\d+)$/i); return m ? (m[1]||'')+m[2].toUpperCase()+'.'+m[3].padStart(2,'0') : r; };
   const canon = (s) => norm(renRoom(norm(s).replace(/^AULA\s+/,''))).replace(/[.\s]/g,'');
@@ -54,7 +59,7 @@
   }
   function teacherBase(code,subject=''){
     const key=teacherKey(code,subject);
-    return TEACHER_NAMES[key] || TEACHER_NAMES[code] || code.replace(/ \(.*?\)$/,'');
+    return (REAL_TEACHER_NAMES ? (TEACHER_NAMES[key] || TEACHER_NAMES[code]) : null) || code.replace(/ \(.*?\)$/,'');
   }
   function prof(code,subject=''){
     const key=teacherKey(code,subject);
@@ -149,7 +154,7 @@
   hourSelect.value = currentHour;
 
   function addHistory(kind, id) {
-    if(new URLSearchParams(location.search).has('af52guide'))return; // demo isolata dalla cronologia pubblica
+    if(document.documentElement.classList.contains('af73-tour')||new URLSearchParams(location.search).has('af52guide')||new URLSearchParams(location.search).has('af69guide'))return; // demo isolata dalla cronologia pubblica
     state.history=[{kind,id},...state.history.filter(e=>!(e.kind===kind&&e.id===id))].slice(0,8);
     try {localStorage.setItem('aulafinder.history',JSON.stringify(state.history));}catch(_){}
     renderHistory();
@@ -195,7 +200,7 @@
   // Conserviamo il suo stato anche quando si cambia pagina.
   function setScheduleSubnavExpanded(expanded){
     $('#scheduleSubnav').hidden = !expanded;
-    if(expanded)document.querySelector('.side-link[data-page="orari"]')?.classList.add('is-active');
+    document.querySelector('.side-link[data-page="orari"]')?.classList.toggle('is-active',state.page==='orari');
     $('.side-link[data-page="orari"]').setAttribute('aria-expanded',String(expanded));
     const toggle=$('#scheduleSubnavToggle');
     if(toggle){toggle.setAttribute('aria-expanded',String(expanded));toggle.setAttribute('aria-label',expanded?'Nascondi i tipi di orario':'Mostra i tipi di orario');}
@@ -207,7 +212,9 @@
     if(page!=='piantina' && page!=='results') state.planFromResult=false;
     const planBack=$('#planBackButton'); if(planBack) planBack.hidden=!(page==='piantina' && state.planFromResult);
     $$('.page').forEach(p=>p.hidden=p.id!==`${page}Page`);
-    if(page==='orari') setScheduleSubnavExpanded(true);
+    // Un sottomenu aperto non deve sembrare selezionato mentre visiti altre pagine.
+    // Il tipo di orario preferito resta memorizzato in state.schedule.
+    setScheduleSubnavExpanded(page==='orari');
     $$('.side-link').forEach(b => b.classList.toggle('is-active',b.dataset.page===page));
     closeMenu();
     $('#searchSuggestions').hidden=true;
@@ -224,7 +231,7 @@
   function searchTerms(entry){
     let terms=[entry.id,label(entry.kind,entry.id)];
     if(entry.kind==='teachers'){
-      terms.push(teacherBase(entry.id),prof(entry.id),teachingSubject(entry.id));
+      terms.push(teacherBase(entry.id),prof(entry.id),teachingSubject(entry.id),...teacherAliases(entry.id));
       terms.push(entry.id.replace(/\s*\(.*?\)$/,''));
       terms.push(...teacherBase(entry.id).split(/[\s-]+/));
     }
@@ -425,7 +432,7 @@
     return p[b.length];
   }
   function scheduleSearchScore(kind,id,q){
-    const parts=kind==='teachers'?[id,teacherBase(id),teachingSubject(id),prof(id)]:[id,label(kind,id)];
+    const parts=kind==='teachers'?[id,teacherBase(id),teachingSubject(id),prof(id),...teacherAliases(id)]:[id,label(kind,id)];
     const c=x=>norm(x).replace(/[^A-Z0-9]/g,'');
     const needle=c(q);if(!needle)return 0;
     let score=-1;
@@ -606,7 +613,7 @@
   }
   function filteredTeacherList(ids){
     const query=norm(state.freeTeacherFilter),compact=query.replace(/[^A-Z0-9]/g,'');
-    return query?ids.filter(id=>[id,teacherBase(id),teachingSubject(id),prof(id)].some(s=>norm(s).includes(query)||norm(s).replace(/[^A-Z0-9]/g,'').includes(compact))):ids;
+    return query?ids.filter(id=>[id,teacherBase(id),teachingSubject(id),prof(id),...teacherAliases(id)].some(s=>norm(s).includes(query)||norm(s).replace(/[^A-Z0-9]/g,'').includes(compact))):ids;
   }
   function renderFreeTeacherMatches(){
     const box=$('#freeTeacherMatches');if(!box)return;
@@ -705,7 +712,7 @@
   $('#sidebarClose').addEventListener('click',()=>go('home'));
   $('#sidebarBackdrop').addEventListener('click',()=>{closeMenu();$('#menuButton').focus();});
   window.addEventListener('resize',()=>{if(window.innerWidth>680 && document.body.classList.contains('mobile-menu-open'))closeMenu();});
-  window.addEventListener('resize',()=>{const box=$('#searchSuggestions');if(!box.hidden)fitSuggestions(box);});
+  // La dimensione dei suggerimenti usa vh e viene aggiornata automaticamente dal CSS.
   // Il logo si ingrandisce senza X: un clic fuori dall'immagine lo richiude.
   const logoDialog = $('#logoDialog');
   $('#logoButton').addEventListener('click',()=>logoDialog.showModal());
@@ -809,6 +816,8 @@
     return true;
   };
   window.AulaFinderBridge={
+    navigate:(page)=>{go(page);return true;},
+    schedule:(type)=>{openSchedule(type);return true;},
     getCurrentClass:()=>state.schedule==='classes'?state.selection:(state.result?.kind==='classes'?state.result.id:null),
     showClass:(id)=>{if(!DATA.classes[id])return false;openSchedule('classes',id);return true;},
     findTeacher:(id)=>{if(!DATA.teachers[id])return false;openSchedule('teachers',id);return true;},
@@ -825,7 +834,7 @@
   themeButton.addEventListener('click',()=>{
     const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
     document.documentElement.dataset.theme=next;
-    try{localStorage.setItem(matchMedia('(max-width:680px)').matches?'aulafinder.theme.mobile':'aulafinder.theme',next);}catch(_){}
+    try{if(!new URLSearchParams(location.search).has('af69guide'))localStorage.setItem(matchMedia('(max-width:680px)').matches?'aulafinder.theme.mobile':'aulafinder.theme',next);}catch(_){}
     refreshThemeLabel();
     themeButton.classList.remove('theme-switching');
     // Re-trigger the short icon transition when toggled repeatedly.

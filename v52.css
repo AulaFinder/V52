@@ -56,15 +56,15 @@ html[data-theme="dark"] #orariPage .orari-category-tabs button[aria-pressed="tru
 :is(#logoButton,#daySelect,#hourSelect,#versioniSearch,#navFrom,#navTo,#searchInput,#scheduleEntity,
 #scheduleQuickSearch,#scheduleSubnavToggle,#orariPage select,#orariPage input,#navigatorPage input,#navigatorPage select,
 #versioniPage input,#tutorialPage button,#finderQuestion,#finderClass):focus-visible{
- outline:2px solid #e9ba68!important;outline-offset:2px!important;box-shadow:none!important;
+ outline:2px solid #56d9df!important;outline-offset:2px!important;box-shadow:none!important;
 }
 #homePage .search-form:focus-within{outline:0!important;box-shadow:0 7px 20px #1a777618!important;border-color:#83cbb6!important}
-#homePage .search-form:has(input:focus-visible){outline:2px solid #e9ba68!important;outline-offset:2px}
+#homePage .search-form:has(input:focus-visible){outline:2px solid #56d9df!important;outline-offset:2px}
 /* Logo enlargement without stacked square halos. */
 #logoButton,#logoButton:hover,#logoButton:active{
  background:transparent!important;border:0!important;border-radius:50%!important;box-shadow:none!important;outline:none!important;
 }
-#logoButton:focus-visible{outline:2px solid #f3cb7a!important;outline-offset:4px!important;border-radius:50%!important}
+#logoButton:focus-visible{outline:2px solid #56d9df!important;outline-offset:4px!important;border-radius:50%!important}
 #logoButton:hover img{filter:drop-shadow(0 0 7px #a0f6ec91);transform:scale(1.035)}
 #logoButton img{transition:filter .35s ease,transform .42s cubic-bezier(.22,.7,.2,1)}
 #logoDialog,#logoDialog:modal,#logoDialog img{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
@@ -191,8 +191,8 @@ html[data-theme="dark"] .af49-map-viewer svg.plan .entrance-room .map-entrance-l
 
 /* V52: zero stacked input focus frames; the underlined amber cue is keyboard-friendly. */
 #versioniSearch:focus,#versioniSearch:focus-visible,#navFrom:focus,#navTo:focus,#orariPage input:focus,#orariPage select:focus,
-#daySelect:focus,#hourSelect:focus{outline:0!important;box-shadow:inset 0 -2px 0 #e6bc76!important;border-color:#80bdb6!important}
+#daySelect:focus,#hourSelect:focus{outline:0!important;box-shadow:inset 0 -2px 0 #56d9df!important;border-color:#80bdb6!important}
 #versioniPage .versioni-search-label:focus-within,#versioniPage .versioni-toolbar:focus-within{outline:0!important;box-shadow:none!important}
 
 /* V52: single focus indicator for Versioni, no turquoise or doubled rectangles. */
-#versioniPage #versioniSearch:is(:focus,:focus-visible){outline:none!important;outline-offset:0!important;box-shadow:inset 0 -3px 0 #d2aa67!important;border-color:#a0c6bb!important}
+#versioniPage #versioniSearch:is(:focus,:focus-visible){outline:none!important;outline-offset:0!important;box-shadow:inset 0 -3px 0 #56d9df!important;border-color:#a0c6bb!important}

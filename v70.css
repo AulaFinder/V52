@@ -1,0 +1,69 @@
+/* V70 - restauro dell'orbita storica, focus ciano, tutorial isolato. */
+html body .brand-title .brand-aula-orbit,html body .brand-title:is(:hover,:focus-visible,.af67-orbit-on,.af67-orbit-paused) .brand-aula-orbit{left:-28%!important;width:157%!important;height:240%!important;top:50%!important;filter:drop-shadow(0 0 2px #63fff3b5)!important;}
+html body .brand-title .brand-aula-orbit .orbit-rail{stroke-width:2.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+html body .brand-title .brand-aula-orbit .orbit-back{opacity:.55!important;}
+html body .brand-title .brand-aula-orbit .orbit-front{opacity:.94!important;}
+html body .brand-title .brand-aula-orbit .orbit-glow{stroke-width:6!important;opacity:.34!important;filter:none!important;}
+html body .brand-title .brand-aula-orbit .orbit-electron-halo{filter:blur(2.5px)!important;}
+@media(max-width:680px){html body .brand-title .brand-aula-orbit,html body .brand-title:is(:hover,:focus-visible,.af67-orbit-on,.af67-orbit-paused) .brand-aula-orbit{height:220%!important;left:-28%!important;}}
+/* Specificità maggiore di tutte le vecchie regole di focus del selettore. */
+html body .site-header .header-controls label.header-control :is(#daySelect,#hourSelect):focus{outline:none!important;box-shadow:none!important;border-color:#56d9df!important;filter:none!important;}
+html body .site-header .header-controls label.header-control :is(#daySelect,#hourSelect):focus-visible{outline:2px solid #56d9df!important;outline-offset:2px!important;box-shadow:none!important;}
+html body .site-header .header-controls label.header-control:focus-within{outline:none!important;box-shadow:none!important;}
+html body .site-header .header-controls label.header-control{ -webkit-tap-highlight-color:transparent; }
+/* La guida mostra il componente vero in un iframe in flusso, senza traslazioni. */
+#tutorialPage .af52-guide-instructions,#tutorialPage .af48-tour-controls,#tutorialPage .af48-tutorial-intro,#tutorialPage .af48-tour-header .af48-tour-kicker{display:none!important;}
+#tutorialPage .af70-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid #67b9bd;border-radius:13px;background:var(--surface,#dff5f0);color:var(--ink,#143e48);margin:10px 0;}
+html[data-theme="dark"] #tutorialPage .af70-toolbar{background:#153e4c;color:#f4fffe;}
+#tutorialPage .af70-instruction{flex:1 1 235px;display:grid;gap:4px;line-height:1.35;}
+#tutorialPage .af70-instruction strong{font-size:clamp(15px,2vw,19px);}
+#tutorialPage #af70Status{font-size:12px;}
+#tutorialPage .af70-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+#tutorialPage .af70-actions button{min-height:42px;padding:8px 12px;border:1px solid #71bbb9;border-radius:8px;background:#d9f9f1;color:#123e48;font:inherit;font-weight:750;cursor:pointer;}
+#tutorialPage .af70-actions button:disabled{opacity:.45;cursor:default;}
+#tutorialPage .af70-actions #af70Skip{background:#ffcf60;border-color:#ffcf60;color:#18323c;}
+#tutorialPage .af70-actions [hidden]{display:none!important;}
+#tutorialPage .af51-live-frame.af70-stage{position:relative!important;height:var(--af70-height,180px)!important;min-height:0!important;max-height:none!important;overflow:hidden!important;border:1px solid #70b9b2!important;border-radius:13px!important;}
+#tutorialPage .af51-live-frame.af70-stage #af51LiveFrame{position:relative!important;inset:auto!important;display:block!important;transform:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important;}
+#tutorialPage .af70-stage[data-loading="1"] iframe,#tutorialPage .af70-stage[data-loading="error"] iframe{opacity:0!important;pointer-events:none!important;}
+#tutorialPage .af70-stage[data-loading="1"]::after{content:"Caricamento…";position:absolute;inset:0;display:grid;place-items:center;}
+#tutorialPage .af70-stage[data-loading="error"]::after{content:"Usa Riprova oppure Avanti.";position:absolute;inset:0;display:grid;place-items:center;}
+/* Isolamento dei fratelli solo nel documento incorporato: non cambia gli attributi hidden dell'app. */
+html.af70-slice [data-af70-prune]{display:none!important;}
+html.af70-slice,html.af70-slice body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important;min-height:0!important;height:auto!important;}
+html.af70-slice .workspace,html.af70-slice #mainContent{min-height:0!important;height:auto!important;max-width:none!important;width:100%!important;}
+html.af70-slice .workspace{display:block!important;margin:0!important;padding:0!important;}
+html.af70-slice #mainContent{margin:0!important;padding:14px!important;}
+html.af70-slice .page:not([hidden]){animation:none!important;transform:none!important;opacity:1!important;min-height:0!important;margin:0!important;max-width:none!important;}
+html.af70-slice .site-header{position:relative!important;top:auto!important;}
+html.af70-slice #appLoading,html.af70-slice #tutorialReturn,html.af70-slice #backToTop,html.af70-slice .skip-link,html.af70-slice #sidebarBackdrop,html.af70-slice #tutorialPage,html.af70-slice #adminPage{display:none!important;}
+html.af70-slice:not([data-af70-mode="header"]) .site-header{display:none!important;}
+html.af70-slice:not([data-af70-mode="footer"]) #siteFooter{display:none!important;}
+html.af70-slice:not([data-af70-mode="content"]) #mainContent{display:none!important;}
+html.af70-slice:not([data-af70-mode="sidebar"]) #sidebar{display:none!important;}
+html.af70-slice:not([data-af70-mode="finder"]) #finderLaunch,html.af70-slice:not([data-af70-mode="finder"]) #finderPanel{display:none!important;}
+html.af70-slice[data-af70-mode="finder"] #finderLaunch{display:grid!important;position:fixed!important;right:16px!important;left:auto!important;bottom:15px!important;top:auto!important;}
+html.af70-slice #finderPanel[hidden],html.af70-slice #af49MapViewer[hidden]{display:none!important;}
+html.af70-slice[data-af70-mode="sidebar"] #sidebar{display:block!important;position:relative!important;transform:none!important;opacity:1!important;visibility:visible!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:12px!important;}
+html.af70-slice[data-af70-mode="sidebar"] #sidebar :is(.favorites-block,.history-block):not([hidden]):not([data-af70-prune]){display:block!important;}
+html.af70-slice[data-af70-mode="sidebar"] #sidebar .side-navigation{display:block!important;}
+html.af70-slice[data-af70-mode="header"] #menuButton{display:grid!important;visibility:visible!important;}
+html.af70-slice .af70-target{outline:3px solid #ffbd24!important;outline-offset:3px!important;}
+html.af70-slice .af70-target:is(svg,g){outline:none!important;filter:drop-shadow(0 0 2px #ffbd24);}
+html.af70-slice #af49ViewerStage.af70-target{outline:3px solid #ffbd24!important;}
+html.af70-slice #logoDialog .af70-target{outline:3px solid #ffbd24!important;}
+html.af70-slice .home-search-area{margin:0!important;min-height:0!important;}
+html.af70-slice .orari-content-grid{display:block!important;}
+html.af70-slice .plan-card{margin:0!important;}
+html.af70-slice #versioniList{margin-top:0!important;}
+
+html.af70-slice body .site-header .header-controls label.header-control :is(#daySelect,#hourSelect).af70-target{outline:3px solid #ffbd24!important;outline-offset:3px!important;}
+html.af70-slice .app-shell{min-height:0!important;margin:0!important;border:0!important;}
+html.af70-slice[data-af70-mode="content"] #mainContent{display:block!important;}
+html.af70-slice[data-af70-mode="footer"] #siteFooter{padding:14px!important;}
+
+html.af70-slice[data-af70-mode="sidebar"] #sidebar.is-open{display:block!important;position:relative!important;inset:auto!important;max-width:none!important;width:100%!important;overflow:visible!important;}
+html.af70-slice .af70-target:focus-visible{outline:3px solid #ffbd24!important;outline-offset:3px!important;}
+html.af70-slice #homePage .home-search-area{grid-template-rows:auto!important;}
+
+html.af70-slice[data-af70-phase="finderOpen"] #finderLaunch{top:26px!important;right:calc(50% - 34px)!important;bottom:auto!important;}
