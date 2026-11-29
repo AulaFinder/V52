@@ -6,8 +6,8 @@
  const STEPS=[
   [{selector:'#searchInput',text:'Scrivi il nome di una classe, di un’aula o la sigla di un docente.'},
    {selector:'#searchForm .search-submit',text:'Premi Cerca per visualizzare i risultati.'},
-   {selector:'#searchResults button, #resultsPage button, #searchSuggestions button',text:'Apri un risultato e scopri la scheda con le informazioni.'},
-   {selector:'#sidebar .side-link[data-page="home"], #mobileHomeButton',text:'Adesso premi Home per tornare alla schermata iniziale.'}],
+   {selector:'#searchResults .result-card, #searchResults .result-choices, #searchResults',text:'Osserva l’intero risultato della ricerca. Se compaiono più risultati, scegli quello che ti interessa.'},
+   {selector:'#resultsPage .back-link[data-page="home"], #mobileHomeButton, #sidebar .side-link[data-page="home"]',text:'Premi il pulsante Home per tornare alla schermata iniziale.'}],
   [{selector:'#orariPage .orari-category-tabs [data-schedule="classes"]',text:'Apri gli orari delle Classi.'},
    {selector:'#scheduleQuickSearch',text:'Cerca una classe e selezionala nei suggerimenti.'},
    {selector:'#scheduleContents',text:'Qui trovi l’orario completo della classe selezionata: materie, docenti e aule.'},
@@ -33,12 +33,11 @@
    {selector:'#af49ZoomOut',text:'Premi − per rimpicciolire. Poi puoi chiudere la vista ingrandita.'}],
   [{selector:'#versioniSearch',text:'Cerca una versione, per esempio V40, o una funzione come Finder.'},
    {selector:'#versioniList summary',text:'Apri una versione per leggere i cambiamenti e visualizzarne l’anteprima.'}],
-  [{selector:'.site-header #logoButton',text:'Clicca il logo nell’intestazione per ingrandirlo.'},
+  [{selector:'#menuButton',text:'Premi Menu per aprire il pannello laterale del sito.'},
+   {selector:'#favoritesHeading',text:'Questa sezione contiene i Preferiti salvati.'},
+   {selector:'#historyHeading',text:'Qui trovi la Cronologia delle ricerche.'},
    {selector:'.site-header .brand-title',text:'Osserva l’animazione della scritta AulaFinder.'},
-   {selector:'#themeToggle',text:'Premi sole/luna per cambiare tema. All’inizio viene seguita la preferenza del dispositivo.'},
-   {selector:'#menuButton',text:'Premi Menu per aprire il pannello laterale del sito.'},
-   {selector:'#favoritesHeading',text:'Questa sezione raccoglie i risultati che scegli di salvare nei Preferiti.'},
-   {selector:'#historyHeading',text:'Qui trovi la Cronologia delle ricerche effettuate sul dispositivo.'},
+   {selector:'#themeToggle',text:'Premi sole/luna per cambiare tema.'},
    {selector:'#siteFooter .team-member',text:'Infine, seleziona un ritratto per conoscere i creatori di AulaFinder.'}]
  ];
  const max=STEPS.length;
@@ -78,8 +77,8 @@
     const chosen=document.querySelector('#orariPage .orari-category-tabs [aria-pressed="true"]');
     if(chosen?.dataset.schedule!==category)document.querySelector(`#orariPage [data-schedule="${category}"]`)?.click();
    }
-   if(step===7&&phase>=4&&phase<=5&&!document.getElementById('sidebar')?.classList.contains('is-open'))document.getElementById('menuButton')?.click();
-   if(step===7&&phase===6&&document.getElementById('sidebar')?.classList.contains('is-open'))document.getElementById('menuButton')?.click();
+   if(step===7&&phase>=1&&phase<=2&&!document.getElementById('sidebar')?.classList.contains('is-open'))document.getElementById('menuButton')?.click();
+   if(step===7&&phase===3&&document.getElementById('sidebar')?.classList.contains('is-open'))document.getElementById('menuButton')?.click();
    active=selectTarget();if(active){active.classList.add('af55-guide-target');active.dataset.af55Hint=current.text;if(step!==7)reveal(active);}
    if(step===7){reveal(active);}
    requestPaint();setTimeout(requestPaint,100);post(current.text);
@@ -114,12 +113,11 @@
    if(step===1&&[1,4,7].includes(phase)&&clicked.closest('[data-schedule-search-id]')){
      setTimeout(advance,100);return;
    }
-   if(step===0&&phase===2&&clicked.closest('#searchResults [data-choice],#searchSuggestions button,#searchResults button,#resultsPage button')){
+   if(step===0&&phase===2&&clicked.closest('#searchResults [data-choice], #searchResults button')){
      setTimeout(advance,110);return;
    }
-   if(step===7&&phase===0&&clicked.closest('#logoButton')){setTimeout(()=>{document.getElementById('logoDialog')?.close();advance();},850);return;}
-   if(step===7&&phase===3&&clicked.closest('#menuButton')){setTimeout(advance,120);return;}
-   if(step===7&&phase!==0)return;
+   if(step===7&&phase===0&&clicked.closest('#menuButton')){setTimeout(advance,120);return;}
+   if(step===7&&phase>0&&phase<3)return; // preferiti/cronologia: guida visiva, non uscire dalla demo
    const match=clicked===active||active.contains(clicked)||clicked.contains(active);
    if(!match)return;
    if(['#searchInput','#scheduleQuickSearch','#navFrom','#navTo','#finderQuestion','#versioniSearch'].includes(STEPS[step][phase].selector))return;
@@ -180,7 +178,7 @@
   'Apri Finder dall’orb ancorato nella parte bassa dello schermo, fai una domanda e prova a cancellare la conversazione.',
   'Scegli il piano, seleziona un’aula e prova l’ingrandimento. Non puoi uscire dalla guida andando ad altre sezioni.',
   'Cerca una versione, aprila ed esplora la sua anteprima storica.',
-  'Prova il logo ingrandibile e il cambio tema, poi apri il menu reale per conoscere Preferiti e Cronologia e visita il footer.'
+  'Apri il Menu e scopri Preferiti e Cronologia. Osserva il marchio, prova il cambio tema e conosci i creatori nel footer.'
  ];
  const guide=document.getElementById('af52LiveGuide'),holder=frame.closest('.af51-live-frame');
  holder?.classList.add('af55-natural-crop');

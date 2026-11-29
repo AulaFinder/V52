@@ -52,6 +52,14 @@
   'Tutorial: il raggiungimento dell’ultimo sottopassaggio non cambia più sezione automaticamente; per continuare è necessaria una nuova pressione della freccia avanti.',
   'Tutorial finale: verificata la disponibilità del comando d’ingrandimento del logo nell’intestazione; impostazioni e funzioni non coinvolte conservate.'
  ],documented:true,source:'Richieste di aggiornamento V61, 28 novembre 2026',preview:'assets/versioni-home/V61.png',changedFiles:['index.html','v61.css','v61-ui.js','finder.js','v51-ui.js','v57-tutorial.js','v52-ui.js','versioni.js','versioni-data.json','sw.js']});
+ versions.push({number:62,version:'V62',title:'Docenti per nome, Finder e tutorial corretto',details:[
+  'Finder: ancoraggio sul lato destro con controllo delle sovrapposizioni ai contenuti e alle azioni visibili.',
+  'Ricerca vocale e testuale: associazione verificata Mauro Alessandro = MA AL; possibilità di ampliare il dizionario con altri nomi verificati.',
+  'Tutorial Ricerca: evidenziazione dell’intero risultato nel terzo sottopassaggio e tasto Home nel quarto.',
+  'Tutorial finale: accesso al Menu come primo sottopassaggio, quindi spiegazione di Preferiti e Cronologia.',
+  'Versioni: intestazione dell’archivio e riquadro versione attuale sincronizzati al rilascio più recente.',
+  'Orari scolastici e risorse originali conservati senza modifiche.'
+ ],documented:true,source:'Richieste di correzione V62, 29 novembre 2026',preview:'assets/versioni-home/V62.png',changedFiles:['config-docenti.js','finder.js','v57-tutorial.js','v62.css','v62-ui.js','index.html','versioni.js','versioni-data.json','sw.js']});
  const CURRENT_VERSION=Math.max(...versions.map(v=>v.number));
  const list=document.getElementById('versioniList');
  const search=document.getElementById('versioniSearch');

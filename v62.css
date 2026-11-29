@@ -1,0 +1,11 @@
+/* AulaFinder V62 — ancoraggio Finder: solo pagina principale, non tutorial. */
+html:not(.af57-demo) body #finderLaunch {
+ position:fixed!important; left:auto!important; top:auto!important;
+ right:max(12px,env(safe-area-inset-right))!important;
+ bottom:var(--af62-orb-bottom,calc(158px + env(safe-area-inset-bottom,0px)))!important;
+ transform:none!important; translate:none!important; margin:0!important;
+ z-index:40!important;
+}
+@media (max-width:680px){
+ html:not(.af57-demo) body #finderLaunch{right:max(12px,env(safe-area-inset-right))!important;left:auto!important;}
+}

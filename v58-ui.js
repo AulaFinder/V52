@@ -27,7 +27,10 @@
 
  // In Versioni la scheda evidenziata in testata è cliccabile e apre davvero l'anteprima.
  $('af58LatestVersion')?.addEventListener('click',()=>{
-  const entry=document.querySelector('#versioniList details[data-version="61"]');if(!entry)return;
+  const current=document.getElementById('af58LatestVersion')?.dataset.currentVersion;
+  const entry=document.querySelector('#versioniList details.versioni-entry--current')
+    || document.querySelector(`#versioniList details[data-version="${current}"]`);
+  if(!entry)return;
   entry.open=true;
   const preview=entry.querySelector('.af49-version-preview-button');
   if(preview&&preview.getAttribute('aria-expanded')!=='true')preview.click();

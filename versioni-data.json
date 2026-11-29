@@ -1165,5 +1165,17 @@
       "Tutorial con ritorno alla Home, orari completi, fullscreen/zoom delle piantine e passaggio controllato tra sezioni."
     ],
     "preview": "assets/versioni-home/V61.png"
+  },
+  {
+    "number": 62,
+    "version": "V62",
+    "title": "Finder per nome e tutorial rifinito",
+    "details": [
+      "Finder: posizionamento a destra con verifica delle sovrapposizioni sui controlli e contenuti visibili.",
+      "Docenti: associazione nome completo e sigla verificata, con risposte a richieste vocali e testuali.",
+      "Tutorial: risultato della ricerca evidenziato interamente, tasto Home successivo e apertura del menu nella tappa finale.",
+      "Archivio Versioni: intestazione e anteprima aggiornate alla V62."
+    ],
+    "preview": "assets/versioni-home/V62.png"
   }
 ]

@@ -414,3 +414,6 @@ Tutorial più leggibile con zoom per tappa, Versioni aggiornate, fullscreen pian
 
 ### V55 - 24 novembre 2026
 Tutorial con ritaglio nativo, guida interattiva ai controlli e footer con ritorno delicato. La Home è invariata rispetto alla V54.
+
+## V62 — Finder per nome e tutorial
+Correzione mirata delle sei richieste con base V61, asset e dati originali preservati.

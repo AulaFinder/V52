@@ -415,3 +415,7 @@ Stabilità di Finder, piantine, Versioni e tutorial; dettagli in README_V60.md.
 
 - Interfaccia reale responsive senza zoom forzato; evidenziazione progressiva dei comandi e ritorno morbido del footer.
 - Nessuna modifica alle funzionalità delle altre pagine, dati o risorse originali.
+
+## V62 — 29 novembre 2026
+- Finder a destra senza sovrapposizioni nei viewport collaudati; nomi docente verificati nella ricerca scritta/vocale.
+- Tutorial Ricerca e tappa finale corretti; versione attuale V62 e anteprima sincronizzate; riparato tag CSS malformato.

@@ -335,6 +335,38 @@
     const dayLabel=mentionedDay?.label||day;
     if(mentionedDay&&!mentionedDay.day)return mentionedDay.label==='domani'&&daySel.value==='Venerdì'?'Domani è sabato: non sono previste lezioni scolastiche.':`Per ${mentionedDay.label} non sono previste lezioni: gli orari caricati coprono solo lunedì-venerdì.`;
 
+    // V62: nomi completi effettivamente verificati, non inferiti dalle sigle.
+    // La stessa trascrizione passa da qui sia quando arriva dal microfono,
+    // sia quando è digitata. La corrispondenza è indipendente dalla punteggiatura.
+    const teacherNames=window.AULAFINDER_DOCENTI?.names || {};
+    const nameTokens=Object.entries(teacherNames).flatMap(([code,name]) => {
+      if(!DATA.teachers[code] || typeof name!=='string' || !name.trim())return [];
+      const normalized=normalizedText(name).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+      return normalized.length>4?[{code,name,normalized}]:[];
+    });
+    const queryWords=' '+q.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+' ';
+    const namedTeacher=nameTokens.find(t=>queryWords.includes(' '+t.normalized+' '));
+    // Le sigle docenti già presenti restano ricercabili anche senza elenco nominativi.
+    const teacherCode=Object.keys(DATA.teachers).find(code=>{
+      const normCode=normalizedText(code);
+      return normCode.length>=4 && queryWords.includes(' '+normCode+' ');
+    });
+    const teacherKey=namedTeacher?.code||teacherCode;
+    const teacherIntent=/orari?|lezion|insegna|dove|trovo|cerc|mostra|dimmi|professor|docent|quante ore|quando/.test(q);
+    if(teacherKey && teacherIntent && !/aul[ae] liber|professor[ie] liber|docent[ie] liber/.test(q)){
+      const teacher=DATA.teachers[teacherKey],displayName=teacherNames[teacherKey]||teacherKey;
+      const showDay=mentionedDay?.day || days.find(d=>q.includes(normalizedText(d)));
+      // Non cambiare pagina per domande che chiedono soltanto un dato.
+      if(/orari?|mostra|apr|vedere|trovo/.test(q))window.AulaFinderBridge?.findTeacher?.(teacherKey);
+      const describe=(d)=>{
+        const slots=(teacher.days?.[d]||[]).slice(0,6);
+        const found=slots.map((slot,i)=>slot?`${i+1}ª: ${slot.subject} · ${slot.class} · ${roomLabel(slot.room)}`:null).filter(Boolean);
+        return `${d}: ${found.length?found.join('; '):'nessuna lezione prevista'}`;
+      };
+      const requested=showDay?[showDay]:days;
+      return `Orario di ${displayName} (${teacherKey}), secondo gli orari caricati:\n`+requested.map(describe).join('\n')+'\nLe variazioni dell’ultimo momento non sono indicate.';
+    }
+
     if(/come seleziono.*classe|selezionare.*classe.*finder/.test(q))return 'Apri Finder e scegli la tua classe nel menu «La tua classe». Le risposte su materie e orari useranno quella classe.';
     if(/come.*(?:trovo|trovare).*(?:un.aula|aula).*(?:piantin|mapp)|come.*piantin.*aula/.test(q))return siteHelp.mappe;
     if(/come.*(?:consult|vedo|apro).*(?:orario).*(?:professor|docent)|come.*orario.*professor/.test(q))return 'Apri Orari → Professori e cerca la sigla del docente. La sigla usa le prime due lettere del cognome e le prime due del nome, per esempio Rossi Mario: RO MA.';
