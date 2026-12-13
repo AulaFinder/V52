@@ -474,3 +474,10 @@ Correzione mirata delle sei richieste con base V61, asset e dati originali prese
 - Ripristinati gradiente animato, proporzioni, luce e sfera del marchio storico. Un solo elettrone si muove sul tracciato originale, con pausa e ripresa.
 - Finder, piantine, orari e tutorial V71 conservati.
 
+
+
+## V78 – 13 dicembre 2026
+- Finder nel body: rimossi i riposizionamenti storici e ripristinato Admin nel footer.
+- FAQ e centratura delle tappe, materia non duplicata nei risultati.
+- Aula 2.14 ruotata con etichette leggibili; palestra raggiunta dal sotterraneo in modalità ascensore.
+- Cache PWA aggiornata e archivio sincronizzato.

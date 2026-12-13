@@ -23,6 +23,19 @@
       const cx=Number(room.dataset.cx);
       const cy=Number(room.dataset.cy);
       if(!Number.isFinite(cx) || !Number.isFinite(cy)) return;
+      if((room.dataset.t||'').startsWith('2.14 ·')){
+        room.querySelectorAll('text,use').forEach(el=>{
+          if(el.tagName.toLowerCase()==='text'){
+            const x=+el.getAttribute('x'), y=+el.getAttribute('y')-(+el.getAttribute('font-size')||6)*.32;
+            el.setAttribute('transform',`rotate(180 ${x} ${y})`);
+          }else{
+            const t=el.getAttribute('transform')||'';
+            const m=t.match(/translate\(([\d.]+)\s+([\d.]+)\) scale\(([\d.]+)\)/);
+            if(m){const x=+m[1]+72*+m[3],y=+m[2]+72*+m[3];el.setAttribute('transform',`rotate(180 ${x} ${y}) ${t}`);}
+          }
+        });
+        room.classList.add('room-upright');return;
+      }
       const prev=room.getAttribute('transform') || '';
       room.setAttribute('transform',`${prev} rotate(180 ${cx} ${cy})`.trim());
       room.classList.add('room-upright');

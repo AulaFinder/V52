@@ -9,7 +9,7 @@
    latest.setAttribute('aria-label','Apri dettagli e anteprima di AulaFinder V62');
  }
  const orb=document.getElementById('finderLaunch');
- if(!orb||document.documentElement.classList.contains('af57-demo') ||
+ if(!orb||orb.closest('.home-finder-dock')||document.documentElement.classList.contains('af57-demo') ||
     new URLSearchParams(location.search).has('af52guide'))return;
  let scheduled=false,previous=null;
  const q='button,a[href],input,select,textarea,img,h1,h2,h3,p,label,[role="button"],.result-card';

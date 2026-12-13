@@ -1,6 +1,6 @@
 # Rapporto verifiche V69 — 29 novembre 2026
 
-Edizione: nomi reali.
+Edizione: standard con sigle.
 
 ## Verifiche effettivamente eseguite
 - `node --check`: tutti i 42 file JavaScript superati.

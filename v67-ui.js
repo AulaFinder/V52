@@ -109,9 +109,9 @@
 /* La scheda superiore Versioni deve seguire l'ultima versione effettivamente pubblicata. */
 (()=>{'use strict';
  const box=document.getElementById('af58LatestVersion');if(!box)return;
- box.dataset.currentVersion='75';
+ box.dataset.currentVersion='78';
  const label=box.querySelector('strong'),sub=box.querySelector('small');
- if(label)label.textContent='V75';
- if(sub)sub.textContent='Tutorial essenziale';
- box.setAttribute('aria-label','Apri i dettagli della versione V75');
+ if(label)label.textContent='V78';
+ if(sub)sub.textContent='FAQ, Finder e Navigatore rifiniti';
+ box.setAttribute('aria-label','Apri i dettagli della versione V78');
 })();

@@ -1755,3 +1755,15 @@ html[data-theme="dark"] .tutorial-faq details p{color:#c7e4dc}
   .tutorial-route-draw{stroke-dasharray:none;stroke-dashoffset:0}
   .page:not([hidden]),.tutorial-panel,.finder-panel:not([hidden]){animation:none!important}
 }
+
+
+/* V77 overrides: FAQ più chiara e Finder riportato nel body della Home. */
+.home-search-area{position:relative}
+.home-finder-dock{display:flex;justify-content:flex-end;align-items:center;width:100%;margin-top:14px}
+.home-finder-dock .finder-launch{position:relative;right:auto;bottom:auto;left:auto;top:auto;inset:auto;z-index:6;padding:11px 16px;margin:0 0 0 auto}
+.tutorial-faq{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:30px}
+.tutorial-faq-head h2{font-size:32px;line-height:1.05;margin:0;color:#19404a;letter-spacing:-.03em}
+.tutorial-faq-contact{margin:4px 0 0;font-size:13px;color:#5e7a7e;line-height:1.7}
+html[data-theme="dark"] .tutorial-faq-head h2{color:#e4f6f2}
+html[data-theme="dark"] .tutorial-faq-contact{color:#bdd8d3}
+@media (max-width:680px){.home-finder-dock{margin-top:12px}.home-finder-dock .finder-launch{padding:10px 12px;font-size:13px}.tutorial-faq-head h2{font-size:27px}}

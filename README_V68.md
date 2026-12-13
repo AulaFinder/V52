@@ -1,6 +1,6 @@
-# AulaFinder V68 — edizione con nomi reali
+# AulaFinder V68 — edizione standard
 
-29 novembre 2026. Base: archivio V67_NOMI_REALI fornito dall’utente.
+29 novembre 2026. Base: archivio V67 standard incluso nell’archivio fornito dall’utente.
 
 ## Modifiche
 - Admin: animazione del gancio del lucchetto, sollevamento e rotazione solo dopo esito positivo della verifica SHA-256; accesso alla console al termine. Tipografia del tasto Admin coerente con il sito. Password e logica dati invariate.
@@ -14,4 +14,4 @@
 Consultare VERIFICHE_V68.md. Il test browser locale è stato bloccato dalla policy dell'ambiente; pertanto le verifiche di comportamento grafico e mobile restano da eseguire sul dispositivo. Nessuna nuova fotografia della Home è stata generata: la scheda V68 offre un collegamento alla Home reale, senza riutilizzare una fotografia della V67 presentandola come V68.
 
 ## Installazione
-Estrarre V68. Per un test locale avviare `python -m http.server 8000` nella cartella V68, poi aprire `http://localhost:8000/`. Su GitHub Pages pubblicare tutto il contenuto della cartella conservando assets e icons. Evitare file:// per tutorial e microfono. L'area Admin resta locale e non è autenticazione server. Prima di pubblicare i nominativi verificare le autorizzazioni della scuola.
+Estrarre V68. Per un test locale avviare `python -m http.server 8000` nella cartella V68, poi aprire `http://localhost:8000/`. Su GitHub Pages pubblicare tutto il contenuto della cartella conservando assets e icons. Evitare file:// per tutorial e microfono. L'area Admin resta locale e non è autenticazione server. Questa edizione conserva le sigle della V67 standard.

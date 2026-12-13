@@ -1,7 +1,7 @@
 /* AulaFinder V61 — postura di Finder e stato della versione, nessun accesso ai dati. */
 (()=>{'use strict';
  const orb=document.getElementById('finderLaunch');
- if(!orb)return;
+ if(!orb||orb.closest('.home-finder-dock'))return;
  const isNested=new URLSearchParams(location.search).has('af52guide')||window.frameElement?.id==='af51LiveFrame';
  if(isNested){
   // Preferiti e Cronologia nella tappa finale: gli stessi blocchi del sito.

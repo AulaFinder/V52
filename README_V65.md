@@ -1,6 +1,6 @@
 # AulaFinder V65 — Guida di rilascio
 
-Edizione: **NOMI REALI**
+Edizione: **Standard**
 
 Base obbligatoria: AulaFinder V64. La V65 si limita a marchio storico V50, presentazione testuale Admin, archivio Versioni e tutorial. I dati scolastici, la logica del Navigatore e le immagini originali non vengono modificati.
 

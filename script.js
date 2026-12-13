@@ -336,16 +336,16 @@
       headline=item.id==='Palestra'?'Palestra':`Aula ${item.id}`;
       badge=v?'Occupata':'Libera';
       heading=v?(v.lessons?`${v.subject} · ${v.lessons.length} classi`: `${v.class} · ${v.subject}`):'Aula libera';
-      line=v?(v.lessons?v.lessons.map(e=>`${e.class}: ${prof(e.teacher,e.subject)}`).join(' · '):prof(v.teacher,v.subject)):'Nessuna lezione prevista';
+      line=v?(v.lessons?v.lessons.map(e=>`${e.class}: ${prof(e.teacher,e.subject).replace(/\s*\([^)]*\)\s*$/, '')}`).join(' · '):prof(v.teacher,v.subject).replace(/\s*\([^)]*\)\s*$/, '')):'Nessuna lezione prevista';
       extra=`${day} · ${hour()}ª ora`;
     } else if(kind==='classes'){
       headline=`Classe ${item.id}`;
       badge=v?'Lezione':'Nessuna lezione';
       heading=v?v.subject:'Nessuna lezione prevista';
-      line=v?`${prof(v.teacher,v.subject)} · ${roomName(v.room)}`:'Nessuna aula assegnata';
+      line=v?`${prof(v.teacher,v.subject).replace(/\s*\([^)]*\)\s*$/, '')} · ${roomName(v.room)}`:'Nessuna aula assegnata';
       extra=`${day} · ${hour()}ª ora`;
     } else {
-      headline=`${prof(item.id)}`;
+      headline=prof(item.id).replace(/\s*\([^)]*\)\s*$/, '');
       badge=v?'Lezione':'Ora libera';
       heading=v?`${v.subject} · ${v.class}`:'Nessuna lezione prevista';
       line=v?roomName(v.room):'Nessuna aula assegnata';
@@ -377,7 +377,7 @@
         small=v.lessons?v.lessons.map(e=>`${e.class}: ${prof(e.teacher,e.subject).replace(/\s*\([^)]*\)\s*$/, '')}`).join(' · '):prof(v.teacher,v.subject).replace(/\s*\([^)]*\)\s*$/, '');
         location='';
       }
-      if(kind==='classes'){title=v.subject;small=`${prof(v.teacher,v.subject)}`;location=roomName(v.room);}
+      if(kind==='classes'){title=v.subject;small=prof(v.teacher,v.subject).replace(/\s*\([^)]*\)\s*$/, '');location=roomName(v.room);}
       if(kind==='teachers'){title=`${v.subject} · ${v.class}`;location=roomName(v.room);}
     }
     return `<div class="hour-row ${i===selected?'is-selected':''}">

@@ -1484,5 +1484,73 @@
       "sw.js",
       "pwa.js"
     ]
+  },
+  {
+    "number": 76,
+    "version": "V76",
+    "title": "Ricerca e posizione Finder",
+    "details": [
+      "Prima richiesta di rifinitura della scheda docente, Finder e Admin."
+    ],
+    "source": "Registro della conversazione, 30 novembre 2026; sorgente non disponibile in questa sessione",
+    "documented": true,
+    "preview": "",
+    "changedFiles": []
+  },
+  {
+    "number": 77,
+    "version": "V77",
+    "title": "FAQ, Finder e Navigatore rifiniti",
+    "details": [
+      "Scheda professore senza la materia tra parentesi nel titolo del risultato; materia mantenuta nei dettagli utili.",
+      "Finder spostato nel body della Home sotto Professori liberi e pulsante Admin lasciato nella sua posizione corretta.",
+      "FAQ del Tutorial riorganizzate, scroll della sezione Scegli una tappa centrato con lieve evidenziazione, aula 2.14 ruotata e percorso ascensore verso la Palestra corretto passando dal seminterrato.",
+      "Prima implementazione: successive correzioni necessarie per conflitti tra script, CSS e cache."
+    ],
+    "source": "Richiesta V77, 13 dicembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V77.png",
+    "changedFiles": [
+      "index.html",
+      "script.js",
+      "style.css",
+      "v73.css",
+      "v73-tutorial.js",
+      "navigator.js",
+      "v67-ui.js",
+      "versioni.js"
+    ]
+  },
+  {
+    "number": 78,
+    "version": "V78",
+    "title": "Correzioni effettive e navigatore",
+    "details": [
+      "Finder nel body: rimossi i riposizionamenti storici e ripristinato Admin nel footer.",
+      "FAQ e centratura delle tappe, materia non duplicata nei risultati.",
+      "Aula 2.14 ruotata con etichette leggibili; palestra raggiunta dal sotterraneo in modalità ascensore.",
+      "Cache PWA aggiornata e archivio sincronizzato."
+    ],
+    "source": "Richiesta 13 dicembre 2026",
+    "documented": true,
+    "preview": "assets/versioni-home/V78.png",
+    "changedFiles": [
+      "index.html",
+      "script.js",
+      "map-orientation.js",
+      "piantina.js",
+      "navigator.js",
+      "v73-tutorial.js",
+      "v78.css",
+      "v66-ui.js",
+      "v62-ui.js",
+      "v61-ui.js",
+      "v67-ui.js",
+      "v67.css",
+      "versioni.js",
+      "versioni-data.json",
+      "sw.js",
+      "pwa.js"
+    ]
   }
 ]

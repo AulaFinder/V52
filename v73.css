@@ -72,3 +72,9 @@ html[data-theme="dark"] #tutorialPage .af74-topic-card p{color:#bce1e2;}
 #tutorialPage .af74-topic-card:hover{border-color:#56c9c4;}
 @media(max-width:680px){#tutorialPage .af74-hero{grid-template-columns:1fr;gap:10px;}#tutorialPage .af74-hero-art{grid-row:1;justify-items:center;}#tutorialPage .af75-official-logo{width:98px;}#tutorialPage .af74-topic-card{min-height:0;}#tutorialPage .af74-topics-wrap{margin-top:14px;}}
 @media(prefers-reduced-motion:reduce){#tutorialPage .af74-topic-card,#af74ProgressFill{transition:none!important;}}
+
+
+#tutorialPage .af74-topics-wrap{scroll-margin-block:18vh}
+#tutorialPage .af74-topics-wrap.af74-topics-flash{animation:af74TopicsFlash .72s ease}
+@keyframes af74TopicsFlash{0%{box-shadow:0 0 0 0 rgba(91,207,201,.0);transform:translateY(0)}35%{box-shadow:0 0 0 6px rgba(91,207,201,.16);transform:translateY(-1px)}100%{box-shadow:0 0 0 0 rgba(91,207,201,0);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#tutorialPage .af74-topics-wrap.af74-topics-flash{animation:none!important}}

@@ -31,17 +31,9 @@ html[data-theme="dark"] #af49MapViewer .af54-map-selection button{
   min-height:40px!important;font-size:12px!important;font-weight:800!important;
 }
 html[data-theme="dark"] #af49MapViewer .af54-map-selection button:hover{background:#d2ece6!important;color:#143c48!important}
-/* Ordine dei tre elementi: Marchio | Admin | Finder. Niente popup sopra i testi. */
-html:not(.af67-demo) #siteFooter .footer-bottom{display:grid!important;grid-template-columns:minmax(0,1fr) auto 74px!important;align-items:center!important;column-gap:15px!important;row-gap:12px!important}
-html:not(.af67-demo) #siteFooter .footer-admin-button{margin:0!important;justify-self:end!important;min-width:0!important;order:2}
-html:not(.af67-demo) #siteFooter .af67-finder-dock{order:3;justify-self:end!important;margin:0!important;max-width:74px!important}
-html:not(.af67-demo) #siteFooter .footer-brand{order:1;min-width:0!important}
-@media(max-width:680px){
- html:not(.af67-demo) #siteFooter .footer-bottom{grid-template-columns:minmax(0,1fr) 68px!important;gap:12px!important}
- html:not(.af67-demo) #siteFooter .footer-brand{grid-column:1 / -1!important}
- html:not(.af67-demo) #siteFooter .footer-admin-button{grid-row:2;grid-column:1;justify-self:end!important}
- html:not(.af67-demo) #siteFooter .af67-finder-dock{grid-row:2;grid-column:2;justify-self:end!important}
-}
+/* V78: footer storico, marchio a sinistra e Admin a destra. */
+html:not(.af67-demo) #siteFooter .footer-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;gap:14px!important}
+html:not(.af67-demo) #siteFooter .footer-admin-button{margin-left:auto!important;display:inline-flex!important;align-items:center!important;}
 #finderPanel .finder-panel-head{cursor:grab!important;touch-action:none!important;user-select:none!important}
 #finderPanel.af67-dragging .finder-panel-head{cursor:grabbing!important}
 #finderPanel .finder-panel-head button{cursor:pointer!important;touch-action:manipulation!important}

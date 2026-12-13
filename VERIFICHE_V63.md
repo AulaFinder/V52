@@ -1,4 +1,4 @@
-# AulaFinder V63 — Verifiche e limiti (Nomi reali verificati)
+# AulaFinder V63 — Verifiche e limiti (Standard (sigle))
 
 - Anagrafica: 67 record PDF, 66 sigle standard, 67 identificativi reali di `data.js`. `BA AN` separata per Inglese e Scienze.
 - Dati orari `data.js`: conservati senza modifiche rispetto alla V62.

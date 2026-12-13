@@ -1,10 +1,10 @@
-# AulaFinder V63 — Nomi reali verificati
+# AulaFinder V63 — Standard (sigle)
 
 Questa edizione parte dalla V62 e **conserva gli orari, le piantine e i media originali**.
 
 ## Identificazione dei docenti
 - Fonte: `ELENCO_DOCENTI_FONTE.pdf`, 67 nominativi verificati.
-- Modalità: **Nomi reali verificati**.
+- Modalità: **Standard (sigle)**.
 - Testo e voce usano la stessa mappatura dei nomi e delle sigle.
 - BANFI ANNA e BANFI ANNA MARIA condividono la sigla BA AN, distinta negli indici originali con Scienze/Inglese.
 - I dati degli orari non sono in tempo reale.

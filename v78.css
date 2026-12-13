@@ -1,0 +1,11 @@
+/* V78: regole finali, dopo tutti i fogli storici. */
+#homePage .home-finder-dock{display:flex;justify-content:flex-end;align-items:center;width:100%;margin:16px 0 0;min-height:70px}
+html body #homePage .home-finder-dock #finderLaunch,html.af52-orb-pinned body #homePage .home-finder-dock #finderLaunch{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;translate:none!important;margin:0!important;z-index:6!important;flex-shrink:0}
+#tutorialPage .tutorial-faq{display:flex;flex-direction:column;gap:15px;margin:32px 0 24px;padding:12px 0 24px}
+#tutorialPage .tutorial-faq-head h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0;letter-spacing:-.02em}
+#tutorialPage .tutorial-faq-list{width:100%;gap:10px}
+#tutorialPage .tutorial-faq-contact{margin:4px 0 0;font-size:14px}
+#tutorialPage .af74-topics-wrap{scroll-margin:0}
+#tutorialPage .af74-topics-wrap.af74-topics-flash{animation:af78TopicGlow 1.15s ease-out}
+@keyframes af78TopicGlow{0%,100%{box-shadow:0 0 0 0 #56d9df00}35%{box-shadow:0 0 0 4px #56d9df70,0 0 20px #56d9df35}}
+@media(prefers-reduced-motion:reduce){#tutorialPage .af74-topics-wrap.af74-topics-flash{animation:none;outline:2px solid #56d9df}}

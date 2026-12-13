@@ -25,3 +25,10 @@ Estrai lo ZIP e pubblica il contenuto della cartella del rilascio, non entrambe 
 - PROMPT_AULAFINDER_V1-V73_FORMALI.docx: richieste formalizzate; le prime fasi sono una ricostruzione per temi.
 
 La correzione didattica 4AS, mercoledì, quarta ora, Informatica nel laboratorio 1.07, e gli altri dati della V72 sono preservati.
+
+
+## V78 – 13 dicembre 2026
+- Finder nel body: rimossi i riposizionamenti storici e ripristinato Admin nel footer.
+- FAQ e centratura delle tappe, materia non duplicata nei risultati.
+- Aula 2.14 ruotata con etichette leggibili; palestra raggiunta dal sotterraneo in modalità ascensore.
+- Cache PWA aggiornata e archivio sincronizzato.

@@ -1,4 +1,4 @@
-# VERIFICHE AULAFINDER V67 — NOMI REALI
+# VERIFICHE AULAFINDER V67 — STANDARD
 
 ## Modifiche mirate
 - Orbita AulaFinder: avvio/arresto persistente con clic.

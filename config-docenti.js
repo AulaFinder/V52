@@ -2,7 +2,7 @@
    Identificativi originali degli orari invariati; "BA AN" disambiguata tramite materia.
    La variante standard usa le sigle in output; entrambi i formati interpretano i nomi in input. */
 window.AULAFINDER_DOCENTI = {
-  "mode": "reali",
+  "mode": "sigle",
   "names": {
     "AL SI": "Alberti Silvana",
     "AL PA": "Albini Paola",

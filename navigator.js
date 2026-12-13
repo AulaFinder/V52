@@ -647,8 +647,16 @@
   const stageState={index:0,stages:[]};
   function bestRoute(a,b,mode){
     // Include both gym levels: underground is a valid arrival without climbing to ground.
-    const starts=variants(a.id).length?variants(a.id):[a];
-    const ends=variants(b.id).length?variants(b.id):[b];
+    let starts=variants(a.id).length?variants(a.id):[a];
+    let ends=variants(b.id).length?variants(b.id):[b];
+    const gymLift=mode==='lift'&&(a.id==='Palestra'||b.id==='Palestra');
+    if(gymLift){
+      const gymBelow=variants('Palestra').find(r=>r.floor==='sotto');
+      if(gymBelow&&b.id==='Palestra')ends=[gymBelow];
+      if(gymBelow&&a.id==='Palestra')starts=[gymBelow];
+      // Al piano terra non è disponibile la fermata dell'ascensore per questo tragitto.
+      if(starts.some(r=>r.floor==='terra')||ends.some(r=>r.floor==='terra'))return null;
+    }
     // Percorso sullo stesso piano: nessun bisogno di interrogare tutte le
     // scale. Scegli anche l'ingresso sotterraneo della Palestra quando utile.
     for(const origin of starts)for(const destination of ends){
@@ -663,6 +671,7 @@
       const fi=floors.indexOf(origin.floor),ti=floors.indexOf(destination.floor);
       const min=Math.min(fi,ti),max=Math.max(fi,ti);
       const active=connectors.filter(c=>{
+        if(gymLift&&c.floor==='terra')return false;
         if(floors.indexOf(c.floor)<min||floors.indexOf(c.floor)>max)return false;
         return mode==='lift' ? ['core','eastLift'].includes(c.lane):c.lane!=='eastLift';
       });
@@ -678,8 +687,8 @@
           if(!pts||!pts.length)continue;
           const w=Math.max(0.1,routeLength(pts));
           edges.get(i).push([j,w]);edges.get(j).push([i,w]);edgeDetails.set(i+','+j,pts);
-        }else if(u.lane&&v.lane&&u.lane===v.lane&&Math.abs(floors.indexOf(u.floor)-floors.indexOf(v.floor))===1){
-          const w=50;edges.get(i).push([j,w]);edges.get(j).push([i,w]);
+        }else if(u.lane&&v.lane&&u.lane===v.lane&&(Math.abs(floors.indexOf(u.floor)-floors.indexOf(v.floor))===1||(gymLift&&u.lane==='core'&&(u.floor==='sotto'||v.floor==='sotto')))){
+          const w=50*Math.abs(floors.indexOf(u.floor)-floors.indexOf(v.floor));edges.get(i).push([j,w]);edges.get(j).push([i,w]);
         }
       }
       // Dijkstra with no detour to higher/lower floors outside the start→destination span.
@@ -765,6 +774,8 @@
     if(!a||!b){latestRoute=null;$('#navRouteResult').hidden=true;notice('Controlla Da e A: scegli due ambienti presenti nell’elenco o nella piantina.',true);return false;}
     if(a.id===b.id){latestRoute=null;$('#navRouteResult').hidden=true;notice('Partenza e destinazione coincidono. Seleziona due ambienti diversi.',true);return false;}
     const mode=$('#navTravelMode').value;
+    const gymLiftGround=mode==='lift'&&((a.id==='Palestra'&&b.floor==='terra')||(b.id==='Palestra'&&a.floor==='terra'));
+    if(gymLiftGround){invalidateRoute();notice('Per raggiungere la Palestra con l’ascensore occorre una fermata disponibile: al piano terra non è prevista. Seleziona un altro piano o la modalità Scale.',true);return false;}
     const result=bestRoute(a,b,mode);
     if(!result){latestRoute=null;$('#navRouteResult').hidden=true;notice('Nessun percorso verificabile all’interno dei corridoi disegnati con questa modalità. Prova scale/ascensore o un’altra aula.',true);return false;}
     latestRoute=result;stageState.stages=result.stages;

@@ -1,4 +1,4 @@
-# Verifiche V71 — V71_NOMI_REALI
+# Verifiche V71 — V71
 
 - Chromium in memoria, larghezze 1366 e 390 px: test superati per un solo elettrone per marchio (3 istanze), livelli SVG reali, avvio, percorso posteriore/anteriore, pausa, ripresa e avanzamento della tappa del marchio nel tutorial; nessuna eccezione JavaScript registrata nei test.
 - Screenshot desktop/mobile ottenuti dall'interfaccia effettiva, con gli asset principali reintegrati.

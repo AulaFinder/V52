@@ -2,7 +2,7 @@
 (()=>{'use strict';
  const nested=new URLSearchParams(location.search).has('af66guide') || window.frameElement?.id==='af51LiveFrame';
  const orb=document.getElementById('finderLaunch');
- if(!orb||nested)return;
+ if(!orb||nested||orb.closest('.home-finder-dock'))return;
  const footer=document.querySelector('#siteFooter .footer-bottom');
  if(!footer)return;
  const dock=document.createElement('div');dock.className='af66-finder-dock';

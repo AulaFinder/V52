@@ -43,7 +43,3 @@ html.af57-demo[data-af52-demo-step="7"] #sidebar.is-open :is(.favorites-block,.h
  top:50%!important;left:-31%!important;width:157%!important;height:240%!important;
  transform:translateY(-50%)!important;translate:none!important;
 }
-
-/* In questa edizione le etichette dei docenti possono essere più lunghe. */
-#resultsPage .result-banner h2{overflow-wrap:anywhere;line-height:1.24}
-#orariPage .weekly-cell{overflow-wrap:anywhere}

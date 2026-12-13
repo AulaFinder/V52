@@ -496,3 +496,10 @@ Stabilità di Finder, piantine, Versioni e tutorial; dettagli in README_V60.md.
 - Tutorial: nuovo controller e isolamento dei componenti reali nel flusso DOM; nessun ritaglio mediante spostamento verticale dell’iframe. I passaggi non dipendono dal completamento per avanzare.
 - Finder e piantine: comportamento normale conservato dalla V69.
 - Cache PWA v70-2. Per provare la guida in locale, usare un server HTTP.
+
+
+## V78 – 13 dicembre 2026
+- Finder nel body: rimossi i riposizionamenti storici e ripristinato Admin nel footer.
+- FAQ e centratura delle tappe, materia non duplicata nei risultati.
+- Aula 2.14 ruotata con etichette leggibili; palestra raggiunta dal sotterraneo in modalità ascensore.
+- Cache PWA aggiornata e archivio sincronizzato.

@@ -96,7 +96,7 @@ function mark(g){
   // L'evidenziazione deve scalare e conservare la stessa contro-rotazione,
   // invece di sostituirla con una trasformazione CSS che rovescia il testo.
   c.style.removeProperty('transform');
-  c.setAttribute('transform',`translate(${cx} ${cy}) scale(${s}) rotate(180) translate(${-cx} ${-cy})`);
+  c.setAttribute('transform',`translate(${cx} ${cy}) scale(${s}) rotate(${(g.dataset.t||'').startsWith('2.14 ·')?0:180}) translate(${-cx} ${-cy})`);
   g.closest('svg').querySelector('.top').appendChild(c);
   var t=(g.dataset.t||'').split('·')[0].trim();
   var code=/^(?:\d+\.\d+|[STP]\.\d+)$/i.test(t) ? t : '';
